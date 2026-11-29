@@ -1,0 +1,72 @@
+{
+  "job": "C_native_r2",
+  "title": "Native R=2 Dual-Memory Training (15% R=1 -> 85% R=2, 1/R=0.5)",
+  "params": 7043530,
+  "eval_r": 2,
+  "train_mb": 50.33,
+  "total_min": 8.23,
+  "peak_gb": 1.9,
+  "avg_bps": 101684.0,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.077,
+  "code_r2_full": 1.077,
+  "edu_full": 1.6464,
+  "depth_code64": {
+    "R1": 1.0598,
+    "R2": 1.0315,
+    "R3": 1.0711,
+    "R4": 1.1564
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.0764,
+      "edu": 1.6012
+    },
+    "4K": {
+      "code": 0.9758,
+      "edu": 1.5885
+    },
+    "8K": {
+      "code": 0.8824,
+      "edu": 1.5869
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 2.9066
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.1618
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.1999
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.075,
+    "answer_bpb": 1.3436,
+    "prefix_aligned_frac": 1.0,
+    "correct": 15,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1091,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.1053
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.055,
+    "answer_bpb": 4.0786,
+    "prefix_aligned_frac": 1.0,
+    "correct": 11,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0141
+    }
+  }
+}
