@@ -1,0 +1,72 @@
+{
+  "job": "C_kda_native_r2",
+  "title": "Fast Multi-Timescale KDA-FG2 Native R=2 (15% R1 -> 85% R2)",
+  "params": 7139138,
+  "eval_r": 2,
+  "train_mb": 50.33,
+  "total_min": 8.42,
+  "peak_gb": 1.9,
+  "avg_bps": 99409.0,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0725,
+  "code_r2_full": 1.0725,
+  "edu_full": 1.6445,
+  "depth_code64": {
+    "R1": 1.0572,
+    "R2": 1.0244,
+    "R3": 1.0651,
+    "R4": 1.156
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.0733,
+      "edu": 1.5979
+    },
+    "4K": {
+      "code": 0.974,
+      "edu": 1.5858
+    },
+    "8K": {
+      "code": 0.8775,
+      "edu": 1.5836
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 2.9595
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.4873
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.6596
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.14,
+    "answer_bpb": 1.3277,
+    "prefix_aligned_frac": 1.0,
+    "correct": 28,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1091,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.2763
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.105,
+    "answer_bpb": 3.1634,
+    "prefix_aligned_frac": 1.0,
+    "correct": 21,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.1408
+    }
+  }
+}
