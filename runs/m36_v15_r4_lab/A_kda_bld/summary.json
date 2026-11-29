@@ -1,0 +1,71 @@
+{
+  "job": "A_kda_bld",
+  "title": "Zero-6D Uniform-0.88 Crisp-Reset KDA-FG2 + 20% BLD",
+  "params": 7139138,
+  "train_mb": 50.33,
+  "total_min": 9.62,
+  "peak_gb": 2.19,
+  "avg_bps": 87018.0,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0816,
+  "code_r2_full": 1.0858,
+  "edu_full": 1.6449,
+  "depth_code64": {
+    "R1": 1.1034,
+    "R2": 1.0431,
+    "R3": 1.0426,
+    "R4": 1.0679
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.085,
+      "edu": 1.5993
+    },
+    "4K": {
+      "code": 0.9837,
+      "edu": 1.5843
+    },
+    "8K": {
+      "code": 0.8901,
+      "edu": 1.5801
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.3705
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.1791
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.2645
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.165,
+    "answer_bpb": 1.1083,
+    "prefix_aligned_frac": 1.0,
+    "correct": 33,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1818,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.2895
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.085,
+    "answer_bpb": 4.8694,
+    "prefix_aligned_frac": 1.0,
+    "correct": 17,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0845
+    }
+  }
+}
