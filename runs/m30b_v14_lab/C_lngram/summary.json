@@ -1,0 +1,72 @@
+{
+  "job": "C_lngram",
+  "title": "Sparse Top-4 Latent Bigram Conditional Memory (Lngram)",
+  "params": 7244351,
+  "train_mb": 50.33,
+  "total_min": 10.07,
+  "peak_gb": 3.16,
+  "avg_bps": 83119.0,
+  "est_8k_kv_kb": 1757.2,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0876,
+  "code_r2_full": 1.0911,
+  "edu_full": 1.6466,
+  "depth_code64": {
+    "R1": 1.1157,
+    "R2": 1.0545,
+    "R3": 1.0523,
+    "R4": 1.0749
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.0904,
+      "edu": 1.5992
+    },
+    "4K": {
+      "code": 0.9901,
+      "edu": 1.5884
+    },
+    "8K": {
+      "code": 0.8958,
+      "edu": 1.5884
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.3356
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.678
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.6234
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.06,
+    "answer_bpb": 1.3705,
+    "prefix_aligned_frac": 1.0,
+    "correct": 12,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1636,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0395
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.085,
+    "answer_bpb": 4.2877,
+    "prefix_aligned_frac": 1.0,
+    "correct": 17,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  }
+}

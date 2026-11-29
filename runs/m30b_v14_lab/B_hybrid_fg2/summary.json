@@ -1,0 +1,72 @@
+{
+  "job": "B_hybrid_fg2",
+  "title": "Exact Parallel-Chunked Decoupled Gated Delta Rule (FG2-GDN+)",
+  "params": 7043530,
+  "train_mb": 50.33,
+  "total_min": 9.53,
+  "peak_gb": 2.19,
+  "avg_bps": 87809.0,
+  "est_8k_kv_kb": 1764.5,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0795,
+  "code_r2_full": 1.0855,
+  "edu_full": 1.6455,
+  "depth_code64": {
+    "R1": 1.1012,
+    "R2": 1.0411,
+    "R3": 1.0362,
+    "R4": 1.0576
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.077,
+      "edu": 1.5985
+    },
+    "4K": {
+      "code": 0.9768,
+      "edu": 1.5856
+    },
+    "8K": {
+      "code": 0.8803,
+      "edu": 1.5839
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 8.3,
+      "ans_bpb": 2.6128
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 2.8645
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 2.7469
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.15,
+    "answer_bpb": 1.323,
+    "prefix_aligned_frac": 1.0,
+    "correct": 30,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1455,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2895
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.075,
+    "answer_bpb": 4.1648,
+    "prefix_aligned_frac": 1.0,
+    "correct": 15,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0704
+    }
+  }
+}
