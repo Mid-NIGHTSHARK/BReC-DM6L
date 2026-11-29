@@ -1,0 +1,71 @@
+{
+  "job": "C_swkda_nobld",
+  "title": "Zero-6D SWKDA Pseudo-Query W=4 SWA on Q,K,V (No BLD)",
+  "params": 7139570,
+  "train_mb": 50.33,
+  "total_min": 9.88,
+  "peak_gb": 2.23,
+  "avg_bps": 84664.0,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0737,
+  "code_r2_full": 1.0782,
+  "edu_full": 1.6417,
+  "depth_code64": {
+    "R1": 1.0883,
+    "R2": 1.0351,
+    "R3": 1.0311,
+    "R4": 1.0537
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.0776,
+      "edu": 1.5943
+    },
+    "4K": {
+      "code": 0.9761,
+      "edu": 1.5816
+    },
+    "8K": {
+      "code": 0.8805,
+      "edu": 1.5788
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.8099
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.9105
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.0109
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.16,
+    "answer_bpb": 1.2919,
+    "prefix_aligned_frac": 1.0,
+    "correct": 32,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1091,
+      "multi_digit_add": 0.029,
+      "var_trace": 0.3158
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.08,
+    "answer_bpb": 3.172,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0845
+    }
+  }
+}
