@@ -1,0 +1,71 @@
+{
+  "job": "C_fasthop_r3",
+  "title": "Global-Only Later Loops (Local-Once, Global-Refined, -25% FLOPs)",
+  "params": 7043530,
+  "train_mb": 50.33,
+  "total_min": 8.3,
+  "peak_gb": 1.9,
+  "avg_bps": 100818.0,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0851,
+  "code_r2_full": 1.0838,
+  "edu_full": 1.6503,
+  "depth_code64": {
+    "R1": 1.0994,
+    "R2": 1.0391,
+    "R3": 1.0391,
+    "R4": 1.0652
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.0863,
+      "edu": 1.6065
+    },
+    "4K": {
+      "code": 0.987,
+      "edu": 1.5942
+    },
+    "8K": {
+      "code": 0.8938,
+      "edu": 1.5924
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 2.971
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.6607
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.8481
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.125,
+    "answer_bpb": 1.2893,
+    "prefix_aligned_frac": 1.0,
+    "correct": 25,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1091,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.25
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.085,
+    "answer_bpb": 4.4263,
+    "prefix_aligned_frac": 1.0,
+    "correct": 17,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0845
+    }
+  }
+}
