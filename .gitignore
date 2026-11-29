@@ -1,0 +1,30 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Datasets & tokenizer caches (reproducible via scripts)
+data/
+*.bin
+*.npy
+*.npz
+*.parquet
+*.arrow
+
+# Heavy model weights & raw training logs (keep locally, never push to git)
+*.safetensors
+*.pt
+*.pth
+*.gguf
+*.log
+
+# Runs directory: ignore everything by default, EXCEPT lightweight reports & JSON summaries
+runs/**
+!runs/**/
+!runs/**/summary*.json
+!runs/**/*SHOWDOWN*.md
+!runs/**/*REPORT*.md
+!runs/**/*_report.md

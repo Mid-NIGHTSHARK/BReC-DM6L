@@ -1,0 +1,70 @@
+{
+  "job": "A_prog_r123",
+  "title": "Progressive Loop Curriculum (R=1->2->3) + 1/R Residual Scaling",
+  "params": 6829496,
+  "train_mb": 50.33,
+  "total_min": 6.21,
+  "peak_gb": 3.44,
+  "avg_bps": 134798.0,
+  "code_full": 1.1109,
+  "code_r2_full": 1.1248,
+  "edu_full": 1.6697,
+  "depth_code64": {
+    "R1": 1.1962,
+    "R2": 1.0758,
+    "R3": 1.0647,
+    "R4": 1.09
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.1072,
+      "edu": 1.6218
+    },
+    "4K": {
+      "code": 1.0127,
+      "edu": 1.6099
+    },
+    "8K": {
+      "code": 0.9201,
+      "edu": 1.609
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.3535
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.858
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.8247
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.05,
+    "answer_bpb": 1.3992,
+    "prefix_aligned_frac": 1.0,
+    "correct": 10,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1455,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0263
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.07,
+    "answer_bpb": 4.1202,
+    "prefix_aligned_frac": 1.0,
+    "correct": 14,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0563
+    }
+  }
+}

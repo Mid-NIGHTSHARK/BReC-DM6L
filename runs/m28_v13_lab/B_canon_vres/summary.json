@@ -1,0 +1,70 @@
+{
+  "job": "B_canon_vres",
+  "title": "Canon-k4 Causal Convs + Cross-Layer Value Residuals",
+  "params": 6841790,
+  "train_mb": 50.33,
+  "total_min": 8.88,
+  "peak_gb": 3.73,
+  "avg_bps": 94226.0,
+  "code_full": 1.1074,
+  "code_r2_full": 1.1371,
+  "edu_full": 1.6728,
+  "depth_code64": {
+    "R1": 1.3512,
+    "R2": 1.0933,
+    "R3": 1.0647,
+    "R4": 1.0937
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.1087,
+      "edu": 1.6224
+    },
+    "4K": {
+      "code": 1.0085,
+      "edu": 1.6094
+    },
+    "8K": {
+      "code": 0.9134,
+      "edu": 1.6075
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.2791
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.2586
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.6299
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.155,
+    "answer_bpb": 1.309,
+    "prefix_aligned_frac": 1.0,
+    "correct": 31,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1636,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2895
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.11,
+    "answer_bpb": 4.0117,
+    "prefix_aligned_frac": 1.0,
+    "correct": 22,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1884,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.1268
+    }
+  }
+}

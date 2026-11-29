@@ -1,0 +1,206 @@
+{
+  "config": {
+    "name": "morphloop-moe-8m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn_edge": 768,
+    "n_experts": 8,
+    "top_k": 2,
+    "d_expert": 256,
+    "aux_loss_weight": 0.01,
+    "z_loss_weight": 0.0001,
+    "swa_window": 128,
+    "n_loops": 3,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 7849191,
+    "char_head": 1781785,
+    "core": 5919182,
+    "mtp": 148224,
+    "active_core_per_tok": 6532544
+  },
+  "bytes_seen": 50202233,
+  "total_sec": 403.4,
+  "avg_bytes_per_sec": 124460.0,
+  "peak_gb_fp32": 3.978,
+  "peak_gb_bf16": 2.13,
+  "speed_bf16_bps": 100148.0,
+  "val_edu": {
+    "full_bpb": 1.7051,
+    "bpb_64_seqs": 1.6463
+  },
+  "val_code": {
+    "full_bpb": 1.2351,
+    "bpb_64_seqs": 1.2178
+  },
+  "xray": {
+    "char_alpha": 1.1294,
+    "step_scales": [
+      0.542,
+      0.674,
+      0.996
+    ],
+    "inj_gates": [
+      0.0,
+      -0.23,
+      -0.015
+    ],
+    "code_0_char": 3.6276,
+    "code_r1": 1.8242,
+    "code_r2": 1.3187,
+    "edu_r1": 1.9028,
+    "edu_r2": 1.6977,
+    "routing_code": {
+      "loop_local": {
+        "load_pct": [
+          26.5,
+          6.0,
+          5.5,
+          6.0,
+          12.2,
+          9.6,
+          17.4,
+          16.7
+        ],
+        "min_pct": 5.5,
+        "max_pct": 26.5,
+        "norm_entropy": 0.9311,
+        "switch_r1_r2_pct": 40.9,
+        "switch_r2_r3_pct": 26.4
+      },
+      "loop_global": {
+        "load_pct": [
+          12.2,
+          8.4,
+          8.6,
+          8.6,
+          5.5,
+          43.8,
+          10.7,
+          2.2
+        ],
+        "min_pct": 2.2,
+        "max_pct": 43.8,
+        "norm_entropy": 0.8324,
+        "switch_r1_r2_pct": 25.2,
+        "switch_r2_r3_pct": 18.1
+      }
+    },
+    "routing_edu": {
+      "loop_local": {
+        "load_pct": [
+          5.6,
+          10.1,
+          6.8,
+          19.6,
+          10.1,
+          11.3,
+          10.8,
+          25.8
+        ],
+        "min_pct": 5.6,
+        "max_pct": 25.8,
+        "norm_entropy": 0.9433,
+        "switch_r1_r2_pct": 29.0,
+        "switch_r2_r3_pct": 22.1
+      },
+      "loop_global": {
+        "load_pct": [
+          11.9,
+          9.5,
+          13.2,
+          13.1,
+          20.8,
+          6.4,
+          15.3,
+          9.8
+        ],
+        "min_pct": 6.4,
+        "max_pct": 20.8,
+        "norm_entropy": 0.9753,
+        "switch_r1_r2_pct": 31.4,
+        "switch_r2_r3_pct": 20.1
+      }
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.09,
+    "answer_bpb": 1.389,
+    "prefix_aligned_frac": 1.0,
+    "correct": 18,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2182,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0789
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.09,
+    "answer_bpb": 4.6121,
+    "prefix_aligned_frac": 1.0,
+    "correct": 18,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the bever of the most famous institutions of the world can be made.\nThe same time, the world is a fashion of the world, and the",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 26.0,
+        "passes": 22.0,
+        "bytes_per_pass": 5.82
+      }
+    },
+    "python": {
+      "text": " oponacci(n) == 0:\n        n = oponacci(n)\n        for i in range(n):\n            n = oponacci(n)\n            for i in range(n):",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 38.0,
+        "passes": 23.0,
+        "bytes_per_pass": 5.57
+      }
+    },
+    "python_2": {
+      "text": " mod.replace('utf-8')\n    right = self.method(a, out, out, out, out)\n    right = self.method(a, out, out, out, out)\n    right = ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 33.0,
+        "passes": 23.0,
+        "bytes_per_pass": 5.57
+      }
+    }
+  },
+  "kv_bench": {
+    "512 B": {
+      "b0_kv_kb": 464.0,
+      "ml_kv_kb": 381.0,
+      "kv_ratio": 0.821,
+      "b0_bps": 5008.9,
+      "ml_bps": 3690.2
+    },
+    "4096 B": {
+      "b0_kv_kb": 3276.0,
+      "ml_kv_kb": 778.5,
+      "kv_ratio": 0.238,
+      "b0_bps": 4453.8,
+      "ml_bps": 3223.1
+    }
+  }
+}

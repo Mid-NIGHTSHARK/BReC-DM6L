@@ -1,0 +1,137 @@
+{
+  "opt": "adamw",
+  "config": {
+    "name": "morphchar-v4-12m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1280,
+    "kv_share_every": 2,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 12571849,
+    "char_head": 1781785,
+    "core": 10641840,
+    "mtp": 148224
+  },
+  "layer_token_steps": 5888,
+  "act_m_per_byte": 4.994,
+  "kv_ratio_vs_b0": 0.553,
+  "tokenizer_bpt": {
+    "train": {
+      "bytes": 262144000.0,
+      "tokens": 94946162.0,
+      "bpt": 2.761
+    },
+    "val_edu": {
+      "bytes": 4194304.0,
+      "tokens": 1145038.0,
+      "bpt": 3.663
+    },
+    "val_code": {
+      "bytes": 4194304.0,
+      "tokens": 1336661.0,
+      "bpt": 3.1379
+    }
+  },
+  "bytes_seen": 50202233,
+  "total_sec": 540.1,
+  "avg_bytes_per_sec": 92944.0,
+  "peak_gb_fp32": 4.273,
+  "peak_gb_bf16": 2.42,
+  "speed_bf16_bps": 77769.0,
+  "val_edu": {
+    "full_bpb": 1.9553,
+    "bpb_64_seqs": 1.8983,
+    "bytes_eval": 4178573.0,
+    "exact_bpt": 3.6631,
+    "eval_bps": 632799.0
+  },
+  "val_code": {
+    "full_bpb": 1.7305,
+    "bpb_64_seqs": 1.8199,
+    "bytes_eval": 4188303.0,
+    "exact_bpt": 3.1379,
+    "eval_bps": 543494.0
+  },
+  "xray": {
+    "char_alpha": 1.0225,
+    "edu_0_char": 2.876,
+    "edu_0_eid": 3.2354,
+    "code_0_char": 3.6925,
+    "code_0_eid": 3.7023
+  },
+  "algo_id": {
+    "exact_match": 0.07,
+    "answer_bpb": 1.5186,
+    "prefix_aligned_frac": 1.0,
+    "correct": 14,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1636,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.08,
+    "answer_bpb": 3.6934,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1304,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the governors of the Sertesti Actions of the Cemori Ciror, the Figge of the Agricultural, and its diromicology of the Talrii De",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 31.0,
+        "passes": 25.0,
+        "bytes_per_pass": 5.12
+      }
+    },
+    "english_2": {
+      "text": ", types, selection, between research, such as the data of the computer and a group.\nDetote Etosot Lall Lay\nThe bealing in the or",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 117.0,
+        "passes": 75.0,
+        "bytes_per_pass": 1.71
+      }
+    },
+    "python": {
+      "text": " self.c_v == 1:\n        return self.c_n == 1\n        return self.c_x == 0\n\n    def test_relotp(self):\n        self.c_n = self._n",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 40.0,
+        "passes": 31.0,
+        "bytes_per_pass": 4.13
+      }
+    },
+    "python_2": {
+      "text": " default\n    if content == 'subject':\n        return 'http://s2.com-type/description/com/value/0/3/0/1/1/1/1/2.0/0/2/2.1/1/3.1/1",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 64.0,
+        "passes": 62.0,
+        "bytes_per_pass": 2.06
+      }
+    }
+  }
+}

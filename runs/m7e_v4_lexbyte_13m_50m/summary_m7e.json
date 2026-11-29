@@ -1,0 +1,129 @@
+{
+  "config": {
+    "name": "lexbyte-13m",
+    "vocab_shortlist": 4096,
+    "p_max": 8,
+    "d_char": 64,
+    "d_core": 384,
+    "n_core_layers": 8,
+    "core_heads": 6,
+    "core_kv_heads": 2,
+    "core_ffn": 768,
+    "d_loc": 128,
+    "n_dec_layers": 2,
+    "dec_heads": 4,
+    "dec_ffn": 256,
+    "seq_patches": 448,
+    "rope_theta": 10000.0,
+    "kv_share_every": 1,
+    "split_digits": true,
+    "code_delims": true,
+    "aux_head_spell_weight": 0.15
+  },
+  "params": {
+    "total": 13247809,
+    "head_tied": 1572864,
+    "encoder": 656577,
+    "core": 10230144,
+    "micro_decoder": 788224
+  },
+  "act_m_per_byte": 2.877,
+  "val_edu_coverage": {
+    "n_seqs": 1863.0,
+    "eval_bytes": 4183134.0,
+    "mean_bpp": 5.023,
+    "head_patch_pct": 71.91,
+    "head_byte_pct": 61.78
+  },
+  "val_code_coverage": {
+    "n_seqs": 2114.0,
+    "eval_bytes": 4183247.0,
+    "mean_bpp": 4.427,
+    "head_patch_pct": 67.09,
+    "head_byte_pct": 54.48
+  },
+  "bytes_seen": 50911352,
+  "total_sec": 391.2,
+  "avg_bytes_per_sec": 130138.0,
+  "peak_gb": 2.921,
+  "val_edu": {
+    "full_bpb": 2.1316,
+    "bpb_64_seqs": 2.0629,
+    "head_bpb": 0.8786,
+    "escape_bpb": 0.0842,
+    "tail_spell_bpb": 1.1687,
+    "bytes_eval": 4167576.0,
+    "eval_bps": 644632.0
+  },
+  "val_code": {
+    "full_bpb": 2.1003,
+    "bpb_64_seqs": 2.2458,
+    "head_bpb": 0.5455,
+    "escape_bpb": 0.0738,
+    "tail_spell_bpb": 1.4811,
+    "bytes_eval": 4179226.0,
+    "eval_bps": 569273.0
+  },
+  "zero_core_edu": 4.3073,
+  "zero_core_code": 5.2177,
+  "algo_id": {
+    "exact_match": 0.07,
+    "answer_bpb": 1.8492,
+    "correct": 14,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1818,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.07,
+    "answer_bpb": 4.9914,
+    "correct": 14,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1014,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the people are standing from the country and the country, in the fauther of mersan secreations and the story of the predents of ",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 24.0,
+        "bytes_per_core_call": 5.33,
+        "atomic_head_frac": 0.583
+      }
+    },
+    "english_2": {
+      "text": "realing changes in the radium and strike to the minoness filling to decress the finder or sating the spines. The disculation of ",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 23.0,
+        "bytes_per_core_call": 5.57,
+        "atomic_head_frac": 0.391
+      }
+    },
+    "python": {
+      "text": "return [argetrate]\n    elif self.birtersexcerts:\n        return getth.getEner(option, result='helter')\n    elif isinstance(log, ",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 25.0,
+        "bytes_per_core_call": 5.12,
+        "atomic_head_frac": 0.48
+      }
+    },
+    "python_2": {
+      "text": "_ser\n    as clos:\n        set = [['prefild')\n    ren = self._sore_list_str\n    col_face = assament_filename(self._formathers)\n  ",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 32.0,
+        "bytes_per_core_call": 4.0,
+        "atomic_head_frac": 0.375
+      }
+    }
+  }
+}

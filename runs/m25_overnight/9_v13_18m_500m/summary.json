@@ -1,0 +1,81 @@
+{
+  "job": "brec_v13_18m_500m",
+  "params": 18781787,
+  "train_mb": 503.32,
+  "total_min": 176.1,
+  "peak_gb": 1.92,
+  "avg_bps": 47558.0,
+  "ssmax_mean": 0.5614,
+  "repaired_scalars": {
+    "char_alpha": 0.04443359375,
+    "step_scale": 0.04345703125,
+    "mode": "metal_compiled_bits"
+  },
+  "code_full": 0.7731,
+  "code_r2_full": 0.7811,
+  "edu_full": 1.3483,
+  "edu_r2_full": 1.3567,
+  "depth_code64": {
+    "R1": 0.8218,
+    "R2": 0.7465,
+    "R3": 0.7363,
+    "R4": 0.7499
+  },
+  "long_context": {
+    "2K": {
+      "code": 0.7403,
+      "edu": 1.2999
+    },
+    "4K": {
+      "code": 0.6508,
+      "edu": 1.2889
+    },
+    "8K": {
+      "code": 0.5654,
+      "edu": 1.2865
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 2.965
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.1794
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 2.8677
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.845,
+    "answer_bpb": 0.1588,
+    "prefix_aligned_frac": 1.0,
+    "correct": 169,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4727,
+      "multi_digit_add": 1.0,
+      "var_trace": 0.9737
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.175,
+    "answer_bpb": 5.2948,
+    "prefix_aligned_frac": 1.0,
+    "correct": 35,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2029,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2958
+    }
+  },
+  "kv_8k_kb": 3120.0,
+  "r3_8k_tps": 1027.4,
+  "r3_8k_bps": 5241.3,
+  "r2_8k_tps": 1242.1,
+  "r2_8k_bps": 6336.5
+}

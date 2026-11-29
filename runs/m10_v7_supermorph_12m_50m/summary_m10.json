@@ -1,0 +1,162 @@
+{
+  "config": {
+    "name": "supermorph-12m",
+    "vocab_size": 8192,
+    "max_token_bytes": 16,
+    "d_char": 16,
+    "char_hidden": 96,
+    "id_rank": 96,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 896,
+    "kv_share_every": 2,
+    "seq_len": 608,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "supermorph_8k"
+  },
+  "params": {
+    "total": 12053649,
+    "char_head": 888849,
+    "core": 11016576,
+    "mtp": 148224
+  },
+  "layer_token_steps": 4864,
+  "act_m_per_byte": 4.255,
+  "kv_ratio_vs_b0": 0.459,
+  "tokenizer_bpt": {
+    "tok_info": {
+      "stage1_vocab": 6144,
+      "final_vocab": 8192,
+      "stage2_superwords_added": 2048,
+      "s2_sample_token_reduction_pct": 22.66,
+      "top_superwords": [
+        "'a='",
+        "'; b'",
+        "' = '",
+        "'self.'",
+        "'c-'",
+        "'of the '",
+        "', and '",
+        "'. The '",
+        "'\\n    def '",
+        "'\u2019s '",
+        "\"', '\"",
+        "'\\n        if '",
+        "'is a '",
+        "'to be '",
+        "': \"'",
+        "'%s'",
+        "'else:'",
+        "'such as '",
+        "'EFI'",
+        "'assertEqual('"
+      ]
+    },
+    "train": {
+      "bytes": 262144000.0,
+      "tokens": 78764224.0,
+      "bpt": 3.3282
+    },
+    "val_edu": {
+      "bytes": 4194304.0,
+      "tokens": 1102355.0,
+      "bpt": 3.8049
+    },
+    "val_code": {
+      "bytes": 4194304.0,
+      "tokens": 1213215.0,
+      "bpt": 3.4572
+    }
+  },
+  "bytes_seen": 50218091,
+  "total_sec": 444.0,
+  "avg_bytes_per_sec": 113104.0,
+  "peak_gb": 3.731,
+  "val_edu": {
+    "full_bpb": 2.0436,
+    "bpb_64_seqs": 1.9933,
+    "bytes_eval": 4175512.0,
+    "exact_bpt": 3.8047,
+    "eval_bps": 517576.0
+  },
+  "val_code": {
+    "full_bpb": 1.7234,
+    "bpb_64_seqs": 1.8194,
+    "bytes_eval": 4179631.0,
+    "exact_bpt": 3.4567,
+    "eval_bps": 660623.0
+  },
+  "xray": {
+    "char_alpha": 1.1058,
+    "edu_0_char": 3.1883,
+    "edu_0_eid": 3.312,
+    "code_0_char": 3.9418,
+    "code_0_eid": 3.3086
+  },
+  "algo_id": {
+    "exact_match": 0.055,
+    "answer_bpb": 1.8572,
+    "prefix_aligned_frac": 1.0,
+    "correct": 11,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1455,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0395
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.06,
+    "answer_bpb": 5.3429,
+    "prefix_aligned_frac": 1.0,
+    "correct": 12,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.087,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0845
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the emerms of the SDAA can be generally able to feel sure to take the work. You can see this time of to understand your work. Wh",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 24.0,
+        "passes": 18.0,
+        "bytes_per_pass": 7.11
+      }
+    },
+    "english_2": {
+      "text": "of birth and food testing suggests the treatment of an arter.\n113 Kj\u00c3\ufffdi\ufffd Oj\u00f1 B\u00f4\ufffd D\u00ee Ia\u00f1z\ufffd\u013f L\u00d3\ufffd H\u00f6\ufffd\u00a3 T\u0136\ufffd D\u00f1\u00f1 L\u00fd R\u00f1",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 26.0,
+        "passes": 17.0,
+        "bytes_per_pass": 7.53
+      }
+    },
+    "python": {
+      "text": "len(len(len(argv, +3, 0) != (np.array(10):\n        return (len(0, 0)\n    assert_equal(0, 32, 0)\n    assert_equal(0, 0)\n    asser",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 32.0,
+        "passes": 33.0,
+        "bytes_per_pass": 3.88
+      }
+    },
+    "python_2": {
+      "text": "array([1, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 41.0,
+        "passes": 34.0,
+        "bytes_per_pass": 3.76
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "opt": "muon",
+  "config": {
+    "name": "morphchar-v4-12m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1280,
+    "kv_share_every": 2,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 12571849,
+    "char_head": 1781785,
+    "core": 10641840,
+    "mtp": 148224
+  },
+  "layer_token_steps": 5888,
+  "act_m_per_byte": 4.994,
+  "kv_ratio_vs_b0": 0.553,
+  "tokenizer_bpt": {
+    "train": {
+      "bytes": 262144000.0,
+      "tokens": 94946162.0,
+      "bpt": 2.761
+    },
+    "val_edu": {
+      "bytes": 4194304.0,
+      "tokens": 1145038.0,
+      "bpt": 3.663
+    },
+    "val_code": {
+      "bytes": 4194304.0,
+      "tokens": 1336661.0,
+      "bpt": 3.1379
+    }
+  },
+  "bytes_seen": 50202233,
+  "total_sec": 419.0,
+  "avg_bytes_per_sec": 119817.0,
+  "peak_gb_fp32": 4.233,
+  "peak_gb_bf16": 2.36,
+  "speed_bf16_bps": 91072.0,
+  "val_edu": {
+    "full_bpb": 1.6688,
+    "bpb_64_seqs": 1.6186,
+    "bytes_eval": 4178573.0,
+    "exact_bpt": 3.6631,
+    "eval_bps": 817479.0
+  },
+  "val_code": {
+    "full_bpb": 1.1368,
+    "bpb_64_seqs": 1.121,
+    "bytes_eval": 4188303.0,
+    "exact_bpt": 3.1379,
+    "eval_bps": 699701.0
+  },
+  "xray": {
+    "char_alpha": 1.118,
+    "edu_0_char": 3.2052,
+    "edu_0_eid": 3.2101,
+    "code_0_char": 4.0715,
+    "code_0_eid": 3.8533
+  },
+  "algo_id": {
+    "exact_match": 0.16,
+    "answer_bpb": 1.2834,
+    "prefix_aligned_frac": 1.0,
+    "correct": 32,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1636,
+      "multi_digit_add": 0.029,
+      "var_trace": 0.2763
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.1,
+    "answer_bpb": 3.8402,
+    "prefix_aligned_frac": 1.0,
+    "correct": 20,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1884,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the Stock Functions and the ABBK to the Military Military Society of the Battle of the Kalas in the Battle of Age, the Battle o",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 25.0,
+        "passes": 21.0,
+        "bytes_per_pass": 6.1
+      }
+    },
+    "english_2": {
+      "text": " is the first readers of the photo of our B-84 of the original text.\nThe Earth\u2019s size is a 61-year-year-year-year-year-year-ye",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 43.0,
+        "passes": 25.0,
+        "bytes_per_pass": 5.12
+      }
+    },
+    "python": {
+      "text": " not not not d:\n        if not not n:\n            return\n\n        if not n:\n            return\n\n        if not n:\n            re",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 51.0,
+        "passes": 32.0,
+        "bytes_per_pass": 4.0
+      }
+    },
+    "python_2": {
+      "text": " open(e.g.dir() + \".join(str(1))\n    left, offset, value = value\n\n    def _get_split(self, output):\n        return output\n    de",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 34.0,
+        "passes": 21.0,
+        "bytes_per_pass": 6.1
+      }
+    }
+  }
+}

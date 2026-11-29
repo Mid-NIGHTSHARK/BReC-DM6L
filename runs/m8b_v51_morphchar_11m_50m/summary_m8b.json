@@ -1,0 +1,132 @@
+{
+  "config": {
+    "name": "morphchar-11m-v2",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 32,
+    "id_rank": 96,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 768,
+    "kv_share_every": 2,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v2"
+  },
+  "params": {
+    "total": 11408417,
+    "char_head": 1422497,
+    "core": 9837696,
+    "mtp": 148224
+  },
+  "act_m_per_byte": 4.756,
+  "kv_ratio_vs_b0": 0.559,
+  "tokenizer_bpt": {
+    "train": {
+      "bytes": 262144000.0,
+      "tokens": 96024989.0,
+      "bpt": 2.73
+    },
+    "val_edu": {
+      "bytes": 4194304.0,
+      "tokens": 1166724.0,
+      "bpt": 3.5949
+    },
+    "val_code": {
+      "bytes": 4194304.0,
+      "tokens": 1314392.0,
+      "bpt": 3.1911
+    }
+  },
+  "bytes_seen": 50178065,
+  "total_sec": 572.3,
+  "avg_bytes_per_sec": 87684.0,
+  "peak_gb": 4.352,
+  "val_edu": {
+    "full_bpb": 2.0181,
+    "bpb_64_seqs": 1.9582,
+    "bytes_eval": 4185346.0,
+    "exact_bpt": 3.5949,
+    "eval_bps": 634862.0
+  },
+  "val_code": {
+    "full_bpb": 1.8078,
+    "bpb_64_seqs": 1.9321,
+    "bytes_eval": 4183896.0,
+    "exact_bpt": 3.1908,
+    "eval_bps": 562642.0
+  },
+  "xray": {
+    "char_alpha": 0.6535,
+    "edu_0_char": 3.1081,
+    "edu_0_eid": 2.6308,
+    "code_0_char": 3.4665,
+    "code_0_eid": 3.0222
+  },
+  "algo_id": {
+    "exact_match": 0.05,
+    "answer_bpb": 1.7679,
+    "prefix_aligned_frac": 1.0,
+    "correct": 10,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1273,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0395
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.09,
+    "answer_bpb": 5.589,
+    "prefix_aligned_frac": 1.0,
+    "correct": 18,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the market was not the first of the literary of the Star and the Heman. The Mutrie is the importance of the \"The Nasti Donanic P",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 23.0,
+        "passes": 23.0,
+        "bytes_per_pass": 5.57
+      }
+    },
+    "english_2": {
+      "text": "is the most than the ways of the transmission is no renact, including the battle of the trulation, the were of the sin, and the ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 32.0,
+        "passes": 28.0,
+        "bytes_per_pass": 4.57
+      }
+    },
+    "python": {
+      "text": "self.stop.exist(p)\n    else:\n        self.estimator.login(d)\n    else:\n      self.rc.read()\n\n    def test_rops(self):\n        \"\"",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 125.0,
+        "passes": 66.0,
+        "bytes_per_pass": 1.94
+      }
+    },
+    "python_2": {
+      "text": "s.adu.get(stdout, 'string')\n    if not context.ips.commit(result, 'name'),\n        else:\n            return True\n\n    def resend",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 86.0,
+        "passes": 46.0,
+        "bytes_per_pass": 2.78
+      }
+    }
+  }
+}

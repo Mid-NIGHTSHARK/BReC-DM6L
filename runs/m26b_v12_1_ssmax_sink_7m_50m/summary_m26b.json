@@ -1,0 +1,122 @@
+{
+  "config": {
+    "name": "brec-v12.1-7m",
+    "vocab_size": 8192,
+    "max_token_bytes": 16,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1024,
+    "swa_window": 128,
+    "n_loops": 3,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "use_checkpoint": true,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 6829496,
+    "active_core_r3": 9713093,
+    "active_core_r2": 7296882
+  },
+  "total_sec": 483.7,
+  "avg_bytes_per_sec": 103786.0,
+  "peak_gb_fp32": 3.455,
+  "val_edu": {
+    "full_bpb": 1.6728,
+    "bpb_64_seqs": 1.6242
+  },
+  "val_code": {
+    "full_bpb": 1.1083,
+    "bpb_64_seqs": 1.0658
+  },
+  "depth_r1_to_r6": {
+    "edu64": {
+      "R1": 1.7909,
+      "R2": 1.651,
+      "R3": 1.6242,
+      "R4": 1.6418,
+      "R5": 1.6836,
+      "R6": 1.7443
+    },
+    "code64": {
+      "R1": 1.3429,
+      "R2": 1.0932,
+      "R3": 1.0658,
+      "R4": 1.0955,
+      "R5": 1.1565,
+      "R6": 1.2458
+    }
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.1079,
+      "edu": 1.6246
+    },
+    "4K": {
+      "code": 1.0067,
+      "edu": 1.6123
+    },
+    "8K": {
+      "code": 0.9099,
+      "edu": 1.6105
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.6931
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.8262
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.9975
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.065,
+    "answer_bpb": 1.3872,
+    "prefix_aligned_frac": 1.0,
+    "correct": 13,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1273,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0789
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.08,
+    "answer_bpb": 4.7477,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0845
+    }
+  },
+  "decode_8k": {
+    "R2": {
+      "tok_per_sec": 1453.7,
+      "decode_bytes_per_sec": 6166.9,
+      "kv_fp16_kb": 1160.0,
+      "prefill_ms": 8.99
+    },
+    "R3": {
+      "tok_per_sec": 1228.2,
+      "decode_bytes_per_sec": 6284.7,
+      "kv_fp16_kb": 1224.0,
+      "prefill_ms": 11.53
+    }
+  }
+}

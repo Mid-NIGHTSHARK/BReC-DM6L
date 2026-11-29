@@ -1,0 +1,119 @@
+{
+  "config": {
+    "name": "morphloop-v11d-delta-nope-7m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1024,
+    "swa_window": 128,
+    "chunk_size": 64,
+    "n_loops": 3,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "use_checkpoint": true,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 7011966,
+    "char_head": 1781785,
+    "gdn_block": 1384018,
+    "mtp": 148224
+  },
+  "total_sec": 530.9,
+  "avg_bytes_per_sec": 94558.0,
+  "peak_gb_fp32": 3.604,
+  "val_edu": {
+    "full_bpb": 1.6894,
+    "bpb_64_seqs": 1.6385
+  },
+  "val_code": {
+    "full_bpb": 1.1368,
+    "bpb_64_seqs": 1.0988
+  },
+  "depth_r1_to_r6": {
+    "edu64": {
+      "R1": 1.8149,
+      "R2": 1.6666,
+      "R3": 1.6385,
+      "R4": 1.656,
+      "R5": 1.6968,
+      "R6": 1.7527
+    },
+    "code64": {
+      "R1": 1.3402,
+      "R2": 1.1267,
+      "R3": 1.0988,
+      "R4": 1.1258,
+      "R5": 1.1849,
+      "R6": 1.2699
+    }
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.1358,
+      "edu": 1.6398
+    },
+    "4K": {
+      "code": 1.0531,
+      "edu": 1.6274
+    },
+    "8K": {
+      "code": 0.9818,
+      "edu": 1.6261
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.08,
+    "answer_bpb": 1.2693,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.09,
+    "answer_bpb": 3.8456,
+    "prefix_aligned_frac": 1.0,
+    "correct": 18,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1304,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.1268
+    }
+  },
+  "bench": {
+    "512 B": {
+      "tok_per_sec": 1264.3,
+      "decode_bytes_per_sec": 4276.9,
+      "state_fp16_kb": 433.5,
+      "prefill_ms": 2.99,
+      "ratio_vs_b0": 0.3519
+    },
+    "4096 B": {
+      "tok_per_sec": 1262.7,
+      "decode_bytes_per_sec": 4355.4,
+      "state_fp16_kb": 903.5,
+      "prefill_ms": 9.27,
+      "ratio_vs_b0": 0.2241
+    },
+    "8192 B": {
+      "tok_per_sec": 1204.1,
+      "decode_bytes_per_sec": 4459.0,
+      "state_fp16_kb": 1444.5,
+      "prefill_ms": 17.91,
+      "ratio_vs_b0": 0.1996
+    }
+  }
+}

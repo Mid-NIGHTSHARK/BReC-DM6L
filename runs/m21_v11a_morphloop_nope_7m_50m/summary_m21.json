@@ -1,0 +1,106 @@
+{
+  "config": {
+    "name": "morphloop-v11a-nope-7m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1024,
+    "swa_window": 128,
+    "n_loops": 3,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "use_checkpoint": true,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 6810802,
+    "char_head": 1781785,
+    "core": 4732184,
+    "parcae": 148609,
+    "mtp": 148224
+  },
+  "total_sec": 444.9,
+  "avg_bytes_per_sec": 112847.0,
+  "peak_gb_fp32": 3.596,
+  "val_edu_r3": {
+    "full_bpb": 1.6747,
+    "bpb_64_seqs": 1.626
+  },
+  "val_code_r3": {
+    "full_bpb": 1.112,
+    "bpb_64_seqs": 1.0683
+  },
+  "depth_r1_to_r6": {
+    "edu64": {
+      "R1": 1.7724,
+      "R2": 1.6495,
+      "R3": 1.626,
+      "R4": 1.6409,
+      "R5": 1.6783,
+      "R6": 1.7318
+    },
+    "code64": {
+      "R1": 1.2735,
+      "R2": 1.0903,
+      "R3": 1.0683,
+      "R4": 1.0953,
+      "R5": 1.1572,
+      "R6": 1.2505
+    }
+  },
+  "long_context": {
+    "BReC-v10.1 (Global-RoPE, M20A)": {
+      "code_2K": 1.1258,
+      "edu_2K": 1.6286,
+      "code_4K": 1.0674,
+      "edu_4K": 1.616,
+      "code_8K": 1.0514,
+      "edu_8K": 1.6154
+    },
+    "BReC-v11a (Global-NoPE)": {
+      "code_2K": 1.1092,
+      "edu_2K": 1.6267,
+      "code_4K": 1.0179,
+      "edu_4K": 1.6145,
+      "code_8K": 0.9423,
+      "edu_8K": 1.6144
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.09,
+    "answer_bpb": 1.409,
+    "prefix_aligned_frac": 1.0,
+    "correct": 18,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1455,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.1184
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.08,
+    "answer_bpb": 4.6961,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1304,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "kv_8k": {
+    "tok_per_sec": 1222.2,
+    "decode_bytes_per_sec": 5127.5,
+    "kv_fp16_kb": 1322.0,
+    "prefill_ms": 12.3
+  }
+}

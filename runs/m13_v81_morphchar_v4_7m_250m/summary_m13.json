@@ -1,0 +1,188 @@
+{
+  "config": {
+    "name": "morphchar-v4-7m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 128,
+    "id_rank": 128,
+    "d_model": 256,
+    "n_layers": 8,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "d_ffn": 1024,
+    "kv_share_every": 2,
+    "use_qk_norm": true,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 6741561,
+    "char_head": 1157145,
+    "core": 5518368,
+    "mtp": 66048
+  },
+  "act_m_per_byte": 2.758,
+  "bytes_seen": 251106539,
+  "total_sec": 1246.4,
+  "avg_bytes_per_sec": 201462.0,
+  "peak_gb_fp32": 3.572,
+  "scaling_curve": [
+    {
+      "step": 774,
+      "bytes_seen": 24958868,
+      "lr": 0.001972,
+      "train_bpb": 1.6185,
+      "char_alpha": 1.1316,
+      "grad_norm": 0.7802,
+      "bytes_per_sec": 201382.0,
+      "peak_gb": 3.572,
+      "milestone": "25mb",
+      "val_edu_64": 1.8339,
+      "val_code_64": 1.3958
+    },
+    {
+      "step": 1549,
+      "bytes_seen": 50202233,
+      "lr": 0.001853,
+      "train_bpb": 1.5556,
+      "char_alpha": 1.1382,
+      "grad_norm": 0.9322,
+      "bytes_per_sec": 202475.0,
+      "peak_gb": 3.572,
+      "milestone": "50mb",
+      "val_edu_64": 1.6651,
+      "val_code_64": 1.1215
+    },
+    {
+      "step": 3874,
+      "bytes_seen": 125456170,
+      "lr": 0.001089,
+      "train_bpb": 1.2097,
+      "char_alpha": 1.1443,
+      "grad_norm": 0.8839,
+      "bytes_per_sec": 202191.0,
+      "peak_gb": 3.572,
+      "milestone": "125mb",
+      "val_edu_64": 1.5242,
+      "val_code_64": 0.9869
+    },
+    {
+      "step": 7750,
+      "bytes_seen": 251106539,
+      "lr": 0.0001,
+      "train_bpb": 1.317,
+      "char_alpha": 1.2376,
+      "grad_norm": 0.8345,
+      "bytes_per_sec": 202632.0,
+      "peak_gb": 3.572,
+      "milestone": "250mb",
+      "val_edu_64": 1.4346,
+      "val_code_64": 0.8836,
+      "val_edu_full": 1.4804,
+      "val_code_full": 0.903
+    }
+  ],
+  "val_edu": {
+    "full_bpb": 1.4804,
+    "bpb_64_seqs": 1.4346,
+    "bytes_eval": 4178573.0,
+    "exact_bpt": 3.6631,
+    "eval_bps": 1258040.0
+  },
+  "val_code": {
+    "full_bpb": 0.903,
+    "bpb_64_seqs": 0.8836,
+    "bytes_eval": 4188303.0,
+    "exact_bpt": 3.1379,
+    "eval_bps": 1077779.0
+  },
+  "xray": {
+    "char_alpha": 1.2376,
+    "edu_0_char": 3.6389,
+    "edu_0_eid": 4.3851,
+    "code_0_char": 4.6643,
+    "code_0_eid": 6.104
+  },
+  "algo_id": {
+    "exact_match": 0.725,
+    "answer_bpb": 0.2445,
+    "prefix_aligned_frac": 1.0,
+    "correct": 145,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4,
+      "multi_digit_add": 0.971,
+      "var_trace": 0.7368
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.155,
+    "answer_bpb": 3.8021,
+    "prefix_aligned_frac": 1.0,
+    "correct": 31,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1159,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.3239
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the highest contribution of science is also the main source of science.\nThe Business and Practice\nThe most important is the his",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 31.0,
+        "passes": 26.0,
+        "bytes_per_pass": 4.92
+      }
+    },
+    "english_2": {
+      "text": ", and the reader in a variety of cases.\n\nThe actual gut is not the case in which we could get involved in the process of detecti",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 59.0,
+        "passes": 38.0,
+        "bytes_per_pass": 3.37
+      }
+    },
+    "python": {
+      "text": " (n == 0) and n == 0 and n == 0 and n == 0 and n == 0):\n        return True\n    else:\n        return False\n\n\ndef main():\n    \"\"\"",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 33.0,
+        "passes": 21.0,
+        "bytes_per_pass": 6.1
+      }
+    },
+    "python_2": {
+      "text": " nl.split()\n    nl = int(left.split())\n    nl = int(right)\n    nl = int(left)\n    nl.append(nl)\n    nl.append(nl)\n    nl.append(",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 58.0,
+        "passes": 31.0,
+        "bytes_per_pass": 4.13
+      }
+    }
+  },
+  "kv_inference_bench": {
+    "mc_v4_7m": {
+      "decode_bps": 7351.7,
+      "ms_per_byte": 0.136,
+      "prefill_ms": 1.37,
+      "kv_fp16_kb": 224.0
+    },
+    "b0_20m": {
+      "decode_bps": 6679.3,
+      "ms_per_byte": 0.15,
+      "prefill_ms": 1.5,
+      "kv_fp16_kb": 412.0
+    },
+    "speedup_vs_b0": 1.1,
+    "live_kv_ratio_vs_b0": 0.544
+  }
+}

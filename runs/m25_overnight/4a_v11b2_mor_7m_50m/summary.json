@@ -1,0 +1,66 @@
+{
+  "job": "brec_v11b2_mor_7m_50m",
+  "params": 6812340,
+  "active_core": 4880409,
+  "train_mb": 50.33,
+  "total_min": 5.9,
+  "peak_gb": 3.08,
+  "avg_bps": 141886.0,
+  "code_full": 1.1416,
+  "edu_full": 1.6949,
+  "code_r2": 0.0,
+  "code_r3": 0.0,
+  "avg_loops": 1.0,
+  "long_context": {
+    "2K": {
+      "code": 1.1373,
+      "edu": 1.6451
+    },
+    "4K": {
+      "code": 1.0531,
+      "edu": 1.6313
+    },
+    "8K": {
+      "code": 0.9843,
+      "edu": 1.6284
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.0715
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.3221
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.5843
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.05,
+    "answer_bpb": 1.3964,
+    "prefix_aligned_frac": 1.0,
+    "correct": 10,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1091,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.0395
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.08,
+    "answer_bpb": 4.0388,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1304,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  }
+}

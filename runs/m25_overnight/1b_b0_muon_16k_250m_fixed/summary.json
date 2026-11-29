@@ -1,0 +1,67 @@
+{
+  "job": "b0_muon_16k_250m_fixed",
+  "params": 19029120,
+  "muon_params": 12582912,
+  "adam_params": 6446208,
+  "train_mb": 251.66,
+  "total_min": 36.9,
+  "peak_gb": 4.23,
+  "avg_bps": 113800.0,
+  "code_full": 0.8715,
+  "edu_full": 1.4252,
+  "long_context": {
+    "2K": {
+      "code": 0.8661,
+      "edu": 1.3779
+    },
+    "4K": {
+      "code": 0.9571,
+      "edu": 1.4565
+    },
+    "8K": {
+      "code": 1.4816,
+      "edu": 1.6723
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 16.7,
+      "ans_bpb": 2.8415
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 5.9735
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 8.1526
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.39,
+    "answer_bpb": 1.069,
+    "prefix_aligned_frac": 1.0,
+    "correct": 78,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4545,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.6974
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.16,
+    "answer_bpb": 4.399,
+    "prefix_aligned_frac": 1.0,
+    "correct": 32,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2174,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2394
+    }
+  },
+  "kv_8k_kb": 5768.0,
+  "decode_8k_tps": 0.0,
+  "decode_8k_bps": 4502.0
+}

@@ -1,0 +1,201 @@
+{
+  "config": {
+    "name": "morphchar-v4-27m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 256,
+    "id_rank": 256,
+    "d_model": 512,
+    "n_layers": 10,
+    "n_heads": 8,
+    "n_kv_heads": 2,
+    "d_ffn": 1792,
+    "kv_share_every": 2,
+    "use_qk_norm": true,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 27003433,
+    "char_head": 2439193,
+    "core": 24301072,
+    "mtp": 263168
+  },
+  "act_m_per_byte": 10.336,
+  "live_kv_ratio_vs_b0": 0.795,
+  "bytes_seen": 503469959,
+  "total_sec": 5955.1,
+  "avg_bytes_per_sec": 84544.0,
+  "peak_gb": 4.654,
+  "scaling_curve": [
+    {
+      "step": 775,
+      "bytes_seen": 50303643,
+      "lr": 0.001775,
+      "train_bpb": 1.3853,
+      "char_alpha": 0.9388,
+      "grad_norm": 1.5103,
+      "bytes_per_sec": 86452.0,
+      "peak_gb": 4.654,
+      "milestone": "50mb",
+      "val_edu_64": 1.6218,
+      "val_code_64": 1.1114
+    },
+    {
+      "step": 1940,
+      "bytes_seen": 125803697,
+      "lr": 0.001585,
+      "train_bpb": 1.2754,
+      "char_alpha": 0.7071,
+      "grad_norm": 0.8578,
+      "bytes_per_sec": 85460.0,
+      "peak_gb": 4.654,
+      "milestone": "125mb",
+      "val_edu_64": 1.4593,
+      "val_code_64": 0.8949
+    },
+    {
+      "step": 3880,
+      "bytes_seen": 251666045,
+      "lr": 0.00098,
+      "train_bpb": 1.1218,
+      "char_alpha": 0.5573,
+      "grad_norm": 0.6197,
+      "bytes_per_sec": 85169.0,
+      "peak_gb": 4.654,
+      "milestone": "250mb",
+      "val_edu_64": 1.3621,
+      "val_code_64": 0.8058,
+      "val_edu_full": 1.4061,
+      "val_code_full": 0.8149,
+      "algo_id_em": 0.74,
+      "algo_id_add": 1.0,
+      "algo_ood_em": 0.155
+    },
+    {
+      "step": 7761,
+      "bytes_seen": 503469959,
+      "lr": 9e-05,
+      "train_bpb": 1.0596,
+      "char_alpha": 0.6201,
+      "grad_norm": 0.8094,
+      "bytes_per_sec": 84847.0,
+      "peak_gb": 4.654,
+      "milestone": "final",
+      "val_edu_64": 1.2786,
+      "val_code_64": 0.7234,
+      "val_edu_full": 1.318,
+      "val_code_full": 0.7358
+    }
+  ],
+  "val_edu": {
+    "full_bpb": 1.318,
+    "bpb_64_seqs": 1.2786,
+    "bytes_eval": 4178573.0,
+    "exact_bpt": 3.6631,
+    "eval_bps": 424114.0
+  },
+  "val_code": {
+    "full_bpb": 0.7358,
+    "bpb_64_seqs": 0.7234,
+    "bytes_eval": 4188303.0,
+    "exact_bpt": 3.1379,
+    "eval_bps": 364827.0
+  },
+  "xray": {
+    "char_alpha": 0.6201,
+    "edu_0_char": 3.2562,
+    "edu_0_eid": 3.4968,
+    "code_0_char": 4.4202,
+    "code_0_eid": 4.364
+  },
+  "algo_id": {
+    "exact_match": 0.8,
+    "answer_bpb": 0.1535,
+    "prefix_aligned_frac": 1.0,
+    "correct": 160,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.3455,
+      "multi_digit_add": 1.0,
+      "var_trace": 0.9474
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.185,
+    "answer_bpb": 5.2578,
+    "prefix_aligned_frac": 1.0,
+    "correct": 37,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2319,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2958
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the international community is not a part of the national community but it is a part of the international community.\nThe 1977 s",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 35.0,
+        "passes": 24.0,
+        "bytes_per_pass": 5.33
+      }
+    },
+    "english_2": {
+      "text": " is used to create electronic browser, i.e. the content of the computer.\nThe underlying equipment and devices for the computer a",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 27.0,
+        "passes": 23.0,
+        "bytes_per_pass": 5.57
+      }
+    },
+    "python": {
+      "text": " n == 1:\n        return 0\n    elif n == 2:\n        return 0\n    elif n == 3:\n        return 0\n    else:\n        return 0\n\n\ndef t",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 52.0,
+        "passes": 34.0,
+        "bytes_per_pass": 3.76
+      }
+    },
+    "python_2": {
+      "text": " line.split('=', 1)\n    return line\n\ndef binary_script(code, target):\n    \"\"\"Converts binary code to binary_script.\"\"\"\n    retur",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 58.0,
+        "passes": 32.0,
+        "bytes_per_pass": 4.0
+      }
+    }
+  },
+  "kv_inference_bench": {
+    "b0_fp32": {
+      "decode_bps": 6707.7,
+      "ms_per_byte": 0.149,
+      "prefill_ms": 1.48,
+      "kv_banks": 8,
+      "kv_fp16_kb": 412.0
+    },
+    "mc27_fp32": {
+      "decode_bps": 3596.6,
+      "ms_per_byte": 0.278,
+      "prefill_ms": 2.1,
+      "kv_banks": 5,
+      "kv_fp16_kb": 327.5
+    },
+    "mc27_bf16": {
+      "decode_bps": 5855.4,
+      "ms_per_byte": 0.171,
+      "prefill_ms": 1.85,
+      "kv_banks": 5,
+      "kv_fp16_kb": 280.0
+    }
+  }
+}

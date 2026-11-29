@@ -1,0 +1,133 @@
+{
+  "config": {
+    "name": "morphchar-11m-v3",
+    "vocab_size": 4096,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 96,
+    "id_rank": 128,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 768,
+    "kv_share_every": 2,
+    "seq_len": 800,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc4k_v2"
+  },
+  "params": {
+    "total": 10629273,
+    "char_head": 644121,
+    "core": 9836928,
+    "mtp": 148224
+  },
+  "act_m_per_byte": 4.515,
+  "kv_ratio_vs_b0": 0.604,
+  "tokenizer_bpt": {
+    "train": {
+      "bytes": 262144000.0,
+      "tokens": 103735599.0,
+      "bpt": 2.527
+    },
+    "val_edu": {
+      "bytes": 4194304.0,
+      "tokens": 1319823.0,
+      "bpt": 3.1779
+    },
+    "val_code": {
+      "bytes": 4194304.0,
+      "tokens": 1459940.0,
+      "bpt": 2.8729
+    }
+  },
+  "bytes_seen": 48811259,
+  "total_sec": 511.8,
+  "avg_bytes_per_sec": 95366.0,
+  "peak_gb": 4.55,
+  "val_edu": {
+    "full_bpb": 1.966,
+    "bpb_64_seqs": 1.9074,
+    "bytes_eval": 4184388.0,
+    "exact_bpt": 3.1778,
+    "eval_bps": 694532.0
+  },
+  "val_code": {
+    "full_bpb": 1.5431,
+    "bpb_64_seqs": 1.5745,
+    "bytes_eval": 4186955.0,
+    "exact_bpt": 2.8729,
+    "eval_bps": 628898.0
+  },
+  "xray": {
+    "char_alpha": 1.0834,
+    "edu_0_char": 3.2863,
+    "edu_0_eid": 3.5206,
+    "code_0_char": 3.5045,
+    "code_0_eid": 3.8193
+  },
+  "algo_id": {
+    "exact_match": 0.065,
+    "answer_bpb": 1.85,
+    "prefix_aligned_frac": 1.0,
+    "correct": 13,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1636,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.085,
+    "answer_bpb": 4.4103,
+    "prefix_aligned_frac": 1.0,
+    "correct": 17,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the article's work of an understanding of the element of the Skyyy, and the the flight of the word of the Tyeni and the Standy, ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 41.0,
+        "passes": 28.0,
+        "bytes_per_pass": 4.57
+      }
+    },
+    "english_2": {
+      "text": "of existing techniques of the government public. When there are in the state of the molection of the psychological organisism, t",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 51.0,
+        "passes": 40.0,
+        "bytes_per_pass": 3.2
+      }
+    },
+    "python": {
+      "text": "not ((self, self.self.obj):\n        return ((self.obj.sub_result) - (self.obj.sub_value)\n\n    def test_metadata(self):\n        r",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 98.0,
+        "passes": 52.0,
+        "bytes_per_pass": 2.46
+      }
+    },
+    "python_2": {
+      "text": "np.array(inr, list)\n    of_shape = np.array([inr, float) if range(inr, int) = np.array([inn, int) = np.array([inr, int) = np.arr",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 52.0,
+        "passes": 37.0,
+        "bytes_per_pass": 3.46
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "config": {
+    "name": "morphloop-v2-18m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 320,
+    "id_rank": 320,
+    "d_model": 640,
+    "n_heads": 10,
+    "n_kv_heads": 2,
+    "d_ffn": 2048,
+    "swa_window": 128,
+    "n_loops": 3,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 17992647,
+    "char_head": 3129369,
+    "core": 14452398,
+    "mtp": 410880
+  },
+  "bytes_seen": 503469959,
+  "total_sec": 6682.7,
+  "avg_bytes_per_sec": 75339.0,
+  "peak_gb": 4.89,
+  "scaling_curve": [
+    {
+      "step": 775,
+      "bytes_seen": 50303643,
+      "lr": 0.001578,
+      "train_bpb": 1.3836,
+      "char_alpha": 0.9237,
+      "grad_norm": 1.3254,
+      "bytes_per_sec": 77089.0,
+      "peak_gb": 4.89,
+      "milestone": "50mb",
+      "val_edu_64": 1.6135,
+      "val_code_64": 1.1183
+    },
+    {
+      "step": 1940,
+      "bytes_seen": 125803697,
+      "lr": 0.001409,
+      "train_bpb": 1.2915,
+      "char_alpha": 0.6916,
+      "grad_norm": 1.0454,
+      "bytes_per_sec": 76379.0,
+      "peak_gb": 4.89,
+      "milestone": "125mb",
+      "val_edu_64": 1.4706,
+      "val_code_64": 0.9345
+    },
+    {
+      "step": 3880,
+      "bytes_seen": 251666045,
+      "lr": 0.000871,
+      "train_bpb": 1.1404,
+      "char_alpha": 0.564,
+      "grad_norm": 0.6749,
+      "bytes_per_sec": 76092.0,
+      "peak_gb": 4.89,
+      "milestone": "250mb",
+      "val_edu_64": 1.381,
+      "val_code_64": 0.8368,
+      "val_edu_full": 1.4201,
+      "val_code_full": 0.8417,
+      "algo_id_em": 0.77,
+      "algo_id_add": 1.0,
+      "algo_id_var": 0.8816,
+      "algo_ood_em": 0.17
+    },
+    {
+      "step": 7761,
+      "bytes_seen": 503469959,
+      "lr": 8e-05,
+      "train_bpb": 1.0872,
+      "char_alpha": 0.6664,
+      "grad_norm": 0.8969,
+      "bytes_per_sec": 75631.0,
+      "peak_gb": 4.89,
+      "milestone": "final",
+      "val_edu_64": 1.2991,
+      "val_code_64": 0.7511,
+      "val_edu_full": 1.3365,
+      "val_code_full": 0.7616
+    }
+  ],
+  "val_edu": {
+    "full_bpb": 1.3365,
+    "bpb_64_seqs": 1.2991
+  },
+  "val_code": {
+    "full_bpb": 0.7616,
+    "bpb_64_seqs": 0.7511
+  },
+  "depth_scaling": {
+    "edu64": {
+      "R1": 1.814,
+      "R2": 1.409,
+      "R3": 1.2991,
+      "R4": 1.3282
+    },
+    "code64": {
+      "R1": 1.8469,
+      "R2": 0.9,
+      "R3": 0.7511,
+      "R4": 0.7951
+    }
+  },
+  "xray": {
+    "char_alpha": 0.6664,
+    "step_scales": [
+      0.204,
+      0.518,
+      1.121
+    ],
+    "inj_gates": [
+      0.0,
+      -0.563,
+      -0.049
+    ],
+    "edu_0_char": 3.0428,
+    "edu_0_eid": 3.4636,
+    "code_0_char": 4.0895,
+    "code_0_eid": 4.3825
+  },
+  "algo_id": {
+    "exact_match": 0.815,
+    "answer_bpb": 0.1549,
+    "prefix_aligned_frac": 1.0,
+    "correct": 163,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4545,
+      "multi_digit_add": 1.0,
+      "var_trace": 0.9079
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.165,
+    "answer_bpb": 4.7019,
+    "prefix_aligned_frac": 1.0,
+    "correct": 33,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2029,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2676
+    }
+  },
+  "demos": {
+    "english_1": {
+      "text": " it causes stroke and heart disease, such as diabetes or diarrhea.\nIn the case of a smoking teenage mothers who are pregnant at higher risk of developing ASD, there is little evide",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 34.0,
+        "passes": 22.0,
+        "bytes_per_pass": 5.82
+      }
+    },
+    "english_2": {
+      "text": " Solar System. The spectrum is from 40 to 59% (316,827 mi) - that is at least one-quarter in a single billion kilometer per year (sixty miles).\nSolar systems are used for processin",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 36.0,
+        "passes": 22.0,
+        "bytes_per_pass": 5.82
+      }
+    },
+    "story": {
+      "text": " the mountains of Sir John XVIII in 1852.\nThe two young riders were known for their presence by Czechoslovakia and Kenyan (Sonnell)-Hedgenus with its three heads, orbiting a nose o",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 33.0,
+        "passes": 21.0,
+        "bytes_per_pass": 6.1
+      }
+    },
+    "python_1": {
+      "text": " int(r)\n    if right:\n        return re.sub(r'\\s+', [int(r)[1]))\n\n\ndef _convert_arguments(args):\n    \"\"\"Convert a string to the argument in an input file.\"\"\"\n    import os as pkg_r",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 56.0,
+        "passes": 33.0,
+        "bytes_per_pass": 3.88
+      }
+    }
+  },
+  "kv_bench": {
+    "512 B": {
+      "b0_kv_kb": 464.0,
+      "ml_kv_kb": 357.0,
+      "kv_ratio": 0.769,
+      "b0_bps": 5223.6,
+      "ml_bps": 5180.1
+    },
+    "4096 B": {
+      "b0_kv_kb": 3276.0,
+      "ml_kv_kb": 771.5,
+      "kv_ratio": 0.236,
+      "b0_bps": 4479.9,
+      "ml_bps": 4876.8
+    },
+    "8192 B": {
+      "b0_kv_kb": 6548.0,
+      "ml_kv_kb": 1319.5,
+      "kv_ratio": 0.202,
+      "b0_bps": 3372.2,
+      "ml_bps": 1143.0
+    }
+  }
+}

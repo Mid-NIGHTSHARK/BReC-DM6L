@@ -1,0 +1,102 @@
+{
+  "config": {
+    "name": "patchbyte-11m",
+    "p_max": 8,
+    "d_char": 64,
+    "d_core": 384,
+    "n_core_layers": 8,
+    "core_heads": 6,
+    "core_kv_heads": 2,
+    "core_ffn": 768,
+    "d_loc": 192,
+    "n_dec_layers": 2,
+    "dec_heads": 4,
+    "dec_ffn": 384,
+    "seq_patches": 512,
+    "rope_theta": 10000.0,
+    "kv_share_every": 1
+  },
+  "params": {
+    "total": 11392832,
+    "encoder": 214208,
+    "core": 10229760,
+    "micro_decoder": 948864
+  },
+  "act_m_per_byte": 3.174,
+  "bytes_seen": 42296751,
+  "total_sec": 235.6,
+  "avg_bytes_per_sec": 179492.0,
+  "peak_gb": 4.879,
+  "val_edu": {
+    "full_bpb": 2.8497,
+    "bpb_64_seqs": 2.7973,
+    "seqs": 1680.0,
+    "bytes_eval": 4176560.0,
+    "mean_bytes_per_patch": 4.865,
+    "eval_bps": 813520.0
+  },
+  "val_code": {
+    "full_bpb": 3.2844,
+    "bpb_64_seqs": 3.4507,
+    "seqs": 1808.0,
+    "bytes_eval": 4178137.0,
+    "mean_bytes_per_patch": 4.522,
+    "eval_bps": 755929.0
+  },
+  "algo_id": {
+    "exact_match": 0.07,
+    "answer_bpb": 2.3586,
+    "correct": 14,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1818,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.06,
+    "answer_bpb": 3.2069,
+    "correct": 12,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.0725,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "also the courting in the be prove resurt of a and lactes the as a the be from and and poperts be of the have the betten bood are",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 30.0,
+        "bytes_per_core_call": 4.27
+      }
+    },
+    "english_2": {
+      "text": "the the of look and the the can a white the in the the had in to seachsed to the the the populate lites in see to desectes on th",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 33.0,
+        "bytes_per_core_call": 3.88
+      }
+    },
+    "python": {
+      "text": "Low                                                                                                            self.es specide n",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 31.0,
+        "bytes_per_core_call": 4.13
+      }
+    },
+    "python_2": {
+      "text": "           if news mare defender                                                # is The diation communicly and coline dispure o",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 28.0,
+        "bytes_per_core_call": 4.57
+      }
+    }
+  }
+}

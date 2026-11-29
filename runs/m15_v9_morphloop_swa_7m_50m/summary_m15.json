@@ -1,0 +1,124 @@
+{
+  "config": {
+    "name": "morphloop-swa-7m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1024,
+    "swa_window": 128,
+    "n_loops": 2,
+    "max_digit_pos": 24,
+    "train_digit_shift": 8,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 6672563,
+    "char_head": 1781785,
+    "abacus": 9600,
+    "core": 4732954,
+    "mtp": 148224
+  },
+  "act_m_per_byte": 3.639,
+  "bytes_seen": 50202233,
+  "total_sec": 332.3,
+  "avg_bytes_per_sec": 151084.0,
+  "peak_gb_fp32": 3.403,
+  "peak_gb_bf16": 1.82,
+  "speed_bf16_bps": 102130.0,
+  "val_edu": {
+    "full_bpb": 1.6848,
+    "bpb_64_seqs": 1.6361,
+    "exact_bpt": 3.6631
+  },
+  "val_code": {
+    "full_bpb": 1.1542,
+    "bpb_64_seqs": 1.1365,
+    "exact_bpt": 3.1379
+  },
+  "xray": {
+    "char_alpha": 1.1015,
+    "inj_gate_r1": -0.2633,
+    "code_0_char": 3.8956,
+    "code_r1": 1.2366,
+    "code_r3": 1.2023,
+    "edu_r1": 1.7177
+  },
+  "algo_id": {
+    "exact_match": 0.055,
+    "answer_bpb": 1.4054,
+    "prefix_aligned_frac": 1.0,
+    "correct": 11,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1091,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0658
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.06,
+    "answer_bpb": 4.661,
+    "prefix_aligned_frac": 1.0,
+    "correct": 12,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1159,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0563
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the literacy of the American and German culture has been largely treated as a major, effective, and is the same as the authors ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 25.0,
+        "passes": 22.0,
+        "bytes_per_pass": 5.82
+      }
+    },
+    "python": {
+      "text": " x:\n        return x\n\n\nclass MultiLocator(object):\n    \"\"\"\n    MultiLocator.\"\"\"\n\n    class MultiLocator(object):\n        return ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 49.0,
+        "passes": 30.0,
+        "bytes_per_pass": 4.27
+      }
+    },
+    "python_2": {
+      "text": " next(array(1, self.sense.dense(1, self.sense.dense(1)))))\n    left, right = next(array(0, self.sense.dense(1))))\n    return fir",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 116.0,
+        "passes": 62.0,
+        "bytes_per_pass": 2.06
+      }
+    }
+  },
+  "kv_bench": {
+    "512 B": {
+      "b0_kv_kb": 464.0,
+      "ml_kv_kb": 310.0,
+      "kv_ratio": 0.668,
+      "b0_bps": 5219.8,
+      "ml_bps": 6240.8
+    },
+    "4096 B": {
+      "b0_kv_kb": 3276.0,
+      "ml_kv_kb": 712.0,
+      "kv_ratio": 0.217,
+      "b0_bps": 4566.6,
+      "ml_bps": 5577.2
+    }
+  }
+}

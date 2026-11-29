@@ -1,0 +1,211 @@
+{
+  "config": {
+    "name": "morphloop-v2-7m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1024,
+    "swa_window": 128,
+    "n_loops": 3,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 6663351,
+    "char_head": 1781785,
+    "core": 4733342,
+    "mtp": 148224
+  },
+  "bytes_seen": 251106539,
+  "total_sec": 1964.5,
+  "avg_bytes_per_sec": 127825.0,
+  "peak_gb_fp32": 3.82,
+  "scaling_curve": [
+    {
+      "step": 774,
+      "bytes_seen": 24958868,
+      "lr": 0.001972,
+      "train_bpb": 1.5934,
+      "char_alpha": 1.0753,
+      "grad_norm": 1.2118,
+      "bytes_per_sec": 127800.0,
+      "peak_gb": 3.82,
+      "milestone": "25mb",
+      "val_edu_64": 1.7934,
+      "val_code_64": 1.3911
+    },
+    {
+      "step": 1549,
+      "bytes_seen": 50202233,
+      "lr": 0.001853,
+      "train_bpb": 1.5263,
+      "char_alpha": 1.0275,
+      "grad_norm": 1.2855,
+      "bytes_per_sec": 128421.0,
+      "peak_gb": 3.82,
+      "milestone": "50mb",
+      "val_edu_64": 1.6403,
+      "val_code_64": 1.1012
+    },
+    {
+      "step": 3874,
+      "bytes_seen": 125456170,
+      "lr": 0.001089,
+      "train_bpb": 1.1912,
+      "char_alpha": 0.9625,
+      "grad_norm": 1.6118,
+      "bytes_per_sec": 128413.0,
+      "peak_gb": 3.82,
+      "milestone": "125mb",
+      "val_edu_64": 1.5098,
+      "val_code_64": 0.9664
+    },
+    {
+      "step": 7750,
+      "bytes_seen": 251106539,
+      "lr": 0.0001,
+      "train_bpb": 1.3016,
+      "char_alpha": 1.0269,
+      "grad_norm": 0.8729,
+      "bytes_per_sec": 128594.0,
+      "peak_gb": 3.82,
+      "milestone": "250mb",
+      "val_edu_64": 1.42,
+      "val_code_64": 0.8594,
+      "val_edu_full": 1.4643,
+      "val_code_full": 0.891
+    }
+  ],
+  "val_edu": {
+    "full_bpb": 1.4643,
+    "bpb_64_seqs": 1.42
+  },
+  "val_code": {
+    "full_bpb": 0.891,
+    "bpb_64_seqs": 0.8594
+  },
+  "depth_scaling": {
+    "edu64": {
+      "R1": 1.9368,
+      "R2": 1.5242,
+      "R3": 1.42,
+      "R4": 1.4594
+    },
+    "code64": {
+      "R1": 1.9568,
+      "R2": 1.0013,
+      "R3": 0.8594,
+      "R4": 0.9145
+    }
+  },
+  "xray": {
+    "char_alpha": 1.0269,
+    "step_scales": [
+      0.223,
+      0.616,
+      1.215
+    ],
+    "inj_gates": [
+      0.0,
+      -0.605,
+      -0.075
+    ],
+    "edu_0_char": 3.1158,
+    "edu_0_eid": 4.7502,
+    "code_0_char": 4.3273,
+    "code_0_eid": 6.5018
+  },
+  "algo_id": {
+    "exact_match": 0.785,
+    "answer_bpb": 0.1745,
+    "prefix_aligned_frac": 1.0,
+    "correct": 157,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4,
+      "multi_digit_add": 1.0,
+      "var_trace": 0.8684
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.115,
+    "answer_bpb": 4.8656,
+    "prefix_aligned_frac": 1.0,
+    "correct": 23,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.169
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the historic disaster of the Sun is now the famous Earth.\nThe 18th century was the first one of the world\u2019s largest stars in ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 22.0,
+        "passes": 20.0,
+        "bytes_per_pass": 6.4
+      }
+    },
+    "english_2": {
+      "text": " of the MBTS, is a concept of LTS, which means the built-in approach is a way to get the foundation of the MBTS.\nThe graphics of",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 28.0,
+        "passes": 22.0,
+        "bytes_per_pass": 5.82
+      }
+    },
+    "python": {
+      "text": " n == 0:\n        return n\n    else:\n        return n\n\ndef __setitem__(n):\n    return n\n\ndef __getitem__(n):\n    return n\n\ndef __",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 51.0,
+        "passes": 31.0,
+        "bytes_per_pass": 4.13
+      }
+    },
+    "python_2": {
+      "text": " range(len(arr))\n    # If the binary is not in a binary directory, we specify the binary\n    # binary, so we can return the bina",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 37.0,
+        "passes": 25.0,
+        "bytes_per_pass": 5.12
+      }
+    }
+  },
+  "kv_bench": {
+    "512 B": {
+      "b0_kv_kb": 464.0,
+      "ml_kv_kb": 439.5,
+      "kv_ratio": 0.947,
+      "b0_bps": 5262.6,
+      "ml_bps": 1821.5
+    },
+    "4096 B": {
+      "b0_kv_kb": 3276.0,
+      "ml_kv_kb": 771.5,
+      "kv_ratio": 0.236,
+      "b0_bps": 4541.1,
+      "ml_bps": 5413.8
+    },
+    "8192 B": {
+      "b0_kv_kb": 6548.0,
+      "ml_kv_kb": 1224.5,
+      "kv_ratio": 0.187,
+      "b0_bps": 3408.3,
+      "ml_bps": 4943.1
+    }
+  }
+}

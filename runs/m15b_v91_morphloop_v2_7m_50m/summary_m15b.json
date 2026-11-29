@@ -1,0 +1,128 @@
+{
+  "config": {
+    "name": "morphloop-v2-7m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 192,
+    "id_rank": 192,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ffn": 1024,
+    "swa_window": 128,
+    "n_loops": 3,
+    "seq_len": 736,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v3"
+  },
+  "params": {
+    "total": 6663351,
+    "char_head": 1781785,
+    "core": 4733342,
+    "mtp": 148224
+  },
+  "bytes_seen": 50202233,
+  "total_sec": 402.0,
+  "avg_bytes_per_sec": 124876.0,
+  "peak_gb_fp32": 3.82,
+  "peak_gb_bf16": 2.03,
+  "speed_bf16_bps": 99052.0,
+  "val_edu": {
+    "full_bpb": 1.6876,
+    "bpb_64_seqs": 1.6352
+  },
+  "val_code": {
+    "full_bpb": 1.1641,
+    "bpb_64_seqs": 1.1476
+  },
+  "xray": {
+    "char_alpha": 1.1066,
+    "step_scales": [
+      0.591,
+      0.911,
+      1.096
+    ],
+    "inj_gates": [
+      0.0,
+      -0.222,
+      -0.138
+    ],
+    "code_0_char": 3.7928,
+    "code_r1": 1.5152,
+    "code_r2": 1.176,
+    "edu_r1": 1.8496,
+    "edu_r2": 1.6698
+  },
+  "algo_id": {
+    "exact_match": 0.125,
+    "answer_bpb": 1.3294,
+    "prefix_aligned_frac": 1.0,
+    "correct": 25,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1091,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.25
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.065,
+    "answer_bpb": 4.8517,
+    "prefix_aligned_frac": 1.0,
+    "correct": 13,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0282
+    }
+  },
+  "demos": {
+    "english": {
+      "text": " the legal disapproversions have been described in a basic way to the work of the Costic Mastics, which is a good, unconsequence",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 27.0,
+        "passes": 24.0,
+        "bytes_per_pass": 5.33
+      }
+    },
+    "python": {
+      "text": " n == 1:\n        if n == 1:\n            if n == 0:\n                i = n\n        else:\n            assert n == 1\n        if n ==",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 37.0,
+        "passes": 30.0,
+        "bytes_per_pass": 4.27
+      }
+    },
+    "python_2": {
+      "text": " self._test_scet(k, slot)\n    return None\n\ndef main():\n    def _batch(self, line):\n        return line.strip()\n\ndef _batch(name)",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 56.0,
+        "passes": 37.0,
+        "bytes_per_pass": 3.46
+      }
+    }
+  },
+  "kv_bench": {
+    "512 B": {
+      "b0_kv_kb": 464.0,
+      "ml_kv_kb": 387.0,
+      "kv_ratio": 0.834,
+      "b0_bps": 5161.2,
+      "ml_bps": 4257.2
+    },
+    "4096 B": {
+      "b0_kv_kb": 3276.0,
+      "ml_kv_kb": 776.0,
+      "kv_ratio": 0.237,
+      "b0_bps": 4482.1,
+      "ml_bps": 4629.0
+    }
+  }
+}

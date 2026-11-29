@@ -1,0 +1,131 @@
+{
+  "config": {
+    "name": "patchbyte-v3-15m",
+    "p_max": 8,
+    "d_char": 64,
+    "d_core": 384,
+    "n_core_layers": 8,
+    "core_heads": 6,
+    "core_kv_heads": 2,
+    "core_ffn": 768,
+    "d_loc": 192,
+    "n_dec_layers": 2,
+    "dec_heads": 4,
+    "dec_ffn": 384,
+    "seq_patches": 448,
+    "rope_theta": 10000.0,
+    "kv_share_every": 1,
+    "split_digits": true,
+    "code_delims": true,
+    "use_enc_mlp": true,
+    "use_patch_hash": true,
+    "hash_p1": 16381,
+    "hash_p2": 16411,
+    "hash_dim": 48,
+    "direct_slot_unpack": true,
+    "slot_bottleneck": 0,
+    "use_dec_prefix_hash": true,
+    "dec_hash_p1": 16381,
+    "dec_hash_p2": 16411,
+    "dec_hash_dim": 24,
+    "aux_plan_weight": 0.0
+  },
+  "params": {
+    "total": 14768144,
+    "active_neural": 12407120,
+    "sparse_hash": 2361024,
+    "enc_hash": 1574016,
+    "dec_hash": 787008,
+    "encoder_dense": 730400,
+    "core": 10230144,
+    "unpacker": 589824,
+    "micro_decoder": 856752
+  },
+  "act_m_per_byte": 3.301,
+  "bytes_seen": 50911352,
+  "total_sec": 435.2,
+  "avg_bytes_per_sec": 116989.0,
+  "peak_gb": 2.951,
+  "val_edu": {
+    "full_bpb": 1.9167,
+    "bpb_64_seqs": 1.8537,
+    "seqs": 1856.0,
+    "bytes_eval": 4167576.0,
+    "mean_bytes_per_patch": 5.023,
+    "enc_gate_mean": 0.9316,
+    "dec_gate_mean": 0.7692,
+    "eval_bps": 580175.0
+  },
+  "val_code": {
+    "full_bpb": 1.827,
+    "bpb_64_seqs": 1.9511,
+    "seqs": 2112.0,
+    "bytes_eval": 4179226.0,
+    "mean_bytes_per_patch": 4.427,
+    "enc_gate_mean": 0.8815,
+    "dec_gate_mean": 0.7807,
+    "eval_bps": 512653.0
+  },
+  "zero_core_edu": 3.0565,
+  "zero_core_code": 3.4482,
+  "zero_enc_hash_edu": 2.2677,
+  "zero_enc_hash_code": 1.9045,
+  "zero_dec_hash_edu": 3.2716,
+  "zero_dec_hash_code": 2.8913,
+  "algo_id": {
+    "exact_match": 0.07,
+    "answer_bpb": 1.8778,
+    "correct": 14,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1818,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.07,
+    "answer_bpb": 5.6603,
+    "correct": 14,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1014,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the study were the particular and mental problems by a great person was able to add the best function. The development of the in",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 27.0,
+        "bytes_per_core_call": 4.74
+      }
+    },
+    "english_2": {
+      "text": "is a personal process for heart disease and protection with confusion.\nFinally constitute infections in construction benefits an",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 24.0,
+        "bytes_per_core_call": 5.33
+      }
+    },
+    "python": {
+      "text": "content != 'comment':\n        return self.parse_equal(res.constant(), [0])\n    else:\n        return self.test_binary\n\n    # This",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 31.0,
+        "bytes_per_core_call": 4.13
+      }
+    },
+    "python_2": {
+      "text": "token[minimize]\n    return isinstance(os.path.join(request))\n\n# Copyright (c) 2003 Bay Foundation on December 2012, Archivars Co",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 34.0,
+        "bytes_per_core_call": 3.76
+      }
+    }
+  }
+}

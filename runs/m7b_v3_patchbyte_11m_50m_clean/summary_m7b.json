@@ -1,0 +1,104 @@
+{
+  "config": {
+    "name": "patchbyte-11m",
+    "p_max": 8,
+    "d_char": 64,
+    "d_core": 384,
+    "n_core_layers": 8,
+    "core_heads": 6,
+    "core_kv_heads": 2,
+    "core_ffn": 768,
+    "d_loc": 192,
+    "n_dec_layers": 2,
+    "dec_heads": 4,
+    "dec_ffn": 384,
+    "seq_patches": 512,
+    "rope_theta": 10000.0,
+    "kv_share_every": 1
+  },
+  "params": {
+    "total": 11392832,
+    "encoder": 214208,
+    "core": 10229760,
+    "micro_decoder": 948864
+  },
+  "act_m_per_byte": 2.979,
+  "bytes_seen": 50199175,
+  "total_sec": 232.9,
+  "avg_bytes_per_sec": 215548.0,
+  "peak_gb": 3.225,
+  "val_edu": {
+    "full_bpb": 2.0697,
+    "bpb_64_seqs": 2.0031,
+    "seqs": 1536.0,
+    "bytes_eval": 4167334.0,
+    "mean_bytes_per_patch": 5.309,
+    "eval_bps": 900603.0
+  },
+  "val_code": {
+    "full_bpb": 2.1024,
+    "bpb_64_seqs": 2.2874,
+    "seqs": 1640.0,
+    "bytes_eval": 4172822.0,
+    "mean_bytes_per_patch": 4.979,
+    "eval_bps": 844517.0
+  },
+  "zero_core_edu": 4.0368,
+  "zero_core_code": 4.8773,
+  "algo_id": {
+    "exact_match": 0.055,
+    "answer_bpb": 1.9475,
+    "correct": 11,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1273,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.065,
+    "answer_bpb": 4.4579,
+    "correct": 13,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1159,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0704
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the study of the matter and a moral communication because of the financial discussion and the the protection of percent and the ",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 27.0,
+        "bytes_per_core_call": 4.74
+      }
+    },
+    "english_2": {
+      "text": "and the restainance of the patient to the first of the last concern and a solution that the the pressure of the loss of an effec",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 27.0,
+        "bytes_per_core_call": 4.74
+      }
+    },
+    "python": {
+      "text": "len(dist == \"%s', \") in type:\n        return tensor(name, message, a table with contents)\n    return import link\n\n\ndef _password",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 29.0,
+        "bytes_per_core_call": 4.41
+      }
+    },
+    "python_2": {
+      "text": "transpacents()\n    self.modue = self.delemented_dirt(itement(pu)\n    def test_excoded(self, column(self, destamp):\n        if no",
+      "stats": {
+        "bytes_generated": 128.0,
+        "core_calls": 26.0,
+        "bytes_per_core_call": 4.92
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "config": {
+    "name": "morphchar-10m",
+    "vocab_size": 4096,
+    "max_token_bytes": 12,
+    "d_char": 32,
+    "id_rank": 128,
+    "d_model": 320,
+    "n_layers": 10,
+    "n_heads": 5,
+    "n_kv_heads": 1,
+    "d_ffn": 640,
+    "kv_share_every": 2,
+    "seq_len": 832,
+    "rope_theta": 10000.0,
+    "mtp_heads": 2,
+    "mtp_weight": 0.5
+  },
+  "params": {
+    "total": 9615077,
+    "char_head": 1004513,
+    "core": 8404484,
+    "mtp": 206080
+  },
+  "act_m_per_byte": 3.984,
+  "kv_ratio_vs_b0": 0.391,
+  "tokenizer_bpt": {
+    "train": {
+      "bytes": 262144000.0,
+      "tokens": 107511350.0,
+      "bpt": 2.4383
+    },
+    "val_edu": {
+      "bytes": 4194304.0,
+      "tokens": 1313981.0,
+      "bpt": 3.1921
+    },
+    "val_code": {
+      "bytes": 4194304.0,
+      "tokens": 1659792.0,
+      "bpt": 2.527
+    }
+  },
+  "bytes_seen": 49905934,
+  "total_sec": 623.3,
+  "avg_bytes_per_sec": 80067.0,
+  "peak_gb": 5.205,
+  "val_edu": {
+    "full_bpb": 1.903,
+    "bpb_64_seqs": 1.8449,
+    "bytes_eval": 4180849.0,
+    "exact_bpt": 3.1923,
+    "eval_bps": 588717.0
+  },
+  "val_code": {
+    "full_bpb": 1.5654,
+    "bpb_64_seqs": 1.6165,
+    "bytes_eval": 4182328.0,
+    "exact_bpt": 2.5265,
+    "eval_bps": 212110.0
+  },
+  "xray": {
+    "char_scale": 0.0713,
+    "v_res_gates": [
+      0.158,
+      0.162,
+      0.152,
+      0.176
+    ],
+    "edu_0_char": 3.1991,
+    "edu_0_eid": 3.4104,
+    "edu_0_vres": 1.8506,
+    "code_0_char": 3.8572,
+    "code_0_eid": 3.8586,
+    "code_0_vres": 1.6147
+  },
+  "algo_id": {
+    "exact_match": 0.045,
+    "answer_bpb": 1.9093,
+    "prefix_aligned_frac": 1.0,
+    "correct": 9,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.0727,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.08,
+    "answer_bpb": 4.4168,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1304,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the plans are not not in which the word of a the process of the masasasasasasasasasasasasasasasasasasasasasasasasasasasasasasasa",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 30.0,
+        "passes": 22.0,
+        "bytes_per_pass": 5.82
+      }
+    },
+    "english_2": {
+      "text": "of solar symptoms such as flatter, faltering and gat festise from the ball of the food and the bower of the bow. In 1997, the av",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 63.0,
+        "passes": 62.0,
+        "bytes_per_pass": 2.06
+      }
+    },
+    "python": {
+      "text": "not isinstance(n, n):\n        if isinstance(n, n, n):\n            for n in range(n):\n                if n:\n                    d",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 79.0,
+        "passes": 80.0,
+        "bytes_per_pass": 1.6
+      }
+    },
+    "python_2": {
+      "text": "in_image.random.random.random.zeros.zero.random.random.random.np.random.random.random.zeros.random.random.random.random.random.f",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 41.0,
+        "passes": 40.0,
+        "bytes_per_pass": 3.2
+      }
+    }
+  }
+}

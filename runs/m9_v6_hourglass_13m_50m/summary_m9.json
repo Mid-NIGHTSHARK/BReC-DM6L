@@ -1,0 +1,141 @@
+{
+  "config": {
+    "name": "hourglass-morphchar-13m",
+    "vocab_size": 8192,
+    "max_token_bytes": 12,
+    "d_char": 24,
+    "char_hidden": 96,
+    "id_rank": 96,
+    "d_model": 384,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "n_enc_layers": 1,
+    "n_core_layers": 6,
+    "n_dec_layers": 1,
+    "outer_ffn": 768,
+    "core_ffn": 1024,
+    "core_kv_share_every": 2,
+    "seq_len": 768,
+    "rope_theta": 10000.0,
+    "mtp_heads": 1,
+    "mtp_weight": 0.5,
+    "tokenizer_tag": "mc8k_v2"
+  },
+  "params": {
+    "total": 13337881,
+    "char_head": 893977,
+    "outer": 2557824,
+    "bridge": 590592,
+    "core": 9147264,
+    "mtp": 148224
+  },
+  "layer_token_steps": 3840,
+  "act_m_per_byte": 3.873,
+  "kv_ratio_vs_b0": 0.49,
+  "tokenizer_bpt": {
+    "train": {
+      "bytes": 262144000.0,
+      "tokens": 96024989.0,
+      "bpt": 2.73
+    },
+    "val_edu": {
+      "bytes": 4194304.0,
+      "tokens": 1166724.0,
+      "bpt": 3.5949
+    },
+    "val_code": {
+      "bytes": 4194304.0,
+      "tokens": 1314392.0,
+      "bpt": 3.1911
+    }
+  },
+  "bytes_seen": 50243597,
+  "total_sec": 369.8,
+  "avg_bytes_per_sec": 135852.0,
+  "peak_gb": 3.091,
+  "val_edu": {
+    "full_bpb": 2.0433,
+    "bpb_64_seqs": 1.9931,
+    "bytes_eval": 4170018.0,
+    "exact_bpt": 3.5958,
+    "eval_bps": 552298.0
+  },
+  "val_code": {
+    "full_bpb": 1.8706,
+    "bpb_64_seqs": 1.9712,
+    "bytes_eval": 4168254.0,
+    "exact_bpt": 3.1893,
+    "eval_bps": 322899.0
+  },
+  "xray": {
+    "char_alpha": 1.0564,
+    "edu_0_core": 2.0866,
+    "edu_0_char": 3.1451,
+    "edu_0_eid": 3.3735,
+    "code_0_core": 2.2137,
+    "code_0_char": 3.7417,
+    "code_0_eid": 3.8199
+  },
+  "algo_id": {
+    "exact_match": 0.09,
+    "answer_bpb": 2.0643,
+    "prefix_aligned_frac": 1.0,
+    "correct": 18,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2545,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0526
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.065,
+    "answer_bpb": 4.7258,
+    "prefix_aligned_frac": 1.0,
+    "correct": 13,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.087,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0986
+    }
+  },
+  "demos": {
+    "english": {
+      "text": "the genetic methods of the research is able to increase the increased changes of the research and use of the technology and to u",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 25.0,
+        "passes": 20.0,
+        "bytes_per_pass": 6.4
+      }
+    },
+    "english_2": {
+      "text": "of the surface of the most significant development of the French Procession and the \u201cuniverse health\u201d (and the Intrudular du",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 27.0,
+        "passes": 24.0,
+        "bytes_per_pass": 5.33
+      }
+    },
+    "python": {
+      "text": "len(op) == '0:\n        self.assertEqual(r(x), # F(j) for p in len(0), \"(0) of s)\n        self.assertEqual(v(x, x, x) + (np.array",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 32.0,
+        "passes": 33.0,
+        "bytes_per_pass": 3.88
+      }
+    },
+    "python_2": {
+      "text": "b\n    if not isinstance(isinstance(y, value) and m(len(i, in) == '')\n    return self.path\n\n    def predir(self, **kwargs):\n     ",
+      "spec_stats": {
+        "bytes_generated": 128.0,
+        "tokens_emitted": 49.0,
+        "passes": 37.0,
+        "bytes_per_pass": 3.46
+      }
+    }
+  }
+}
