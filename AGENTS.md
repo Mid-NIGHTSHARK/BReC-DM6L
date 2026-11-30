@@ -42,6 +42,7 @@ Build a genuinely novel, open-source LLM architecture from scratch on Apple Sili
 - **Top-K Latent Memory `Lngram` (`M30B Lab C`):** Bloated RAM (`+59%`), halved `Algo ID`, and lost to `FG2-GDN+` even on English.
 - **Aggressive 4:1 Global Pooling `C-KSA` (`M30B Lab D`):** Blurs exact identifier copying (`+0.141 BPB` at `8 KB`).
 - **Stacking QKV Conv-k4 + Householder $\beta_k \in (0,2)$ on top of `Prelude` `Canon-k4` (`M31-A`):** Smeared associative keys (`8K Passkey 2.75 -> 3.87`).
+- **Channel-Wise KDA-FG2 in Prelude (`M40`):** Beat v14 at 50.33 MB (2.55 tok/param) but inverted at 251.66 MB (Code 8K 0.6558 vs 0.6507, Passkey 8K 4.67 vs 2.48, SSMax 0.454 vs 0.519, -4.3% train speed, -4.9% R3 decode).
 
 ## 5. Quick Verification Commands
 ```bash
