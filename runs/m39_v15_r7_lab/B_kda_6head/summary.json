@@ -1,0 +1,71 @@
+{
+  "job": "B_kda_6head",
+  "title": "M37-B + 6-Head Prelude KDA (192-dim / 24 KB State)",
+  "params": 7216010,
+  "train_mb": 50.33,
+  "total_min": 10.0,
+  "peak_gb": 2.24,
+  "avg_bps": 83658.0,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0732,
+  "code_r2_full": 1.0783,
+  "edu_full": 1.6423,
+  "depth_code64": {
+    "R1": 1.0892,
+    "R2": 1.0328,
+    "R3": 1.0303,
+    "R4": 1.0539
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.0733,
+      "edu": 1.5968
+    },
+    "4K": {
+      "code": 0.9704,
+      "edu": 1.5832
+    },
+    "8K": {
+      "code": 0.8718,
+      "edu": 1.5801
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.357
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.6922
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.0679
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.14,
+    "answer_bpb": 1.2559,
+    "prefix_aligned_frac": 1.0,
+    "correct": 28,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1455,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2632
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.08,
+    "answer_bpb": 3.0404,
+    "prefix_aligned_frac": 1.0,
+    "correct": 16,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0704
+    }
+  }
+}
