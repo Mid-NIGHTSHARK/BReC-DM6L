@@ -1,0 +1,71 @@
+{
+  "job": "B_garloop_coda",
+  "title": "PARCAE + Groupwise ARLoop (G=8) Multi-Depth Coda Readout",
+  "params": 7092174,
+  "train_mb": 50.33,
+  "total_min": 9.86,
+  "peak_gb": 2.3,
+  "avg_bps": 84830.0,
+  "live_vs_reload_diff": 0.0,
+  "code_full": 1.0802,
+  "code_r2_full": 1.0822,
+  "edu_full": 1.6455,
+  "depth_code64": {
+    "R1": 1.0802,
+    "R2": 1.0387,
+    "R3": 1.0395,
+    "R4": 1.0548
+  },
+  "long_context": {
+    "2K": {
+      "code": 1.0846,
+      "edu": 1.5979
+    },
+    "4K": {
+      "code": 0.9848,
+      "edu": 1.5847
+    },
+    "8K": {
+      "code": 0.89,
+      "edu": 1.5843
+    }
+  },
+  "passkey": {
+    "1K": {
+      "em_pct": 0.0,
+      "ans_bpb": 3.4507
+    },
+    "4K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.1104
+    },
+    "8K": {
+      "em_pct": 0.0,
+      "ans_bpb": 4.1328
+    }
+  },
+  "algo_id": {
+    "exact_match": 0.205,
+    "answer_bpb": 1.1833,
+    "prefix_aligned_frac": 1.0,
+    "correct": 41,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2545,
+      "multi_digit_add": 0.0145,
+      "var_trace": 0.3421
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.085,
+    "answer_bpb": 3.5259,
+    "prefix_aligned_frac": 1.0,
+    "correct": 17,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1594,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.0845
+    }
+  }
+}
