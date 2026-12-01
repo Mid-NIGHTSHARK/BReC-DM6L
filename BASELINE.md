@@ -14,6 +14,7 @@ This file is the single source of truth for our current champion numbers under t
 | Model (`503.32 MB` `mix_500mb`, AMP v2 + `eval_v2`) | Params | Train Speed | Peak RAM | KV @ 8 KB | Code 2K Full | Code 2K->8K (512 KB) | Edu 2K Full | Algo ID (0-Leak 500M) | Algo OOD | PK48 1K/8K BPB | Compiled BF16 Decode @ 8K |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`BReC-DM6L-18M` (`M47A`, `v0.15.0-18m-flagship`)** | 18.65M | **64,602 B/s** | 2.12 GB | **2,380 KB** | **0.7305** | 0.7672->**0.6172** (-0.1500) | **1.3220** | **83.5%** (`100%` add/vtrace) | **20.0%** | 2.19/2.30 | **1,051 tok/s** (14.1ms) |
+| `B0-Standard-18M` (`M47B`, 1:1 Dense RoPE+SwiGLU Control) | 18.62M | 121,447 B/s | 2.69 GB | 14,456 KB | 0.7557 | 0.7939->1.4607 (+0.6668) | 1.3360 | 75.5% (`26.9%` mod) | 18.5% | 2.41/4.90 | 686 tok/s (9.3ms) |
 | `BReC-v13-18M` (Legacy M29B Ref*) | 18.78M | 47,558 B/s | 1.92 GB | 3,120 KB | 0.7731 | 0.5654* (64KB) | 1.3483 | 84.5%* (legacy) | 17.5% | 2.96/2.87 | R3:1,027 tok/s |
 
 ## 2. Locked Fair Non-Looped Dense Controls (`251.66 MB`, Identical AMP v2 + NorMuon + `wd=0.0` + Epoch Packing)

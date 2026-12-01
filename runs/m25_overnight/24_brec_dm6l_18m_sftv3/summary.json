@@ -1,0 +1,114 @@
+{
+  "job": "brec_dm6l_18m_sftv3",
+  "label": "BReC-DM6L-18M + SFT v3",
+  "params": 18654203,
+  "sft_steps": 1500,
+  "sft_mb": 42.73,
+  "total_min": 11.1,
+  "peak_gb": 2.12,
+  "avg_bps": 63942.0,
+  "live_vs_reload_diff": 0.0,
+  "long_context": {
+    "code_2k_full": 0.7549,
+    "edu_2k_full": 1.3407,
+    "matched_slice": {
+      "2K": {
+        "code": 0.796,
+        "code_seqs": 256,
+        "edu": 1.323,
+        "edu_seqs": 256
+      },
+      "4K": {
+        "code": 0.714,
+        "code_seqs": 128,
+        "edu": 1.3092,
+        "edu_seqs": 128
+      },
+      "8K": {
+        "code": 0.6424,
+        "code_seqs": 64,
+        "edu": 1.3051,
+        "edu_seqs": 64
+      }
+    },
+    "code_delta_8k_vs_2k_same_bytes": -0.1536,
+    "edu_delta_8k_vs_2k_same_bytes": -0.0179
+  },
+  "passkey_v2": {
+    "1K": {
+      "greedy_em_pct": 91.7,
+      "tf_em_pct": 91.7,
+      "digit_acc_pct": 94.3,
+      "digit_bpb": 0.1023,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "4K": {
+      "greedy_em_pct": 79.2,
+      "tf_em_pct": 81.2,
+      "digit_acc_pct": 83.3,
+      "digit_bpb": 0.154,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "8K": {
+      "greedy_em_pct": 93.8,
+      "tf_em_pct": 93.8,
+      "digit_acc_pct": 95.3,
+      "digit_bpb": 0.0453,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    }
+  },
+  "distractor_needle_v3": {
+    "1K": {
+      "greedy_em_pct": 100.0,
+      "digit_acc_pct": 100.0,
+      "n_trials": 32
+    },
+    "4K": {
+      "greedy_em_pct": 100.0,
+      "digit_acc_pct": 100.0,
+      "n_trials": 32
+    },
+    "8K": {
+      "greedy_em_pct": 100.0,
+      "digit_acc_pct": 100.0,
+      "n_trials": 32
+    }
+  },
+  "cot_suite_v3": {
+    "id": {
+      "mod_cot": 8.0,
+      "trace_cot": 50.0,
+      "radd_lsb": 100.0,
+      "add_msb_cot": 100.0,
+      "mean_em_pct": 64.5
+    },
+    "ood": {
+      "mod_cot": 8.0,
+      "trace_cot": 8.0,
+      "radd_lsb": 0.0,
+      "add_msb_cot": 0.0,
+      "mean_em_pct": 4.0
+    }
+  },
+  "algo_id_clean_500m": {
+    "exact_match": 0.855,
+    "answer_bpb": 0.109,
+    "prefix_aligned_frac": 1.0,
+    "correct": 171,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.5672,
+      "multi_digit_add": 1.0,
+      "var_trace": 1.0
+    }
+  },
+  "demos": {
+    "unseen_python": "```python\ndef count_vowels(s):\n    return len(s)\n```\n\n\nTRACE_COT a=1; b=1; c=2; a=a-1; a=a-4; a=a-1; out c -> a=0; a=16; a=14; | ANS 14\n\n\nMOD_COT S=0; *5 -2 *5 -> 0 0 0 | ANS 0",
+    "unseen_ood_radd_7d": "7+5=12 w2 c1; 4+8+1=13 w3 c1; 8+3+1=12 w2 c1; 2+9+1=12 w2 c1; c1 | RANS 23221241 | ANS 12221241",
+    "unseen_ood_mod_8h": "2",
+    "unseen_qa": "During autoregressive searching, each generated token must read every binary word and binary word from its original source."
+  }
+}
