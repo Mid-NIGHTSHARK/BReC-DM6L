@@ -1,0 +1,22 @@
+{
+  "mode": "smoke",
+  "smoke_steps": 100,
+  "params": 50610529,
+  "seq_len": 704,
+  "bpt": 2.92526,
+  "peak_gb": 4.04,
+  "avg_bps": 44350.0,
+  "est_hrs_1500mb": 9.39,
+  "live_vs_reload_diff": 0.0,
+  "final_code64": 2.5057,
+  "decode_v2": {
+    "bf16_static": {
+      "prompt_tokens": 1379.0,
+      "tokens_emitted": 256.0,
+      "tok_per_sec": 897.8,
+      "decode_bytes_per_sec": 1465.9,
+      "kv_fp16_kb": 2233.0,
+      "prefill_ms": 23.48
+    }
+  }
+}

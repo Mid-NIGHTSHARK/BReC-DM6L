@@ -22,6 +22,8 @@ This file is the single source of truth for our current champion numbers under t
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`BReC-DM6L-18M + SFT v3` (Dual-Memory)** | 0.7549 | **0.6424** | **91.7% / 79.2% / 93.8%** | **100.0% / 100.0% / 100.0%** | **85.5%** |
 | `B0-Standard-18M + SFT v3` (RoPE+SwiGLU) | 0.7860 | 1.5156 | 81.2% / 0.0% / 0.0% | 100.0% / 0.0% / 0.0% | 77.5% |
+
+Extreme Context Ceiling (`M49`): `BReC-DM6L-18M + SFT v3` holds `100.0%` Mid-Doc Distractor Needle EM at `16 KB` (`8×`) and `32 KB` (`16×`) with matched `512 KB` Code BPB reaching `0.6007` at `16 KB`.
 | `BReC-v13-18M` (Legacy M29B Ref*) | 18.78M | 47,558 B/s | 1.92 GB | 3,120 KB | 0.7731 | 0.5654* (64KB) | 1.3483 | 84.5%* (legacy) | 17.5% | 2.96/2.87 | R3:1,027 tok/s |
 
 ## 2. Locked Fair Non-Looped Dense Controls (`251.66 MB`, Identical AMP v2 + NorMuon + `wd=0.0` + Epoch Packing)
