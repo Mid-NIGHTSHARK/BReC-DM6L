@@ -9,6 +9,13 @@ This file is the single source of truth for our current champion numbers under t
 | **Flagship `v0.15.0`: `BReC-DM6L-9M` (`M44`, 6L Untied DualMem)** | 9.17M | **97,530 B/s** | **1.59 GB** | **1,203 KB** | **0.8353** | 0.8546->0.7053 (-0.1493) | **1.4233** | **80.0%** | **22.5%** | 2.60/2.72 | **1,062 tok/s** (9.8ms) |
 | **7M Compact Tier `v0.14.1`: `BReC-v14-Clean-7M` (`M42`, Tied R=3)** | 7.04M | 88,453 B/s | 2.17 GB | 1,276 KB | 0.8475 | 0.8606->**0.7045** (-0.1561) | 1.4401 | 78.0% (CD: 79.5%) | 12.0% | **2.21/2.31** | R2:1,214 / R3:1,047 tok/s (14.5ms) |
 
+## 1B. Flagship `18M` (`503.32 MB`) Calibrated `eval_v2` Tier
+
+| Model (`503.32 MB` `mix_500mb`, AMP v2 + `eval_v2`) | Params | Train Speed | Peak RAM | KV @ 8 KB | Code 2K Full | Code 2K->8K (512 KB) | Edu 2K Full | Algo ID (0-Leak 500M) | Algo OOD | PK48 1K/8K BPB | Compiled BF16 Decode @ 8K |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`BReC-DM6L-18M` (`M47A`, `v0.15.0-18m-flagship`)** | 18.65M | **64,602 B/s** | 2.12 GB | **2,380 KB** | **0.7305** | 0.7672->**0.6172** (-0.1500) | **1.3220** | **83.5%** (`100%` add/vtrace) | **20.0%** | 2.19/2.30 | **1,051 tok/s** (14.1ms) |
+| `BReC-v13-18M` (Legacy M29B Ref*) | 18.78M | 47,558 B/s | 1.92 GB | 3,120 KB | 0.7731 | 0.5654* (64KB) | 1.3483 | 84.5%* (legacy) | 17.5% | 2.96/2.87 | R3:1,027 tok/s |
+
 ## 2. Locked Fair Non-Looped Dense Controls (`251.66 MB`, Identical AMP v2 + NorMuon + `wd=0.0` + Epoch Packing)
 
 | Control Model | Params | Train Speed | Peak RAM | KV @ 8 KB | Code 2K Full | Code 2K->8K (512 KB) | Edu 2K Full | Algo ID Clean (0-Leak) | Algo OOD | PK48 1K/8K BPB | Compiled BF16 Decode @ 8K |
