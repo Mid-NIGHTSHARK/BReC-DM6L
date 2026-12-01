@@ -48,3 +48,8 @@ A transparent record of every major architectural pivot, what worked, and what f
 ## Milestone 45 — BReC-DM6L Frontier Upgrades (`WideFFN-11M` & `DualFG2-9.4M`) @ 251.66 MB
 - **`BReC-DM6L-WideFFN-11M` (6L, `d_ffn=1408`, 10.94M — Held for 18M/50M Scaling):** Crushed compression (`0.8243` Code 2K, `0.6927` Code 8K, `1.4119` Edu 2K — nearly matching 8L `11.44M` at `-390 MB` RAM and `+12.4%` faster training) with **ZERO BF16 decode latency penalty (`1,063` vs `1,062 tok/s`, `+16%` faster than 8L)**, but dipped on Clean Algo ID/OOD (`75.5% / 15.5%` vs v0.15.0 `80.0% / 22.5%`). Kept as our scaling FFN preset; `v0.15.0-baseline` stays locked at 252 MB.
 - **`BReC-DM6L-DualFG2-9.4M` (2-Hop FG2 — REJECTED):** Negligible BPB gain (`0.8341` vs `0.8353` Code 2K) at `-8.1%` train speed, `+140 MB` RAM, `-3.0%` decode, and lower reasoning (`77.5% / 14.0%`). Confirmed single Prelude `FG2-GDN+` is optimal.
+
+## Milestone 46 — Causal Random-Offset Abacus on `BReC-DM6L-9M` @ 251.66 MB — REJECTED
+- **Result (`runs/m25_overnight/M46_ABACUS_SHOWDOWN.md`):** `9.18M` params, `1.82 GB` RAM (`+230 MB`), `95,743 B/s`, `Code 2K = 0.8369` (`+0.0016`), `Edu 2K = 1.4241` (`+0.0008`), `Clean Algo ID = 80.5%` (`mod_chain 50.8%`), `Algo OOD = 14.0%` (`-8.5%` vs v0.15.0 `22.5%`), **`OOD multi_digit_add = 0.0%`**, `Decode 8K = 1,048 tok/s` (`14.0ms` prefill).
+- **Root Cause:** Causal left-to-right Abacus aligns MSB (`10^{n-1}`), NOT LSB (`10^0`), and carry overflow shifts every answer digit index by `+1` on MSB-first addition (`ADD a + b = c`). True OOD carry arithmetic requires LSB-first (reversed) digit order during math SFT/CoT.
+- **Decision:** **REJECTED.** Keep `v0.15.0-baseline` (`BReC-DM6L-9M`) locked; advance to Flagship `18M` (`503.32 MB`) scale-up.

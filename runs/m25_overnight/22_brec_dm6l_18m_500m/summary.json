@@ -1,0 +1,116 @@
+{
+  "job": "brec_dm6l_18m_500m",
+  "label": "BReC-DM6L-18M (6L Untied DualMem Flagship)",
+  "params": 18654203,
+  "partition": {
+    "total": 18654203,
+    "normuon": 16252928,
+    "adam_wd": 2391064,
+    "adam_nowd": 10211
+  },
+  "train_mb": 503.32,
+  "total_min": 129.8,
+  "peak_gb": 2.12,
+  "avg_bps": 64602.0,
+  "live_vs_reload_diff": 0.0,
+  "char_alpha": 0.6875,
+  "ssmax_mean": 0.2694,
+  "long_context": {
+    "code_2k_full": 0.7305,
+    "edu_2k_full": 1.322,
+    "matched_slice": {
+      "2K": {
+        "code": 0.7672,
+        "code_seqs": 256,
+        "edu": 1.3045,
+        "edu_seqs": 256
+      },
+      "4K": {
+        "code": 0.6874,
+        "code_seqs": 128,
+        "edu": 1.2906,
+        "edu_seqs": 128
+      },
+      "8K": {
+        "code": 0.6172,
+        "code_seqs": 64,
+        "edu": 1.2865,
+        "edu_seqs": 64
+      }
+    },
+    "code_delta_8k_vs_2k_same_bytes": -0.15,
+    "edu_delta_8k_vs_2k_same_bytes": -0.018
+  },
+  "passkey_v2": {
+    "1K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 9.9,
+      "digit_bpb": 2.1945,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "4K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 10.4,
+      "digit_bpb": 2.1635,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "8K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 6.2,
+      "digit_bpb": 2.3045,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    }
+  },
+  "algo_id_clean_500m": {
+    "exact_match": 0.835,
+    "answer_bpb": 0.1175,
+    "prefix_aligned_frac": 1.0,
+    "correct": 167,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.5075,
+      "multi_digit_add": 1.0,
+      "var_trace": 1.0
+    }
+  },
+  "algo_id_clean_250m": {
+    "exact_match": 0.86,
+    "answer_bpb": 0.1061,
+    "prefix_aligned_frac": 1.0,
+    "correct": 172,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.5821,
+      "multi_digit_add": 1.0,
+      "var_trace": 1.0
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.2,
+    "answer_bpb": 5.2892,
+    "prefix_aligned_frac": 1.0,
+    "correct": 40,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2174,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.3521
+    }
+  },
+  "decode_v2": {
+    "bf16_static": {
+      "prompt_tokens": 1552.0,
+      "tokens_emitted": 256.0,
+      "tok_per_sec": 1050.8,
+      "decode_bytes_per_sec": 5360.8,
+      "kv_fp16_kb": 2380.0,
+      "prefill_ms": 14.07
+    }
+  }
+}
