@@ -38,6 +38,7 @@ Build a genuinely novel, open-source LLM architecture from scratch on Apple Sili
 - **Asymmetric Narrow Inner-Loop FFNs (`M26`):** Shrinking inner-loop FFNs (`1024 -> 640`) hurt `2 KB` BPB and killed `R=3`.
 - **DeepSeek `mHC` `n=2` Dual-Stream Core (`M28 Lab D`):** Regressed speed, RAM, BPB, and Passkey vs `PARCAE`.
 - **Pure-$O(1)$ Gated DeltaNet *Replacing* Global-NoPE (`M23 V11c`):** Lost `-0.296 BPB` on `8 KB` exact copying (must be paired *with* Global-NoPE as in `BReC-v14`, never replace it outright).
+- **Step-Specialized FFN Adapters Inside PARCAE Recurrence (`M43`):** Adding per-loop Rank-128 FFN adapters improved BPB (`-0.0077`) but broke loop-invariant state tracking (Clean Algo ID `78.0% -> 70.5%`, `var_trace` `92.4% -> 72.7%`) and slowed decode (`961 tok/s`).
 - **Scalar-Weighted `InfiLoop` Paired With `FG2-GDN+` (`M30C`):** Scalar temporal decay washed out `FG2-GDN+`'s associative memory channels (`8K Passkey 2.75 -> 4.26`); keep channel-gated `PARCAE`.
 - **Top-K Latent Memory `Lngram` (`M30B Lab C`):** Bloated RAM (`+59%`), halved `Algo ID`, and lost to `FG2-GDN+` even on English.
 - **Aggressive 4:1 Global Pooling `C-KSA` (`M30B Lab D`):** Blurs exact identifier copying (`+0.141 BPB` at `8 KB`).
