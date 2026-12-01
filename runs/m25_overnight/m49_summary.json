@@ -1,0 +1,167 @@
+{
+  "part_a": {
+    "bpb_2k_to_16k": {
+      "2K": {
+        "code": 0.796,
+        "edu": 1.323,
+        "tok_len": 736
+      },
+      "4K": {
+        "code": 0.714,
+        "edu": 1.3092,
+        "tok_len": 1472
+      },
+      "8K": {
+        "code": 0.6424,
+        "edu": 1.3051,
+        "tok_len": 2944
+      },
+      "16K": {
+        "code": 0.6007,
+        "edu": 1.3113,
+        "tok_len": 5888
+      }
+    },
+    "distractor_needle_1k_to_32k": {
+      "1K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "4K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "16K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 16
+      },
+      "32K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 16
+      }
+    }
+  },
+  "part_b": {
+    "total_min": 8.9,
+    "code_2k_full": 0.7611,
+    "edu_2k_full": 1.347,
+    "distractor_needle": {
+      "1K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "4K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      }
+    },
+    "markov_ood": {
+      "id_3_4": {
+        "pop_add_em": 100.0,
+        "pop_mod_em": 100.0,
+        "pop_trace_em": 97.5,
+        "mean_em": 99.2,
+        "samples": {
+          "add": "POP_ADD 768+241 => 7+2+0=9 | 68+41 c0 o9; 6+4+0=10 | 8+1 c1 o90; 8+1+1=10 | + c1 o900; c1 | DONE 9001 [truth=1009]",
+          "mod": "POP_MOD 1 | -3 +4 +5 => 1-3=8 | +4 +5; 8+4=2 | +5; 2+5=7 | DONE 7 [truth=7]",
+          "trace": "POP_TRACE a=8 b=7 c=7 | a=c+4 a=c+1 a=b-2 ?a => a=11 b=7 c=7 | a=c+1 a=b-2 ?a; a=8 b=7 c=7 | a=b-2 ?a; a=5 b=7 c=7 | ?a DONE 5 [truth=5]"
+        }
+      },
+      "ood_6_9": {
+        "pop_add_em": 0.0,
+        "pop_mod_em": 20.0,
+        "pop_trace_em": 35.0,
+        "mean_em": 18.3,
+        "samples": {
+          "add": "POP_ADD 546889+873764 => 5+8+0=13 | 46889+737764 c1 o3; 4+7+1=12 | 68889+337764 c1 o32; 6+3+1=10 | 88889+377764 c1 o320; 8+3+1=12 | 88889+377764 c1 o3202; 8+3+1=12 | 88889+377764 c1 o3202; 8+3+1=12 | 88889+377764 c1 o3202; 8+3+1=12 | 88889+377764 c1 o3202; 8+3+1=12 | 88889+377764 c1 o3202; 8+3+1=12 | 88889+377764 c1 o3202; 8+3+1= [truth=1456023]",
+          "mod": "POP_MOD 8 | -1 -5 *1 -4 *2 +3 +3 => 8-1=7 | -5 *1 -4 *2 +3 => 7-5=2 | *1 -4 *2 +3; 2*1=2 | -4 *2 +3; 2-4=8 | *2 +3; 8*2=6 | +3; 6+3=9 | DONE 9 [truth=2]",
+          "trace": "POP_TRACE a=1 b=2 c=5 | b=b-1 a=a+1 c=b+2 b=b-4 a=c-2 a=c+2 c=a+2 c=b+4 c=b-3 ?c => a=1 b=2 c=5 | a=a+1 c=b+2 c=b-3 ?c; a=2 b=2 c=5 | c=b+2 c=b-3 ?c; a=2 b=2 c=4 | c=b-3 ?c; a=2 b=2 c=19 | ?c DONE 19 [truth=14]"
+        }
+      },
+      "extreme_10_12": {
+        "pop_add_em": 0.0,
+        "pop_mod_em": 7.5,
+        "pop_trace_em": 10.0,
+        "mean_em": 5.8,
+        "samples": {
+          "add": "POP_ADD 33710924241+14285228951 => 3+1+0=4 | 371192424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242 [truth=30225159974]",
+          "mod": "POP_MOD 8 | -5 +3 -5 -1 +3 +4 +1 *1 -3 *1 +2 +1 => 8-5=3 | +3 -5 -1 +3 +4 +1; 3+3=6 | -5 -1 +3 +4 +1; 6-5=1 | -1 +3 +4 +1; 1-1=0 | +3 +4 +1; 0+3=3 | +4 +1; 3+4=7 | +1; 7+1=8 | DONE 8 [truth=8]",
+          "trace": "POP_TRACE a=3 b=1 c=3 | b=b-1 c=b-1 b=c-2 c=c-2 b=a+4 b=c-2 c=b-4 b=b+4 b=a+2 c=a-3 a=a+3 c=b-3 ?c => a=3 b=1 c=3 | c=b-1 b=c-2 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 c=a+3 [truth=2]"
+        }
+      }
+    }
+  },
+  "part_c": [
+    {
+      "name": "DM6L-18M (no_ckpt)",
+      "params_m": 18.65,
+      "use_ckpt": false,
+      "peak_gb": 2.43,
+      "train_bps": 59469.0,
+      "est_hrs_per_1_5gb": 7.01,
+      "kv_8k_kb": 2381.0,
+      "decode_8k_tps": 1068.7,
+      "prefill_8k_ms": 14.11
+    },
+    {
+      "name": "DM6L-50M d768 6L (no_ck)",
+      "params_m": 50.61,
+      "use_ckpt": false,
+      "peak_gb": 3.6,
+      "train_bps": 33888.0,
+      "est_hrs_per_1_5gb": 12.3,
+      "kv_8k_kb": 2407.0,
+      "decode_8k_tps": 927.6,
+      "prefill_8k_ms": 26.51
+    },
+    {
+      "name": "DM6L-50M d768 6L (ckpt)",
+      "params_m": 50.61,
+      "use_ckpt": true,
+      "peak_gb": 3.07,
+      "train_bps": 29494.0,
+      "est_hrs_per_1_5gb": 14.13,
+      "kv_8k_kb": 2407.0,
+      "decode_8k_tps": 927.9,
+      "prefill_8k_ms": 26.64
+    },
+    {
+      "name": "DM6L-50M d896 6L (no_ck)",
+      "params_m": 52.75,
+      "use_ckpt": false,
+      "peak_gb": 3.73,
+      "train_bps": 30519.0,
+      "est_hrs_per_1_5gb": 13.65,
+      "kv_8k_kb": 4156.75,
+      "decode_8k_tps": 917.9,
+      "prefill_8k_ms": 27.98
+    },
+    {
+      "name": "DM8L-50M d768 8L (no_ck)",
+      "params_m": 51.82,
+      "use_ckpt": false,
+      "peak_gb": 3.91,
+      "train_bps": 29744.0,
+      "est_hrs_per_1_5gb": 14.01,
+      "kv_8k_kb": 2553.0,
+      "decode_8k_tps": 797.0,
+      "prefill_8k_ms": 29.38
+    }
+  ]
+}

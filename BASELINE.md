@@ -15,6 +15,13 @@ This file is the single source of truth for our current champion numbers under t
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`BReC-DM6L-18M` (`M47A`, `v0.15.0-18m-flagship`)** | 18.65M | **64,602 B/s** | 2.12 GB | **2,380 KB** | **0.7305** | 0.7672->**0.6172** (-0.1500) | **1.3220** | **83.5%** (`100%` add/vtrace) | **20.0%** | 2.19/2.30 | **1,051 tok/s** (14.1ms) |
 | `B0-Standard-18M` (`M47B`, 1:1 Dense RoPE+SwiGLU Control) | 18.62M | 121,447 B/s | 2.69 GB | 14,456 KB | 0.7557 | 0.7939->1.4607 (+0.6668) | 1.3360 | 75.5% (`26.9%` mod) | 18.5% | 2.41/4.90 | 686 tok/s (9.3ms) |
+
+## 1C. Post-Trained Zero-Shot 4× Retrieval Proof (`M48`, Trained Strictly `<= 2 KB` Context)
+
+| Post-Trained Model (`18.6M`, 1,500 steps SFT v3 + 45% Replay) | Code 2K | Code 8K (512 KB) | Passkey48 EM (1K / 4K / 8K) | Mid-Doc Distractor Needle EM (1K / 4K / 8K) | Base 0-Leak 500M Algo ID |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`BReC-DM6L-18M + SFT v3` (Dual-Memory)** | 0.7549 | **0.6424** | **91.7% / 79.2% / 93.8%** | **100.0% / 100.0% / 100.0%** | **85.5%** |
+| `B0-Standard-18M + SFT v3` (RoPE+SwiGLU) | 0.7860 | 1.5156 | 81.2% / 0.0% / 0.0% | 100.0% / 0.0% / 0.0% | 77.5% |
 | `BReC-v13-18M` (Legacy M29B Ref*) | 18.78M | 47,558 B/s | 1.92 GB | 3,120 KB | 0.7731 | 0.5654* (64KB) | 1.3483 | 84.5%* (legacy) | 17.5% | 2.96/2.87 | R3:1,027 tok/s |
 
 ## 2. Locked Fair Non-Looped Dense Controls (`251.66 MB`, Identical AMP v2 + NorMuon + `wd=0.0` + Epoch Packing)
