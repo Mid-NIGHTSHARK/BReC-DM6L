@@ -10,9 +10,9 @@ Build a genuinely novel, open-source LLM architecture from scratch on Apple Sili
 4. **Lower active compute** (still our #1 open research frontier — currently `89.6K B/s` vs `218K B/s` flat 7M)
 5. **True generalization** (long-context extrapolation, OOD algorithmic state tracking, zero-shot retrieval, non-brittle chat)
 
-## 2. Current Champion Architecture (`BReC-v14`, `v0.14.0-baseline`)
-- **Production Model:** `brec/brec_v14.py` (`BReCV14Model`, `StaticBReCV14Engine`)
-- **AMP Trainer:** `brec/amp_trainer.py` (True FP32-Master + BF16-Compute Resumable AMP + `assert_no_zero_dim_params`)
+## 2. Current Champion Architecture (`BReC-DM6L-9M`, `v0.15.0-baseline`)
+- **Production Model:** `brec/brec_dm6l.py` (`BReCDM6LModel`, `StaticBReCDM6LEngine`; `brec/brec_v14.py` remains the 7M compact weight-tied tier)
+- **AMP Trainer & Eval:** `brec/amp_trainer_v2.py` (True FP32-Master + BF16-Compute Resumable AMP, 3-way `wd=0.0`, 100% shuffled epoch packing) & `brec/eval_v2.py` (calibrated 512 KB 2K/4K/8K, 0-leak Algo ID, PK48, compiled BF16 decode)
 - **Optimizer:** `brec/normuon.py` (`NorMuon` for 2D hidden weights with `min_dim >= 16` + `AdamW` for embeddings/norms/biases/scalars/Canon/FG2 gates)
 - **Active Benchmarks:** See `BASELINE.md` for exact numbers and promotion gates.
 - **Core Stack:**
