@@ -59,11 +59,13 @@ import numpy as np
 from safetensors.torch import load_file
 from tokenizers import Tokenizer
 import torch
-from brec_dm6l_torch import BReCDM6L50MTorch, BReCDM6LTorchConfig, StaticBReCDM6LTorchEngine
+import sys
 
 repo_dir = Path(snapshot_download("Midnightshark/BReC-DM6L-50M"))
+sys.path.insert(0, str(repo_dir))
+from brec_dm6l_torch import BReCDM6L50MTorch, BReCDM6LTorchConfig, StaticBReCDM6LTorchEngine
 cfg = BReCDM6LTorchConfig.from_json(repo_dir / "config.json")
-tok = Tokenizer.from_file(str(repo_dir / "morphchar_16384.json"))
+tok = Tokenizer.from_file(str(repo_dir / "tokenizer.json"))
 vb = np.full((tok.get_vocab_size(), cfg.max_token_bytes), 256, dtype=np.int32)
 for tid in range(tok.get_vocab_size()):
     raw = tok.decode([tid]).encode("utf-8")[: cfg.max_token_bytes]
