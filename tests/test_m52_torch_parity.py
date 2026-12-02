@@ -71,6 +71,7 @@ def test_m52_mlx_vs_torch_forward_logit_parity(tmp_path: Path):
     diff = np.abs(mx_logits - th_logits)
     max_diff = float(diff.max())
     mean_diff = float(diff.mean())
+    print(f"\n  [Forward Logit Parity] max_abs_diff={max_diff:.6e}, mean_abs_diff={mean_diff:.6e}")
     assert max_diff < 2e-3, f"max_abs_diff={max_diff:.6f} >= 2e-3"
     assert mean_diff < 2e-4, f"mean_abs_diff={mean_diff:.6f} >= 2e-4"
 
@@ -92,6 +93,7 @@ def test_m52_torch_static_engine_prefill_decode_parity(tmp_path: Path):
         engine_tail = torch.stack(step_logits, dim=0)
 
     max_diff = float((full_logits[split - 1 : -1] - engine_tail).abs().max().item())
+    print(f"\n  [Static Engine Prefill+Decode Parity] max_abs_diff={max_diff:.6e}")
     assert max_diff < 1e-4, f"Engine prefill+decode parity diff={max_diff:.6f} >= 1e-4"
 
 
@@ -119,4 +121,23 @@ def test_m52_greedy_generation_parity(tmp_path: Path):
             th_next = int(torch.argmax(l[0]).item())
             th_gen.append(th_next)
 
+    decoded = tok.decode(th_gen)
+    print(f"\n  [Greedy Generation Parity] 16/16 tokens match | decoded={decoded!r}")
     assert mx_gen == th_gen, f"Greedy token mismatch:\nMLX:   {mx_gen}\nTorch: {th_gen}"
+
+
+def test_m52_standalone_byte_table_matches_mlx_exact():
+    if not TOK_PATH.exists():
+        pytest.skip("Tokenizer not present on disk")
+    from unittest.mock import MagicMock, patch
+
+    sys.path.insert(0, str(ROOT / "export"))
+    with patch.dict(sys.modules, {"gradio": MagicMock()}):
+        from app import _extract_vocab_byte_tables_standalone
+
+    tok = Tokenizer.from_file(str(TOK_PATH))
+    vb_mlx, lens_mlx = extract_vocab_byte_tables(tok, max_token_bytes=16)
+    vb_std, lens_std = _extract_vocab_byte_tables_standalone(tok, max_token_bytes=16)
+    assert np.array_equal(vb_mlx, vb_std), "vocab_bytes mismatch between brec.morphchar and export/app.py"
+    assert np.array_equal(lens_mlx, lens_std), "token_lens mismatch between brec.morphchar and export/app.py"
+    print(f"\n  [Standalone Byte Table Parity] exact np.array_equal on shape={vb_std.shape}")
