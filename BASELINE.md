@@ -1,6 +1,12 @@
-# Rolling Research Baseline (`v0.15.0`)
+# Rolling Research Baseline (`v0.16.0`)
 
 This file is the single source of truth for our current champion numbers under the calibrated `eval_v2` harness (`brec/eval_v2.py`: matched 512 KB 2K/4K/8K, 0-leak `eval_algo_id_clean.json`, 48-trial `passkey_v2`, compiled BF16 static decode) and repaired `amp_trainer_v2.py` (3-way `wd=0.0` on 1-D params + 100% shuffled epoch packing).
+
+## 0. Flagship `50M` (`1,500 MB` `mix_1500mb` + `CharHead-16k`) Scaling Champion
+
+| Flagship Model | Data | Params | Peak RAM | Train Speed | KV @ 8 KB | Code 2K Full | Code 8K (512 KB) | Code 16K (512 KB) | Edu 2K Full | Algo ID (0-Leak) | Algo OOD | Compiled BF16 Decode @ 8K |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`BReC-DM6L-50M` (`M50B`, `v0.16.0-50m-flagship`)** | 1,500 MB | 50.61M | 3.92 GB | 42,981 B/s | **2,233 KB** | **0.6147** | **0.4825** | **0.4597** | **1.1801** | **99.0%** | 16.0% | **833 tok/s** (23.2ms) |
 
 ## 1. Current Champions to Beat (`251.66 MB` Calibrated `eval_v2` Tier)
 
