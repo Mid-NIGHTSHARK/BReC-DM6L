@@ -1,0 +1,268 @@
+{
+  "public_base": {
+    "brec_dm6l_18m_base": {
+      "label": "BReC-DM6L-18M Base (503 MB)",
+      "wikitext103": {
+        "bpb": 1.594,
+        "word_ppl_approx": 366.85,
+        "bytes_eval": 1289119,
+        "tokens_eval": 385875
+      },
+      "lambada_openai": {
+        "exact_match_pct": 10.5,
+        "word_bpb": 1.5554,
+        "n_items": 1000
+      },
+      "arc_easy": {
+        "acc_pct": 31.9,
+        "acc_norm_pct": 31.86,
+        "n_items": 2376
+      },
+      "sciq": {
+        "acc_pct": 67.9,
+        "acc_norm_pct": 60.7,
+        "n_items": 1000
+      },
+      "winogrande": {
+        "acc_pct": 51.14,
+        "acc_norm_pct": 51.14,
+        "n_items": 1267
+      },
+      "hellaswag": {
+        "acc_pct": 31.3,
+        "acc_norm_pct": 33.6,
+        "n_items": 1000
+      },
+      "piqa": {
+        "acc_pct": 55.5,
+        "acc_norm_pct": 54.1,
+        "n_items": 1000
+      },
+      "elapsed_sec": 305.0
+    },
+    "brec_dm6l_50m_base": {
+      "label": "BReC-DM6L-50M Base (1,500 MB)",
+      "wikitext103": {
+        "bpb": 1.4668,
+        "word_ppl_approx": 227.75,
+        "bytes_eval": 1287818,
+        "tokens_eval": 350797
+      },
+      "lambada_openai": {
+        "exact_match_pct": 12.2,
+        "word_bpb": 1.5015,
+        "n_items": 1000
+      },
+      "arc_easy": {
+        "acc_pct": 38.43,
+        "acc_norm_pct": 35.73,
+        "n_items": 2376
+      },
+      "sciq": {
+        "acc_pct": 71.1,
+        "acc_norm_pct": 60.5,
+        "n_items": 1000
+      },
+      "winogrande": {
+        "acc_pct": 49.49,
+        "acc_norm_pct": 49.49,
+        "n_items": 1267
+      },
+      "hellaswag": {
+        "acc_pct": 31.2,
+        "acc_norm_pct": 34.3,
+        "n_items": 1000
+      },
+      "piqa": {
+        "acc_pct": 56.5,
+        "acc_norm_pct": 54.3,
+        "n_items": 1000
+      },
+      "elapsed_sec": 53.4
+    }
+  },
+  "sft_v4": {
+    "job": "brec_dm6l_50m_sftv4",
+    "label": "BReC-DM6L-50M-Instruct (SFT v4)",
+    "sft_steps": 1500,
+    "sft_mb": 49.08,
+    "total_min": 19.9,
+    "peak_gb": 3.91,
+    "live_vs_reload_diff": 0.0,
+    "pool_stats": {
+      "py_pool_size": 3500,
+      "gen_pool_size": 2500,
+      "sft_windows": 12000
+    },
+    "long_context": {
+      "code_2k_full": 0.6725,
+      "edu_2k_full": 1.2387,
+      "matched_slice": {
+        "2K": {
+          "code": 0.6414,
+          "code_seqs": 256,
+          "edu": 1.2245,
+          "edu_seqs": 256
+        },
+        "4K": {
+          "code": 0.5772,
+          "code_seqs": 128,
+          "edu": 1.2091,
+          "edu_seqs": 128
+        },
+        "8K": {
+          "code": 0.5363,
+          "code_seqs": 64,
+          "edu": 1.2081,
+          "edu_seqs": 64
+        }
+      },
+      "code_delta_8k_vs_2k_same_bytes": -0.1051,
+      "edu_delta_8k_vs_2k_same_bytes": -0.0164,
+      "16K_code": 0.5107
+    },
+    "algo_id_clean_1500m": {
+      "exact_match": 0.99,
+      "answer_bpb": 0.0135,
+      "prefix_aligned_frac": 1.0,
+      "correct": 198,
+      "total": 200,
+      "by_task": {
+        "mod_chain": 0.9851,
+        "multi_digit_add": 1.0,
+        "var_trace": 0.9848
+      }
+    },
+    "passkey_v2": {
+      "1K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0029,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      },
+      "4K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0061,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      },
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0075,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      }
+    },
+    "distractor_needle_1k_to_32k": {
+      "1K": {
+        "greedy_em_pct": 87.5,
+        "digit_acc_pct": 89.6,
+        "n_trials": 24
+      },
+      "4K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "16K": {
+        "greedy_em_pct": 75.0,
+        "digit_acc_pct": 75.0,
+        "n_trials": 16
+      },
+      "32K": {
+        "greedy_em_pct": 6.2,
+        "digit_acc_pct": 6.2,
+        "n_trials": 16
+      }
+    },
+    "doc_qa_1k_to_32k": {
+      "1K": {
+        "em_pct": 100.0,
+        "correct": 16,
+        "n_trials": 16,
+        "sample": "Q(grid_substation_key, truth=1739) -> The numeric value of grid_substation_key is 1739."
+      },
+      "4K": {
+        "em_pct": 100.0,
+        "correct": 16,
+        "n_trials": 16,
+        "sample": "Q(telemetry_beacon_id, truth=3063) -> The numeric value of telemetry_beacon_id is 3063."
+      },
+      "8K": {
+        "em_pct": 50.0,
+        "correct": 8,
+        "n_trials": 16,
+        "sample": "Q(orbital_relay_code, truth=4147) -> The numeric value of orbital_relay_code is 4."
+      },
+      "16K": {
+        "em_pct": 75.0,
+        "correct": 12,
+        "n_trials": 16,
+        "sample": "Q(archive_vault_pin, truth=5818) -> The numeric value of archive_vault_pin is 5818."
+      },
+      "32K": {
+        "em_pct": 25.0,
+        "correct": 4,
+        "n_trials": 16,
+        "sample": "Q(orbital_relay_code, truth=1184) -> The numeric value of orbital_relay_code is 1184."
+      }
+    },
+    "public_benchmarks": {
+      "label": "BReC-DM6L-50M-Instruct (SFT v4)",
+      "wikitext103": {
+        "bpb": 1.5382,
+        "word_ppl_approx": 296.63,
+        "bytes_eval": 1287818,
+        "tokens_eval": 350797
+      },
+      "lambada_openai": {
+        "exact_match_pct": 10.4,
+        "word_bpb": 1.577,
+        "n_items": 1000
+      },
+      "arc_easy": {
+        "acc_pct": 38.68,
+        "acc_norm_pct": 35.77,
+        "n_items": 2376
+      },
+      "sciq": {
+        "acc_pct": 70.3,
+        "acc_norm_pct": 63.1,
+        "n_items": 1000
+      },
+      "winogrande": {
+        "acc_pct": 51.14,
+        "acc_norm_pct": 51.14,
+        "n_items": 1267
+      },
+      "hellaswag": {
+        "acc_pct": 31.5,
+        "acc_norm_pct": 33.7,
+        "n_items": 1000
+      },
+      "piqa": {
+        "acc_pct": 56.7,
+        "acc_norm_pct": 54.9,
+        "n_items": 1000
+      },
+      "elapsed_sec": 62.9
+    },
+    "demos": {
+      "brec_qa": "Because only 2 of its 6 layers maintain global KV caches while the other 4 layers use bounded 128-token sliding windows, cutting 8 KB KV memory by more than 6x compared to a dense global-attention Transformer.",
+      "unseen_python_fib": "```python\ndef fibonacci(n):\n    a = 0\n    b = 1\n    if n < 0:\n        print(\"Incorrect input\")\n    elif n == 0:\n        return a\n    else:\n        for i in range(0, n):\n            c = a + b\n            a = b\n            b = c\n        return c\n```",
+      "unseen_python_vowels": "```python\ndef count_vowels(s: str) -> int:\n    return sum(1 for c in s.lower() if c in 'aeiou')\n```",
+      "unseen_systems_qa": "A list is mutable, meaning its elements can be modified, appended, or removed after creation (`[1, 2, 3]`). A tuple is immutable (`(1, 2, 3)`), making it hashable when its contents are immutable and safer for fixed records or dictionary keys."
+    }
+  }
+}
