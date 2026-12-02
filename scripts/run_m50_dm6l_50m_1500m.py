@@ -1,18 +1,17 @@
 """
-Milestone 50 — Flagship 50M Production Trainer: BReC-DM6L-50M (50.61M, CharHead-16k) @ 1,500 MB (~11.5 hrs).
-  - Architecture: 6L Untied Dual-Memory (d=768, 12h/4kv, d_head=64, d_ffn=3584, FG2=8x32 [32 KB],
-                  16B CharHead-16k mc16k_v1, Depth-2 Global-NoPE SSMax-Sink, 4x SWA-128, Canon-k4, V0).
-  - Training:     True FP32-Master + BF16-Compute AMP v2 (no_ckpt: 3.60 GB RAM, micro_b=8 x grad_accum=4
-                  ~= 66 KB/step, ~22,700 steps for 1.50 GB, NorMuon + 3-Way wd=0.0 + 100% Epoch Packing).
-  - Crash Safety: Auto-saves full resumable checkpoint (master FP32 weights + NorMuon/AdamW state +
-                  ShuffledEpochTokenLoader cursor) every 1,500 steps (~40 min) and supports --resume.
-  - Smoke Mode:   Pass `--smoke-steps 100` to run a 3-minute end-to-end verification (training +
-                  checkpoint save/resume bit-exactness + live-vs-reload parity) before overnight launch.
-Writes runs/m25_overnight/M50_50M_FLAGSHIP.md upon full completion.
+Milestone 50B — Stabilized Flagship 50M Production Trainer: BReC-DM6L-50M (50.61M, CharHead-16k) @ 1,500 MB (~9.4 hrs).
+Stability fixes applied after Attempt #1 (unbounded char_alpha 1.0->6.88->NaN):
+  1. Bounded char_alpha = 2.0 * sigmoid(char_alpha_logit) in (0, 2.0) (brec_dm6l_50m.BReCDM6L50MModel).
+  2. Auxiliary Logit Z-Loss (1e-4 * mean(logsumexp(ntp_logits)^2)) during training only.
+  3. Width-scaled 50M LR: peak_lr=1.2e-3 (NorMuon), adam_lr=7.5e-4 (AdamW), warmup=400 steps.
+  4. Instant NaN/Inf & Gradient-Spike Circuit-Breaker (aborts immediately without corrupting checkpoints)
+     + separate best_ckpt/ snapshot updated whenever milestone val_code_64 improves.
+Writes runs/m25_overnight/M50_50M_FLAGSHIP.md upon completion.
 """
 import argparse
 import gc
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -82,6 +81,7 @@ def run_m50_50m(
 
     out_dir.mkdir(parents=True, exist_ok=True)
     resume_dir = out_dir / "resume_ckpt"
+    best_dir = out_dir / "best_ckpt"
     np.random.seed(seed)
     mx.random.seed(seed)
 
@@ -94,10 +94,10 @@ def run_m50_50m(
     mx.eval(model.parameters())
 
     micro_b = 8
-    grad_accum = 4  # eff_batch = 32 seqs ~= 66 KB/step (~22,700 steps for 1.5 GB)
+    grad_accum = 4  # eff_batch = 32 seqs ~= 65.8 KB/step (~22,794 steps for 1.5 GB)
     eff_b_step = bpt * (seq_len - 1) * micro_b * grad_accum
     total_steps = int(smoke_steps) if smoke_steps > 0 else max(20, int(round(train_mb * 1_000_000 / eff_b_step)))
-    warmup = max(20, int(0.05 * total_steps)) if smoke_steps > 0 else max(200, int(0.025 * total_steps))
+    warmup = max(20, int(0.05 * total_steps)) if smoke_steps > 0 else 400
 
     master_params = to_fp32(model.trainable_parameters())
     mx.eval(master_params)
@@ -106,7 +106,7 @@ def run_m50_50m(
     mx.eval(model.parameters())
 
     opt, opt_nm, _, _ = build_v2_multi_optimizer(
-        cfg.vocab_size, peak_lr=1.6e-3, adam_lr=1.0e-3,
+        cfg.vocab_size, peak_lr=1.2e-3, adam_lr=7.5e-4,
         total_steps=total_steps, warmup_steps=warmup, min_ratio=0.05, muon_wd=0.08, adam_wd=0.10,
     )
     opt.init(master_params)
@@ -114,11 +114,13 @@ def run_m50_50m(
 
     loader = ShuffledEpochTokenLoader(tr, lens_np, seq_len, seed=seed)
     start_step, bytes_seen = 0, 0
+    best_c64 = 999.0
     if resume and smoke_steps <= 0 and (resume_dir / "trainer_meta.json").exists():
-        start_step, bytes_seen, master_params, _ = load_v2_checkpoint(
+        start_step, bytes_seen, master_params, extra = load_v2_checkpoint(
             resume_dir, model, master_params, opt, loader
         )
-        print(f"[{_ts()}] RESUMED brec_dm6l_50m_1500m from step {start_step}/{total_steps} ({bytes_seen/1e6:.2f} MB)")
+        best_c64 = float(extra.get("best_c64", 999.0))
+        print(f"[{_ts()}] RESUMED brec_dm6l_50m_1500m from step {start_step}/{total_steps} ({bytes_seen/1e6:.2f} MB, best_c64={best_c64:.4f})")
 
     part = summarize_optimizer_partition(master_params, cfg.vocab_size)
     inv_accum = 1.0 / float(grad_accum)
@@ -145,24 +147,31 @@ def run_m50_50m(
         log_every = 25
     else:
         milestones = {
+            min(total_steps - 1, int(round(125.0 * 1_000_000 / eff_b_step))): "125mb",
             min(total_steps - 1, int(round(250.0 * 1_000_000 / eff_b_step))): "250mb",
             min(total_steps - 1, int(round(503.32 * 1_000_000 / eff_b_step))): "500mb",
+            min(total_steps - 1, int(round(750.0 * 1_000_000 / eff_b_step))): "750mb",
             min(total_steps - 1, int(round(1000.0 * 1_000_000 / eff_b_step))): "1000mb",
+            min(total_steps - 1, int(round(1250.0 * 1_000_000 / eff_b_step))): "1250mb",
             total_steps - 1: "final",
         }
         log_every = 500
 
-    mode_str = f"SMOKE ({smoke_steps} steps)" if smoke_steps > 0 else f"FULL {train_mb:.0f} MB"
+    mode_str = f"SMOKE ({smoke_steps} steps)" if smoke_steps > 0 else f"STABILIZED FULL {train_mb:.0f} MB"
     print(
         f"\n[{_ts()}] === START BReC-DM6L-50M [{mode_str}] | Total={part['total']/1e6:.2f}M "
         f"(NorMuon={part['normuon']/1e6:.2f}M | AdamWD={part['adam_wd']/1e6:.2f}M | AdamNoWD={part['adam_nowd']}) ==="
     )
-    print(f"  d=768 12h/4kv d_ffn=3584 FG2=8x32 CharHead-16k | no_ckpt B={micro_b}x{grad_accum} (~{eff_b_step/1024:.1f} KB/step) | seq_len={seq_len} | steps={total_steps}")
+    print(
+        f"  Bounded ca in (0,2) + Z-Loss=1e-4 + LR=1.2e-3/7.5e-4 (warmup={warmup}) | "
+        f"no_ckpt B={micro_b}x{grad_accum} (~{eff_b_step/1024:.1f} KB/step) | seq_len={seq_len} | steps={total_steps}"
+    )
 
     mx.clear_cache()
     mx.reset_peak_memory()
     t0 = time.perf_counter()
     session_bytes = 0
+    consec_spikes = 0
     metrics_path = out_dir / "metrics.jsonl"
     if start_step == 0:
         metrics_path.write_text("")
@@ -174,50 +183,76 @@ def run_m50_50m(
             x_mb, b_mb = loader.next_batch(micro_b)
             l_mb, bp_mb, g_mb = c_grad(x_mb)
             mx.eval(l_mb, bp_mb, g_mb)
+            bp_val = float(bp_mb.item())
+            if not math.isfinite(bp_val):
+                raise RuntimeError(f"CIRCUIT-BREAKER ABORT at step {step}: non-finite train_bpb={bp_val}!")
             bytes_seen += b_mb
             session_bytes += b_mb
-            bpb_sum += float(bp_mb.item())
+            bpb_sum += bp_val
             acc_grads = to_fp32(g_mb) if acc_grads is None else tree_map(lambda a, b: a + b.astype(mx.float32), acc_grads, g_mb)
             mx.eval(acc_grads)
 
         master_params, gn, cur_lr = c_apply(master_params, acc_grads)
         mx.eval(master_params, model.state, opt.state, gn, cur_lr)
+        gn_v = float(gn.item())
+        tr_bpb = bpb_sum / float(grad_accum)
 
-        # In smoke mode, verify save + reload resume checkpoint at midpoint!
+        # Strict NaN / spike circuit-breaker (prevents wasted GPU hours and corrupted checkpoints)
+        if not (math.isfinite(gn_v) and math.isfinite(tr_bpb)):
+            raise RuntimeError(f"CIRCUIT-BREAKER ABORT at step {step}: non-finite gnorm={gn_v}, train_bpb={tr_bpb}!")
+        if step > warmup and gn_v > 25.0:
+            consec_spikes += 1
+            if consec_spikes >= 5:
+                raise RuntimeError(f"CIRCUIT-BREAKER ABORT at step {step}: 5 consecutive gnorm spikes > 25.0 (last={gn_v:.2f})!")
+        else:
+            consec_spikes = 0
+
         if smoke_steps > 0 and step == (total_steps // 2):
-            save_v2_checkpoint(resume_dir, step, bytes_seen, master_params, opt, loader)
+            save_v2_checkpoint(resume_dir, step, bytes_seen, master_params, opt, loader, extra_meta={"best_c64": best_c64})
             r_step, r_bytes, master_params, _ = load_v2_checkpoint(resume_dir, model, master_params, opt, loader)
             assert r_step == step + 1 and r_bytes == bytes_seen
             print(f"  [{_ts()}] [SMOKE RESUME CHECK] save/load checkpoint verified at step {step} -> next_step={r_step}")
         elif smoke_steps <= 0 and save_every > 0 and (step + 1) % save_every == 0 and (step + 1) < total_steps:
-            save_v2_checkpoint(resume_dir, step, bytes_seen, master_params, opt, loader)
+            save_v2_checkpoint(resume_dir, step, bytes_seen, master_params, opt, loader, extra_meta={"best_c64": best_c64})
 
         if step == start_step or (step + 1) % log_every == 0 or step in milestones:
             dt = max(1e-6, time.perf_counter() - t0)
             bps = session_bytes / dt
             peak_gb = mx.get_peak_memory() / (1024 ** 3)
-            tr_bpb = bpb_sum / float(grad_accum)
-            ca_v = float(model.char_alpha.astype(mx.float32)[0].item())
+            ca_v = float(model.effective_char_alpha()[0].item())
             ssm_v = model.ssmax_mean()
             rec = {
                 "step": step, "bytes_seen": bytes_seen, "lr": round(float(cur_lr.item()), 6),
                 "train_bpb": round(tr_bpb, 4), "ca": round(ca_v, 3), "ssmax_mean": round(ssm_v, 3),
-                "grad_norm": round(float(gn.item()), 4), "peak_gb": round(peak_gb, 3), "bytes_per_sec": round(bps, 0),
+                "grad_norm": round(gn_v, 4), "peak_gb": round(peak_gb, 3), "bytes_per_sec": round(bps, 0),
             }
             if step in milestones:
                 tag = milestones[step]
                 c64 = _eval_shard_bpb(model, vc, lens_mx, seq_len, batch_size=8, max_seqs=64)["bpb"]
                 e64 = _eval_shard_bpb(model, ve, lens_mx, seq_len, batch_size=8, max_seqs=64)["bpb"]
+                if not (math.isfinite(c64) and math.isfinite(e64)):
+                    raise RuntimeError(f"CIRCUIT-BREAKER ABORT at milestone {tag}: non-finite val Code64={c64} Edu64={e64}!")
                 rec.update({"milestone": tag, "val_code_64": c64, "val_edu_64": e64})
                 print(
                     f"  [{_ts()}] [{tag:11s}] dm6l_50m step={step:5d}/{total_steps} | {bytes_seen/1e6:6.1f} MB | "
-                    f"Code64={c64:.4f} Edu64={e64:.4f} | ca={ca_v:.3f} SSMax={ssm_v:.3f} | RAM={peak_gb:.2f} GB | {bps:,.0f} B/s"
+                    f"Code64={c64:.4f} Edu64={e64:.4f} | ca={ca_v:.3f} SSMax={ssm_v:.3f} | gnorm={gn_v:.3f} | RAM={peak_gb:.2f} GB | {bps:,.0f} B/s"
                 )
+                if smoke_steps <= 0 and c64 < best_c64:
+                    best_c64 = c64
+                    best_dir.mkdir(parents=True, exist_ok=True)
+                    saver_b, _ = build_dm6l_50m_model(vb_np, seq_len=seq_len, vocab_size=tok.get_vocab_size(), use_checkpoint=False)
+                    saver_b.update(master_params)
+                    mx.eval(saver_b.parameters())
+                    saver_b.save_weights(str(best_dir / "model.safetensors"))
+                    (best_dir / "best_meta.json").write_text(json.dumps({"step": step, "tag": tag, "code64": c64, "edu64": e64}, indent=2))
+                    del saver_b
+                if tag == "500mb" and c64 > 0.80:
+                    raise RuntimeError(f"CIRCUIT-BREAKER ABORT at 500mb: Code64={c64:.4f} > 0.80 divergence gate!")
             else:
                 eta_h = ((total_steps - step - 1) * (dt / max(1, step - start_step + 1))) / 3600.0
                 print(
                     f"  [{_ts()}] dm6l_50m step={step:5d}/{total_steps} | {bytes_seen/1e6:6.1f} MB | lr={rec['lr']:.5f} | "
-                    f"bpb={tr_bpb:.4f} | ca={ca_v:.3f} SSMax={ssm_v:.3f} | gnorm={rec['grad_norm']:.3f} | "
+                    f"bpb={tr_bpb:.4f} | ca={ca_v:.3f} SSMax={ssm_v:.3f} | gnorm={gn_v:.3f} | "
                     f"RAM={peak_gb:.2f} GB | {bps:,.0f} B/s | ETA={eta_h:.2f}h"
                 )
             with metrics_path.open("a") as f:
@@ -227,7 +262,6 @@ def run_m50_50m(
     peak_gb = mx.get_peak_memory() / (1024 ** 3)
     avg_bps = session_bytes / max(1e-6, total_sec)
 
-    # Mandatory live-vs-reload checkpoint parity check
     live_c64 = _eval_shard_bpb(model, vc, lens_mx, seq_len, batch_size=8, max_seqs=64)["bpb"]
     saver, _ = build_dm6l_50m_model(vb_np, seq_len=seq_len, vocab_size=tok.get_vocab_size(), use_checkpoint=False)
     saver.update(master_params)
@@ -261,9 +295,7 @@ def run_m50_50m(
         print(f"\n[{_ts()}] SMOKE TEST PASSED: {json.dumps(smoke_sum, indent=2)}")
         return smoke_sum
 
-    # Full calibrated eval_v2 suite
     lc = eval_matched_long_context_v2(reloaded, vc, ve, lens_mx, base_seq_len=seq_len, n_8k_seqs=64, n_loops_override=1)
-    # Also score 16K matched BPB (8x training context)
     max_16k_c = min(32, len(vc) // (seq_len * 8))
     max_16k_e = min(32, len(ve) // (seq_len * 8))
     lc["16K_code"] = _eval_shard_bpb(reloaded, vc[: max_16k_c * seq_len * 8], lens_mx, seq_len * 8, batch_size=1)["bpb"]
@@ -279,7 +311,7 @@ def run_m50_50m(
         "train_mb": train_mb, "seq_len": seq_len, "bpt": round(bpt, 5),
         "total_hrs": round(total_sec / 3600.0, 2), "peak_gb": round(peak_gb, 2), "avg_bps": round(avg_bps, 0),
         "live_vs_reload_diff": round(parity_diff, 6),
-        "char_alpha": round(float(reloaded.char_alpha.astype(mx.float32)[0].item()), 5),
+        "char_alpha": round(float(reloaded.effective_char_alpha()[0].item()), 5),
         "ssmax_mean": round(reloaded.ssmax_mean(), 4),
         "long_context": lc, "passkey_v2": pk, "algo_id_clean_1500m": algo_1500, "algo_ood": algo_ood,
         "decode_v2": decode_v2,
