@@ -75,3 +75,13 @@ A transparent record of every major architectural pivot, what worked, and what f
   - **Compression & Extrapolation:** `Code 2K Full = 0.6147`, `Edu 2K Full = 1.1801`; matched `512 KB` Code improved monotonically `0.5776 (2K) -> 0.5187 (4K) -> 0.4825 (8K) -> 0.4597 (16K, 8x train length)`.
   - **Zero-Leak Reasoning:** **`99.0%` (`198/200`)** on zero-leak `eval_algo_id_clean_1500m.json` (`multi_digit_add 100.0%`, `var_trace 100.0%`, `mod_chain 97.0%`, `answer_bpb = 0.0055`); non-CoT `Algo OOD = 16.0%`.
   - **Systems & Stability:** **`3.92 GB` Peak RAM** (`no_ckpt`, `42,981 B/s`), **`2,233 KB` 8 KB KV** (`6.47×` smaller than `B0-Standard-18M`, smaller than `18M`'s `2,380 KB`), **`833 tok/s` (`4,787 B/s`) compiled BF16 8K decode** (`23.2ms` prefill), `char_alpha = 0.7514`, `SSMax = 0.2681`, `0.00000` live-vs-reload parity.
+
+## Milestone 51 — Public Zero-Shot Benchmarks & `BReC-DM6L-50M-Instruct` (`SFT v4`)
+- **Public Zero-Shot Benchmarks (`runs/m25_overnight/M51_50M_PUBLIC_AND_INSTRUCT.md`):**
+  - `BReC-DM6L-50M Base` (`1.5 GB`, `~0.51B` tok): `WikiText-103 BPB = 1.4668`, `LAMBADA-1k EM = 12.2%`, `ARC-Easy = 38.4%` (`35.7%` byte-norm), `SciQ (ctx) = 71.1%`, `WinoGrande = 49.5%`, `HellaSwag-1k = 31.2%` (`34.3%` byte-norm), `PIQA-1k = 56.5%` (note: LAMBADA, HellaSwag, PIQA evaluated on first 1,000 items).
+  - `BReC-DM6L-50M-Instruct` (`SFT v4`, 1,500 steps + 40% replay): `WikiText-103 BPB = 1.5382`, `ARC-Easy = 38.7%`, `SciQ = 70.3%`, `WinoGrande = 51.1%`, `HellaSwag-1k = 31.5%`, `PIQA-1k = 56.7%`.
+- **Zero-Shot `1 KB -> 16 KB` / `32 KB` Retrieval & Doc Q&A (trained `<= 2 KB`):**
+  - `Passkey48 EM (1K/4K/8K)`: **`100.0% / 100.0% / 100.0%`**.
+  - `Distractor Needle EM (1K/4K/8K/16K/32K)`: `87.5% / 100.0% / 100.0% / 75.0% / 6.2%` (vs `18M` SFT v3 holding `100%` at `32K`; `50M` SFT v4 allocated fewer retrieval windows in favor of Python/Alpaca QA).
+  - `Natural-Language Doc Q&A EM (1K/4K/8K/16K/32K)`: `100.0% / 100.0% / 50.0% / 75.0% / 25.0%`.
+  - **Retention:** `0-Leak 1500M Algo ID = 99.0%` (`198/200`), `Code 2K = 0.6725`, `Code 8K = 0.5363`, `Code 16K = 0.5107`.

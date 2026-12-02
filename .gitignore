@@ -28,3 +28,6 @@ runs/**
 !runs/**/*SHOWDOWN*.md
 !runs/**/*REPORT*.md
 !runs/**/*_report.md
+
+# Milestone 52: Local HuggingFace / PyTorch export folders
+export/hf_*/

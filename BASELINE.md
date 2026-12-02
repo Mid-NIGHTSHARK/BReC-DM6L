@@ -8,6 +8,8 @@ This file is the single source of truth for our current champion numbers under t
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`BReC-DM6L-50M` (`M50B`, `v0.16.0-50m-flagship`)** | 1,500 MB | 50.61M | 3.92 GB | 42,981 B/s | **2,233 KB** | **0.6147** | **0.4825** | **0.4597** | **1.1801** | **99.0%** | 16.0% | **833 tok/s** (23.2ms) |
 
+Public Zero-Shot (`M51`, `BReC-DM6L-50M Base`): `WT103 BPB = 1.4668`, `ARC-Easy = 38.4%`, `SciQ = 71.1%`, `WinoGrande = 49.5%`, `LAMBADA-1k = 12.2%`, `HellaSwag-1k = 31.2%`, `PIQA-1k = 56.5%`. `50M-Instruct` (`SFT v4`) hits `100%` Passkey48 (`1K/4K/8K`) and `99.0%` `0-Leak Algo ID`.
+
 ## 1. Current Champions to Beat (`251.66 MB` Calibrated `eval_v2` Tier)
 
 | Tier / Champion Model | Params | Train Speed | Peak RAM | KV @ 8 KB | Code 2K Full | Code 2K->8K (512 KB) | Edu 2K Full | Algo ID Clean (0-Leak) | Algo OOD | PK48 1K/8K BPB | Compiled BF16 Decode @ 8K |

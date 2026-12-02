@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use BReC-DM6L in your research, please cite it as below."
+title: "BReC-DM6L: Dual-Memory 6-Layer Language Model"
+authors:
+  - family-names: "BReC Research"
+    given-names: "Contributors"
+version: "0.16.0"
+date-released: "2026-12-02"
+license: "Apache-2.0"
+repository-code: "https://github.com/brec-research/brec-v1"
