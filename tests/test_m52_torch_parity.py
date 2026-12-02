@@ -59,7 +59,7 @@ def test_m52_param_count_and_state_dict_keys(tmp_path: Path):
 
 def test_m52_mlx_vs_torch_forward_logit_parity(tmp_path: Path):
     tok, mlx_model, torch_model, _, _ = _build_mlx_and_torch(tmp_path)
-    prompt = "### User\nExplain why BReC-DM6L achieves 100% 32KB retrieval.\n### Assistant\n"
+    prompt = "### User\nExplain why BReC-DM6L achieves 100% 32KB retrieval.\n\n### Assistant\n"
     ids = tok.encode(prompt).ids
     mx_ids = mx.array([ids], dtype=mx.int32)
     th_ids = torch.tensor([ids], dtype=torch.long)
@@ -78,7 +78,7 @@ def test_m52_mlx_vs_torch_forward_logit_parity(tmp_path: Path):
 
 def test_m52_torch_static_engine_prefill_decode_parity(tmp_path: Path):
     tok, _, torch_model, _, _ = _build_mlx_and_torch(tmp_path)
-    prompt = "### User\nWhat is the capital of France?\n### Assistant\nParis is the capital."
+    prompt = "### User\nWhat is the capital of France?\n\n### Assistant\nParis is the capital."
     ids = tok.encode(prompt).ids
     split = len(ids) - 4
 
@@ -99,7 +99,7 @@ def test_m52_torch_static_engine_prefill_decode_parity(tmp_path: Path):
 
 def test_m52_greedy_generation_parity(tmp_path: Path):
     tok, mlx_model, torch_model, _, _ = _build_mlx_and_torch(tmp_path)
-    prompt = "### User\nWrite a Python function to add two numbers.\n### Assistant\n"
+    prompt = "### User\nWrite a Python function to add two numbers.\n\n### Assistant\n"
     ids = tok.encode(prompt).ids
 
     mx_eng = StaticBReCDM6LEngine(mlx_model, global_cap=1024)
@@ -108,7 +108,7 @@ def test_m52_greedy_generation_parity(tmp_path: Path):
     mx_gen = [mx_next]
     for _ in range(15):
         l = mx_eng.decode_one(mx_next, mx_state)
-        mx_next = int(mx.argmax(l[0]).item())
+        mx_next = int(mx.argmax(l).item())
         mx_gen.append(mx_next)
 
     th_eng = StaticBReCDM6LTorchEngine(torch_model, global_cap=1024)
@@ -118,7 +118,7 @@ def test_m52_greedy_generation_parity(tmp_path: Path):
         th_gen = [th_next]
         for _ in range(15):
             l = th_eng.decode_one(th_next, th_state)
-            th_next = int(torch.argmax(l[0]).item())
+            th_next = int(torch.argmax(l).item())
             th_gen.append(th_next)
 
     decoded = tok.decode(th_gen)
