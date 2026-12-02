@@ -1,45 +1,57 @@
-# BReC — Byte-Aware Recurrent Compact Language Models (Apple Silicon MLX)
+# BReC-DM6L — Byte-Recurrent Dual-Memory Hybrid Language Models
 
-An independent, from-scratch LLM architecture research project built on a single Mac Studio (M4 Max, Apple MLX) exploring how to get **more intelligence, longer context, and stronger reasoning from dramatically fewer parameters, less memory, and less data**.
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Hugging Face Base](https://img.shields.io/badge/HF%20Base-MEwant%2FBReC--DM6L--50M-yellow)](https://huggingface.co/MEwant/BReC-DM6L-50M)
+[![Hugging Face Instruct](https://img.shields.io/badge/HF%20Instruct-MEwant%2FBReC--DM6L--50M--Instruct-orange)](https://huggingface.co/MEwant/BReC-DM6L-50M-Instruct)
+[![Live Demo](https://img.shields.io/badge/Gradio%20Demo-Live%20Space-green)](https://huggingface.co/spaces/MEwant/BReC-DM6L-50M-Demo)
 
-> **For AI Agents / Collaborators:** Start with [`AGENTS.md`](AGENTS.md) for the exact architecture rules, MLX gotchas, and dead-end registry, and [`BASELINE.md`](BASELINE.md) for the live `v0.14.0` benchmark numbers to beat.
+**`BReC-DM6L`** is a 6-layer **Byte-Recurrent Dual-Memory Hybrid** architecture designed for extreme KV-cache efficiency and zero-shot long-context extrapolation without rotary positional collapse. Pretrained single-pass on **`1,500 MB`** (`~0.51B` tokens, strictly **`<= 2 KB` context window**) on a single Apple Mac Studio M4 Max (`3.92 GB` peak RAM), **`BReC-DM6L-50M` (`v0.16.0-50m-flagship`)** achieves:
 
-## Headline Results (`BReC-v14` vs. Symmetric Muon Dense Transformers)
+- **`6.47×` smaller 8 KB KV cache** (`2,233 KB` vs `14,456 KB` for a 1:1 `18M` dense Transformer control) with only **one shared global KV pair** across all 6 layers.
+- **Monotonic zero-shot length extrapolation out to `16 KB` (`8×` training length):** `Code 2K = 0.6147 -> Code 8K = 0.4825 -> Code 16K = 0.4597` BPB.
+- **`99.0%` (`198/200`) zero-leak algorithmic exact match** (`0/200` train hash overlap) and **`833 tok/s`** compiled BF16 8K decode (`4,787 B/s`).
+- **Standalone PyTorch port (`export/brec_dm6l_torch.py`):** Verified against MLX (`max_abs_diff = 6.29e-5` FP32 forward, `3.62e-5` static KV engine, exact `16/16` greedy token parity), ready for Linux GPUs and Google Cloud TPUs (TorchTPU).
 
-All `251.66 MB` models below share the exact same corpus, byte-normalized BPB metric, `Soft-MTP`, and Muon/NorMuon optimization (zero confounders):
+---
 
-| Model | Data | Params | Train RAM | KV @ 8 KB | Code 2K | Code 8K | Edu 2K | Algo ID | Passkey 1K/8K BPB |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `B0-Muon-7M` *(1:1 Iso-Param Dense)* | 252 MB | 6.89M | 4.02 GB | 6,384 KB | 0.9165 | 1.6463 | 1.4864 | 58.0% | 3.83 / 5.48 |
-| `BReC-v13-7M` *(Previous Champion, FP32)* | 252 MB | 6.84M | 3.73 GB | 1,260 KB | 0.8634 | 0.6571 | 1.4510 | 60.0% | 2.51 / 2.02 |
-| **`BReC-v14-7M`** *(Dual-Memory AMP)* | 252 MB | **7.04M** | **2.20 GB** | **1,276 KB** | **0.8532** | **0.6507** | **1.4423** | **79.0%** | **2.35 / 2.48** |
-| `B0-Muon-mc8k` *(2.26x Larger Dense)* | 252 MB | 15.88M | 4.40 GB | 6,392 KB | 0.8503 | 1.7234 | 1.4164 | 77.5% | 3.55 / 6.97 |
-| `B0-Muon-16k` *(2.70x Larger Dense)* | 252 MB | 19.03M | 4.23 GB | 5,768 KB | 0.8715 | 1.4816 | 1.4252 | 39.0% | 2.84 / 8.15 |
-| **`BReC-v13-18M`** *(503 MB Flagship Ref)* | 503 MB | **18.78M** | **1.92 GB** | 3,120 KB | **0.7731** | **0.5654** | **1.3483** | **84.5%** | **2.96 / 2.87** |
+## 1. Flagship Scaling Curve (`9M -> 18M -> 50M`, Calibrated `eval_v2`)
 
-### Key Takeaways (`v0.14.0-baseline`)
-- **7M Matches & Out-Reasons 2.26x Larger Dense Transformer:** `7.04M BReC-v14` beats `15.88M B0-Muon-mc8k` on `Algo ID` (`79.0%` vs `77.5%`), matches it within `+0.0029 BPB` at `2 KB` (`0.8532` vs `0.8503`), crushes it by **`-1.073 BPB`** at `8 KB` (`0.6507` vs `1.7234`), and uses **5.0x less KV-cache** and **2.0x less training RAM**.
-- **Dual-Memory Complementarity (`FG2-GDN+` + `Global-NoPE`):** Combining a persistent `16 KB` associative cross-token state matrix (`FG2-GDN+`, chunkwise-WY prefill / $O(1)$ recurrent decode) with a single `Depth-2 Global-NoPE` (`SSMax-Sink`) bank achieves flat zero-shot needle retrieval (`2.35 -> 2.48 BPB` from `1K -> 8K`) without exact-copy loss.
-- **Fast Local Decode & Crash-Proof Resumable AMP:** Compiled `StaticBReCV14Engine` decodes at **`1,215 tok/s` (`Fused R=2`, `0.8624` BPB — beating `v13` at `R=3`)** and **`1,041 tok/s` (`R=3`)** at `8 KB` with `< 1.3e-6` cross-chunk numerical parity and `0.00000` live-vs-reload checkpoint parity.
+| Model | Single-Pass Data | Params | Peak RAM | 8 KB KV | Code 2K Full | Code 8K (`512KB`) | Code 16K (`8×`) | Edu 2K Full | Algo ID (`0`-Leak) | Algo OOD | Compiled BF16 Decode @ 8K |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `BReC-DM6L-9M` (`v0.15.0`) | `252 MB` | `9.17M` | `1.59 GB` | `1,203 KB` | `0.8353` | `0.7053` | — | `1.4233` | `80.0%` | `22.5%` | `1,062 tok/s` (`9.8ms`) |
+| `B0-Standard-18M` (1:1 Dense Control) | `503 MB` | `18.62M` | `2.69 GB` | `14,456 KB` | `0.7557` | `1.4607` *(collapse)* | — | `1.3360` | `75.5%` | `18.5%` | `686 tok/s` (`9.3ms`) |
+| `BReC-DM6L-18M` (`v0.15.0-18m`) | `503 MB` | `18.65M` | `2.12 GB` | `2,380 KB` | `0.7305` | `0.6172` | `0.6007`* | `1.3220` | `83.5%` | `20.0%` | `1,051 tok/s` (`14.1ms`) |
+| **`BReC-DM6L-50M` (`v0.16.0`)** | **`1,500 MB`** (`~0.51B` tok) | **`50.61M`** | **`3.92 GB`** | **`2,233 KB`** | **`0.6147`** | **`0.4825`** | **`0.4597`** | **`1.1801`** | **`99.0%`** | **`16.0%`** | **`833 tok/s`** (`23.2ms`) |
 
-## Quick Start
+*\*`18M` 16K Code BPB measured on `18M + SFT v3` (M49); `50M` 16K Code BPB (`0.4597`) is base pretraining. `50M` has `50,610,529` total training parameters and `50,019,169` inference parameters (excluding the training-only auxiliary MTP head).*
 
+---
+
+## 2. External Zero-Shot Public Benchmarks (`Milestone 51`)
+
+Evaluated via `brec/public_eval.py` (exact split sizes: `WikiText-103` full test, `ARC-Easy` full `2,376` test, `SciQ` full `1,000` test, `WinoGrande-XL` full `1,267` val, and first `1,000`-item subsets for `LAMBADA-OpenAI`, `HellaSwag`, and `PIQA`):
+
+| Model | Tokens Seen | WikiText-103 BPB | LAMBADA-1k EM | ARC-Easy (Acc / ByteNorm) | SciQ (Acc) | WinoGrande | HellaSwag-1k (Acc / ByteNorm) | PIQA-1k |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `BReC-DM6L-18M` Base | `~0.18B` (`503 MB`) | `1.5940` | `10.5%` | `31.9%` / `31.9%` | `67.9%` | `51.1%` | `31.3%` / `33.6%` | `55.5%` |
+| **`BReC-DM6L-50M` Base** | **`~0.51B`** (`1.5 GB`) | **`1.4668`** | **`12.2%`** | **`38.4%` / `35.7%`** | **`71.1%`** | `49.5%` | `31.2%` / **`34.3%`** | `56.5%` |
+| **`BReC-DM6L-50M-Instruct` (`SFT v4`)** | `+49 MB` SFT | `1.5382` | `10.4%` | **`38.7%` / `35.8%`** | `70.3%` | **`51.1%`** | **`31.5%` / `33.7%`** | **`56.7%`** |
+
+---
+
+## 3. Repository Map & Documentation
+- **[docs/TECHNICAL_REPORT_50M.md](docs/TECHNICAL_REPORT_50M.md)** — Full architectural breakdown, `50M` stabilization ablation (`char_alpha` bounding + `1e-4` Z-loss), scaling tables, and honest caveats.
+- **[docs/TRC_PROPOSAL_DRAFT.md](docs/TRC_PROPOSAL_DRAFT.md)** — Google TPU Research Cloud (TRC) scaling proposal (`50M -> 150M` at `20B` tokens).
+- **[export/brec_dm6l_torch.py](export/brec_dm6l_torch.py)** — Standalone PyTorch model & static KV/FG2 decode engine (zero MLX dependency).
+- **[export/convert_mlx_to_torch.py](export/convert_mlx_to_torch.py)** — MLX-to-PyTorch `safetensors` converter.
+- **[export/app.py](export/app.py)** — Gradio interactive Q&A demo (`4 KB` / `16 KB` document Q&A + live KV-cache telemetry).
+- **[tests/test_m52_torch_parity.py](tests/test_m52_torch_parity.py)** — 5-test numerical parity suite (`max_abs_diff = 6.29e-5`).
+
+## 4. Quickstart (Standalone PyTorch)
 ```bash
-# 1. Setup virtual environment (Apple Silicon macOS)
-python3.12 -m venv .venv
-.venv/bin/pip install -e .
-
-# 2. Verify BReC-v14 causality, gradient parity, resumable AMP, and compiled decode engine
-.venv/bin/pytest -v tests/test_m30a_v13_1_amp.py tests/test_m32_v14.py
-
-# 3. Reproduce 251.66 MB BReC-v14-7M run (~47 min on M4 Max, supports --resume)
-.venv/bin/python scripts/run_m32_v14_250m.py --data-dir data/mix_250mb --out-dir runs/m25_overnight
+pip install -r export/requirements.txt
+python export/app.py
 ```
 
-## Documentation
-
-- [`AGENTS.md`](AGENTS.md) — AI agent / researcher handoff guide, MLX rules, and dead-ends
-- [`BASELINE.md`](BASELINE.md) — Rolling v0.14.0 benchmark baseline & promotion protocol
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Full mathematical specification of BReC-v14
-- [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) — Chronological record of Milestones 1–32
-- [`docs/NEXT_RESEARCH_AGENDA.md`](docs/NEXT_RESEARCH_AGENDA.md) — Active research roadmap toward BReC-v15 & 50M
+## License & Citation
+Released under the [Apache License 2.0](LICENSE). See [CITATION.cff](CITATION.cff) for BibTeX/citation metadata.
