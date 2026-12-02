@@ -1,9 +1,9 @@
 # BReC-DM6L — Byte-Recurrent Dual-Memory Hybrid Language Models
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Hugging Face Base](https://img.shields.io/badge/HF%20Base-MEwant%2FBReC--DM6L--50M-yellow)](https://huggingface.co/MEwant/BReC-DM6L-50M)
-[![Hugging Face Instruct](https://img.shields.io/badge/HF%20Instruct-MEwant%2FBReC--DM6L--50M--Instruct-orange)](https://huggingface.co/MEwant/BReC-DM6L-50M-Instruct)
-[![Live Demo](https://img.shields.io/badge/Gradio%20Demo-Live%20Space-green)](https://huggingface.co/spaces/MEwant/BReC-DM6L-50M-Demo)
+[![Hugging Face Base](https://img.shields.io/badge/HF%20Base-Midnightshark%2FBReC--DM6L--50M-yellow)](https://huggingface.co/Midnightshark/BReC-DM6L-50M)
+[![Hugging Face Instruct](https://img.shields.io/badge/HF%20Instruct-Midnightshark%2FBReC--DM6L--50M--Instruct-orange)](https://huggingface.co/Midnightshark/BReC-DM6L-50M-Instruct)
+[![Live Demo](https://img.shields.io/badge/Gradio%20Demo-Live%20Space-green)](https://huggingface.co/spaces/Midnightshark/BReC-DM6L-50M-Demo)
 
 **`BReC-DM6L`** is a 6-layer **Byte-Recurrent Dual-Memory Hybrid** architecture designed for extreme KV-cache efficiency and zero-shot long-context extrapolation without rotary positional collapse. Pretrained single-pass on **`1,500 MB`** (`~0.51B` tokens, strictly **`<= 2 KB` context window**) on a single Apple Mac Studio M4 Max (`3.92 GB` peak RAM), **`BReC-DM6L-50M` (`v0.16.0-50m-flagship`)** achieves:
 

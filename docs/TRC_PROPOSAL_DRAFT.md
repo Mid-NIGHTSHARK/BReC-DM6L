@@ -6,9 +6,9 @@
 ## Applicant & Open-Science Commitment
 - **Affiliation:** Marwadi University (Gujarat, India) — Independent / Academic Open-Science Research
 - **License:** **Apache License 2.0** (all training code, PyTorch/TorchTPU model code, evaluation harness, technical reports, and pretrained checkpoints released publicly)
-- **GitHub Repository:** [https://github.com/Mid-NIGHTSHARK/llm](https://github.com/Mid-NIGHTSHARK/llm) (`v0.16.0-50m-flagship`)
-- **Hugging Face Checkpoints:** [https://huggingface.co/MEwant/BReC-DM6L-50M](https://huggingface.co/MEwant/BReC-DM6L-50M) & [https://huggingface.co/MEwant/BReC-DM6L-50M-Instruct](https://huggingface.co/MEwant/BReC-DM6L-50M-Instruct)
-- **Live Interactive Demo:** [https://huggingface.co/spaces/MEwant/BReC-DM6L-50M-Demo](https://huggingface.co/spaces/MEwant/BReC-DM6L-50M-Demo)
+- **GitHub Repository:** [https://github.com/Mid-NIGHTSHARK/BReC-DM6L](https://github.com/Mid-NIGHTSHARK/BReC-DM6L) (`v0.16.0-50m-flagship`)
+- **Hugging Face Checkpoints:** [https://huggingface.co/Midnightshark/BReC-DM6L-50M](https://huggingface.co/Midnightshark/BReC-DM6L-50M) & [https://huggingface.co/Midnightshark/BReC-DM6L-50M-Instruct](https://huggingface.co/Midnightshark/BReC-DM6L-50M-Instruct)
+- **Live Interactive Demo:** [https://huggingface.co/spaces/Midnightshark/BReC-DM6L-50M-Demo](https://huggingface.co/spaces/Midnightshark/BReC-DM6L-50M-Demo)
 - **Prior Local Baseline Hardware:** Single Apple Mac Studio M4 Max (MLX)
 
 ---

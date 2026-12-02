@@ -21,7 +21,7 @@ from brec_dm6l_torch import (
 
 HERE = Path(__file__).resolve().parent
 LOCAL_DEFAULT_DIR = HERE / "hf_brec_dm6l_50m_instruct"
-HF_REPO_ID = os.environ.get("BREC_HF_REPO", "MEwant/BReC-DM6L-50M-Instruct")
+HF_REPO_ID = os.environ.get("BREC_HF_REPO", "Midnightshark/BReC-DM6L-50M-Instruct")
 STOP_MARKER = "### End"
 PAD_BYTE = 256
 
@@ -217,7 +217,7 @@ with gr.Blocks(title="BReC-DM6L-50M-Instruct — Dual-Memory Hybrid Demo") as de
         "# BReC-DM6L-50M-Instruct (Apache-2.0 Portable PyTorch Demo)\n"
         "50.61M total / 50.02M inference **Byte-Recurrent Dual-Memory Hybrid** (`FG2-GDN+` + `SWA-128` + `2× Global-NoPE SSMax-Sink` + `CharHead-16k`), "
         "pretrained on `1.5 GB` (`~0.51B` tokens, strictly `<= 2 KB` context) on a single Mac Studio M4 Max. "
-        "[GitHub](https://github.com/Mid-NIGHTSHARK/llm) | [Base Model](https://huggingface.co/MEwant/BReC-DM6L-50M) | [Instruct Model](https://huggingface.co/MEwant/BReC-DM6L-50M-Instruct)"
+        "[GitHub](https://github.com/Mid-NIGHTSHARK/BReC-DM6L) | [Base Model](https://huggingface.co/Midnightshark/BReC-DM6L-50M) | [Instruct Model](https://huggingface.co/Midnightshark/BReC-DM6L-50M-Instruct)"
     )
     with gr.Row():
         b_4k = gr.Button("4 KB Hidden Config Q&A (2× Train)")
