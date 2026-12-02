@@ -33,7 +33,7 @@ tags:
 **`BReC-DM6L-50M`** (`50,610,529` total training parameters; `50,019,169` inference parameters excluding the training-only auxiliary MTP head) is a 6-layer **Byte-Recurrent Dual-Memory Hybrid** language model pretrained single-pass on **`1,500 MB`** (`~0.51B` tokens, strictly `<= 2 KB` context window) on a single Apple Mac Studio M4 Max.
 
 - **GitHub Repository:** [Mid-NIGHTSHARK/BReC-DM6L](https://github.com/Mid-NIGHTSHARK/BReC-DM6L)
-- **Interactive Demo Space:** [Midnightshark/BReC-DM6L-50M-Demo](https://huggingface.co/spaces/Midnightshark/BReC-DM6L-50M-Demo)
+- **Interactive Demo Space:** [Open in Google Colab](https://colab.research.google.com/github/Mid-NIGHTSHARK/BReC-DM6L/blob/main/export/BReC_DM6L_50M_Demo.ipynb)
 - **Instruct Checkpoint:** [Midnightshark/BReC-DM6L-50M-Instruct](https://huggingface.co/Midnightshark/BReC-DM6L-50M-Instruct)
 
 ## Architecture (`DM6L` + `CharHead-16k`)
@@ -93,7 +93,7 @@ tags:
 
 Instruction-tuned checkpoint of [Midnightshark/BReC-DM6L-50M](https://huggingface.co/Midnightshark/BReC-DM6L-50M) (`50.61M` total / `50.02M` inference parameters) fine-tuned for `1,500` steps (`40%` pretraining replay + `<= 1.65 KB` disjoint Document Q&A, KV retrieval, and Python/general Q&A).
 
-- **Try Live in Browser:** [Midnightshark/BReC-DM6L-50M-Demo](https://huggingface.co/spaces/Midnightshark/BReC-DM6L-50M-Demo)
+- **Try Live in Browser:** [Open in Google Colab](https://colab.research.google.com/github/Mid-NIGHTSHARK/BReC-DM6L/blob/main/export/BReC_DM6L_50M_Demo.ipynb)
 - **GitHub Repository:** [Mid-NIGHTSHARK/BReC-DM6L](https://github.com/Mid-NIGHTSHARK/BReC-DM6L)
 
 ## Prompt Format

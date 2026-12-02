@@ -8,7 +8,7 @@
 - **License:** **Apache License 2.0** (all training code, PyTorch/TorchTPU model code, evaluation harness, technical reports, and pretrained checkpoints released publicly)
 - **GitHub Repository:** [https://github.com/Mid-NIGHTSHARK/BReC-DM6L](https://github.com/Mid-NIGHTSHARK/BReC-DM6L) (`v0.16.0-50m-flagship`)
 - **Hugging Face Checkpoints:** [https://huggingface.co/Midnightshark/BReC-DM6L-50M](https://huggingface.co/Midnightshark/BReC-DM6L-50M) & [https://huggingface.co/Midnightshark/BReC-DM6L-50M-Instruct](https://huggingface.co/Midnightshark/BReC-DM6L-50M-Instruct)
-- **Live Interactive Demo:** [https://huggingface.co/spaces/Midnightshark/BReC-DM6L-50M-Demo](https://huggingface.co/spaces/Midnightshark/BReC-DM6L-50M-Demo)
+- **Live Interactive Demo:** [https://colab.research.google.com/github/Mid-NIGHTSHARK/BReC-DM6L/blob/main/export/BReC_DM6L_50M_Demo.ipynb](https://colab.research.google.com/github/Mid-NIGHTSHARK/BReC-DM6L/blob/main/export/BReC_DM6L_50M_Demo.ipynb)
 - **Prior Local Baseline Hardware:** Single Apple Mac Studio M4 Max (MLX)
 
 ---
