@@ -1,0 +1,108 @@
+{
+  "job": "dm6l_v2_dar",
+  "label": "M54-A: DM6L-9M + Delta-AttnRes (No V0)",
+  "params": 9177633,
+  "partition": {
+    "total": 9177633,
+    "normuon": 7397376,
+    "adam_wd": 1763352,
+    "adam_nowd": 16905
+  },
+  "train_mb": 251.66,
+  "total_min": 56.8,
+  "peak_gb": 2.69,
+  "avg_bps": 73927.0,
+  "live_vs_reload_diff": 0.0,
+  "char_alpha": 0.33008,
+  "ssmax_mean": 0.2673,
+  "diagnostics": {
+    "dar_g_abs_mean": 1.0618,
+    "dar_q_rms": 0.0589
+  },
+  "long_context": {
+    "code_2k_full": 0.8327,
+    "edu_2k_full": 1.4215,
+    "matched_slice": {
+      "2K": {
+        "code": 0.8564,
+        "code_seqs": 256,
+        "edu": 1.406,
+        "edu_seqs": 256
+      },
+      "4K": {
+        "code": 0.7742,
+        "code_seqs": 128,
+        "edu": 1.3921,
+        "edu_seqs": 128
+      },
+      "8K": {
+        "code": 0.7003,
+        "code_seqs": 64,
+        "edu": 1.3879,
+        "edu_seqs": 64
+      }
+    },
+    "code_delta_8k_vs_2k_same_bytes": -0.1561,
+    "edu_delta_8k_vs_2k_same_bytes": -0.0181
+  },
+  "passkey_v2": {
+    "1K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 10.4,
+      "digit_bpb": 2.5107,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "4K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 10.4,
+      "digit_bpb": 2.8292,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "8K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 6.8,
+      "digit_bpb": 2.6652,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    }
+  },
+  "algo_id_clean": {
+    "exact_match": 0.755,
+    "answer_bpb": 0.1852,
+    "prefix_aligned_frac": 1.0,
+    "correct": 151,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4478,
+      "multi_digit_add": 1.0,
+      "var_trace": 0.8182
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.135,
+    "answer_bpb": 5.5869,
+    "prefix_aligned_frac": 1.0,
+    "correct": 27,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1449,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.2394
+    }
+  },
+  "decode_v2": {
+    "bf16_static": {
+      "prompt_tokens": 1552.0,
+      "tokens_emitted": 256.0,
+      "tok_per_sec": 825.2,
+      "decode_bytes_per_sec": 4209.6,
+      "kv_fp16_kb": 1203.0,
+      "prefill_ms": 16.65
+    }
+  }
+}
