@@ -1,0 +1,111 @@
+{
+  "job": "dm6l_v21_l0",
+  "label": "M56-B: DM6L-v2.1 Depth-0.5 Engram (Decoupled w_k/w_v)",
+  "params": 14126677,
+  "partition": {
+    "total": 14126677,
+    "normuon": 7544832,
+    "adam_wd": 6572760,
+    "adam_nowd": 9085
+  },
+  "train_mb": 251.66,
+  "total_min": 45.0,
+  "peak_gb": 1.77,
+  "avg_bps": 93340.0,
+  "live_vs_reload_diff": 0.0,
+  "char_alpha": 0.42383,
+  "ssmax_mean": 0.2517,
+  "diagnostics": {
+    "gdn2_bk": 0.7542,
+    "gdn2_bv": 0.2705,
+    "eng_wk_rms": 0.058,
+    "eng_wv_rms": 0.0675,
+    "eng_cmax": 0.5703
+  },
+  "long_context": {
+    "code_2k_full": 0.8198,
+    "edu_2k_full": 1.4092,
+    "matched_slice": {
+      "2K": {
+        "code": 0.8428,
+        "code_seqs": 256,
+        "edu": 1.3924,
+        "edu_seqs": 256
+      },
+      "4K": {
+        "code": 0.7636,
+        "code_seqs": 128,
+        "edu": 1.3801,
+        "edu_seqs": 128
+      },
+      "8K": {
+        "code": 0.6933,
+        "code_seqs": 64,
+        "edu": 1.3775,
+        "edu_seqs": 64
+      }
+    },
+    "code_delta_8k_vs_2k_same_bytes": -0.1495,
+    "edu_delta_8k_vs_2k_same_bytes": -0.0149
+  },
+  "passkey_v2": {
+    "1K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 9.4,
+      "digit_bpb": 2.7116,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "4K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 10.4,
+      "digit_bpb": 3.054,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "8K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 6.2,
+      "digit_bpb": 3.2049,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    }
+  },
+  "algo_id_clean": {
+    "exact_match": 0.805,
+    "answer_bpb": 0.1484,
+    "prefix_aligned_frac": 1.0,
+    "correct": 161,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4179,
+      "multi_digit_add": 1.0,
+      "var_trace": 1.0
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.19,
+    "answer_bpb": 6.555,
+    "prefix_aligned_frac": 1.0,
+    "correct": 38,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.2029,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.338
+    }
+  },
+  "decode_v2": {
+    "bf16_static": {
+      "prompt_tokens": 1552.0,
+      "tokens_emitted": 256.0,
+      "tok_per_sec": 1048.2,
+      "decode_bytes_per_sec": 5347.3,
+      "kv_fp16_kb": 1205.26,
+      "prefill_ms": 10.08
+    }
+  }
+}
