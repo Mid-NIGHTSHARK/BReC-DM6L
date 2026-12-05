@@ -53,3 +53,4 @@ Build a genuinely novel, open-source LLM architecture from scratch on Apple Sili
 # Run core v13.1 + v14 verification suite (~4s total)
 .venv/bin/pytest -v tests/test_m30a_v13_1_amp.py tests/test_m32_v14.py
 ```
+- **QKV ShortConv-k4 Inside `FG2-GDN2-Neg` (`M60-A`):** Smearing `Q/K/V` across 4 tokens improved Code 2K (`0.8176`) but blurred discrete variable bindings inside the negative-eigenvalue state matrix, collapsing `Algo OOD` (`30.5% -> 16.0%`) and `mod_chain` (`49.3% -> 38.8%`). Keep `FG2` QKV 1-token sharp.
