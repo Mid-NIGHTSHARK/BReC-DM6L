@@ -1,0 +1,268 @@
+{
+  "public_v2_base": {
+    "brec_dm6l_v2_18m_base": {
+      "label": "BReC-DM6L-v2-18M Base (503 MB)",
+      "wikitext103": {
+        "bpb": 1.5949,
+        "word_ppl_approx": 368.02,
+        "bytes_eval": 1289119,
+        "tokens_eval": 385875
+      },
+      "lambada_openai": {
+        "exact_match_pct": 9.5,
+        "word_bpb": 1.5511,
+        "n_items": 1000
+      },
+      "arc_easy": {
+        "acc_pct": 31.82,
+        "acc_norm_pct": 31.52,
+        "n_items": 2376
+      },
+      "sciq": {
+        "acc_pct": 69.0,
+        "acc_norm_pct": 60.8,
+        "n_items": 1000
+      },
+      "winogrande": {
+        "acc_pct": 50.99,
+        "acc_norm_pct": 50.99,
+        "n_items": 1267
+      },
+      "hellaswag": {
+        "acc_pct": 31.6,
+        "acc_norm_pct": 33.6,
+        "n_items": 1000
+      },
+      "piqa": {
+        "acc_pct": 54.0,
+        "acc_norm_pct": 52.8,
+        "n_items": 1000
+      },
+      "elapsed_sec": 61.5
+    },
+    "brec_dm6l_v2_50m_base": {
+      "label": "BReC-DM6L-v2-50M Base (1,500 MB)",
+      "wikitext103": {
+        "bpb": 1.4397,
+        "word_ppl_approx": 205.98,
+        "bytes_eval": 1287818,
+        "tokens_eval": 350797
+      },
+      "lambada_openai": {
+        "exact_match_pct": 11.7,
+        "word_bpb": 1.468,
+        "n_items": 1000
+      },
+      "arc_easy": {
+        "acc_pct": 37.79,
+        "acc_norm_pct": 36.99,
+        "n_items": 2376
+      },
+      "sciq": {
+        "acc_pct": 68.3,
+        "acc_norm_pct": 62.1,
+        "n_items": 1000
+      },
+      "winogrande": {
+        "acc_pct": 49.8,
+        "acc_norm_pct": 49.8,
+        "n_items": 1267
+      },
+      "hellaswag": {
+        "acc_pct": 31.6,
+        "acc_norm_pct": 34.7,
+        "n_items": 1000
+      },
+      "piqa": {
+        "acc_pct": 58.1,
+        "acc_norm_pct": 55.9,
+        "n_items": 1000
+      },
+      "elapsed_sec": 86.4
+    }
+  },
+  "sft_v5": {
+    "job": "brec_dm6l_v2_50m_sftv5",
+    "label": "BReC-DM6L-v2-50M-Instruct (SFT v5)",
+    "sft_steps": 1200,
+    "sft_mb": 38.89,
+    "total_min": 16.4,
+    "peak_gb": 4.23,
+    "live_vs_reload_diff": 0.0,
+    "pool_stats": {
+      "py_pool_size": 3500,
+      "gen_pool_size": 2500,
+      "sft_windows": 12000
+    },
+    "long_context": {
+      "code_2k_full": 0.6369,
+      "edu_2k_full": 1.1999,
+      "matched_slice": {
+        "2K": {
+          "code": 0.6037,
+          "code_seqs": 256,
+          "edu": 1.1846,
+          "edu_seqs": 256
+        },
+        "4K": {
+          "code": 0.541,
+          "code_seqs": 128,
+          "edu": 1.1697,
+          "edu_seqs": 128
+        },
+        "8K": {
+          "code": 0.5008,
+          "code_seqs": 64,
+          "edu": 1.1695,
+          "edu_seqs": 64
+        }
+      },
+      "code_delta_8k_vs_2k_same_bytes": -0.1029,
+      "edu_delta_8k_vs_2k_same_bytes": -0.0151,
+      "16K_code": 0.475
+    },
+    "algo_id_clean_1500m": {
+      "exact_match": 0.99,
+      "answer_bpb": 0.0059,
+      "prefix_aligned_frac": 1.0,
+      "correct": 198,
+      "total": 200,
+      "by_task": {
+        "mod_chain": 0.9851,
+        "multi_digit_add": 1.0,
+        "var_trace": 0.9848
+      }
+    },
+    "passkey_v2": {
+      "1K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0059,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      },
+      "4K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0044,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      },
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0033,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      }
+    },
+    "distractor_needle_1k_to_32k": {
+      "1K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "4K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 24
+      },
+      "16K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 16
+      },
+      "32K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 16
+      }
+    },
+    "doc_qa_1k_to_32k": {
+      "1K": {
+        "em_pct": 100.0,
+        "correct": 16,
+        "n_trials": 16,
+        "sample": "Q(grid_substation_key, truth=1739) -> The numeric value of grid_substation_key is 1739."
+      },
+      "4K": {
+        "em_pct": 100.0,
+        "correct": 16,
+        "n_trials": 16,
+        "sample": "Q(telemetry_beacon_id, truth=3063) -> The numeric value of telemetry_beacon_id is 3063."
+      },
+      "8K": {
+        "em_pct": 100.0,
+        "correct": 16,
+        "n_trials": 16,
+        "sample": "Q(orbital_relay_code, truth=4147) -> The numeric value of orbital_relay_code is 4147."
+      },
+      "16K": {
+        "em_pct": 93.8,
+        "correct": 15,
+        "n_trials": 16,
+        "sample": "Q(archive_vault_pin, truth=5818) -> The numeric value of archive_vault_pin is 5818."
+      },
+      "32K": {
+        "em_pct": 81.2,
+        "correct": 13,
+        "n_trials": 16,
+        "sample": "Q(orbital_relay_code, truth=1184) -> The numeric value of orbital_relay_code is 1184."
+      }
+    },
+    "public_benchmarks": {
+      "label": "BReC-DM6L-v2-50M-Instruct (SFT v5)",
+      "wikitext103": {
+        "bpb": 1.4674,
+        "word_ppl_approx": 228.22,
+        "bytes_eval": 1287818,
+        "tokens_eval": 350797
+      },
+      "lambada_openai": {
+        "exact_match_pct": 11.5,
+        "word_bpb": 1.4841,
+        "n_items": 1000
+      },
+      "arc_easy": {
+        "acc_pct": 37.37,
+        "acc_norm_pct": 37.42,
+        "n_items": 2376
+      },
+      "sciq": {
+        "acc_pct": 68.7,
+        "acc_norm_pct": 59.2,
+        "n_items": 1000
+      },
+      "winogrande": {
+        "acc_pct": 48.78,
+        "acc_norm_pct": 48.78,
+        "n_items": 1267
+      },
+      "hellaswag": {
+        "acc_pct": 32.0,
+        "acc_norm_pct": 33.6,
+        "n_items": 1000
+      },
+      "piqa": {
+        "acc_pct": 59.0,
+        "acc_norm_pct": 55.7,
+        "n_items": 1000
+      },
+      "elapsed_sec": 70.1
+    },
+    "demos": {
+      "identity_brec_kv": "Because only 2 of its 6 layers maintain global KV caches while the other 4 layers use bounded 128-token sliding windows, cutting 8 KB KV memory by more than 6x compared to a dense global-attention Transformer.",
+      "truly_unseen_python_merge": "```python\ndef merge_sorted(a, b):\n    return a + b\n```",
+      "truly_unseen_python_freq": "```python\ndef word_counts(text, frequency):\n    words = text.split()\n    for word in words:\n        if word in frequency:\n            return word\n    return -1\n```",
+      "truly_unseen_systems_cache": "A process is a process that processes a process, such as a process or process, that processes a process, such as a process or process. A process is a process that processes a process, such as a process or process. A process is a process that processes a process, such as a process or process. A process is a process that processes a process, such as a process or process. A process is a process that processes a process, such as a process or process. A process is a process that processes a process, such as a process or process. A process is a process that processes a process, such as a process or process."
+    }
+  }
+}
