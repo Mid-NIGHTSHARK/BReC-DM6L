@@ -159,3 +159,8 @@ A transparent record of every major architectural pivot, what worked, and what f
 - **Broke the Disjoint `RULER-lite` Format-Overfitting Wall (`n=32`, 0% Overlap Verified):** `MK-NIAH` jumped from `9.4/3.1/3.1/3.1%` (`SFT v7`) to **`53.1%` (4K) / `28.1%` (8K) / `37.5%` (16K) / `40.6%` (32K)**; `VT-2Hop` jumped from `0/0/6.2%` to **`9.4%` (4K) / `3.1%` (8K) / `28.1%` (16K)**.
 - **Public & Untargeted Benchmarks:** Hit all-time Instruct highs on **`5-QA BN = 50.36%`** (`ARC-E = 39.23% / 38.09% BN`, `SciQ = 70.60%`, `HS-1k BN = 35.00%`, `LAMBADA = 12.10%`), untargeted **`ARC-C BN = 22.61%`**, and locked **`Algo ID = 99.5%`**.
 - **Failures Logged Openly:** (1) Untargeted **`BoolQ-1k` regressed `-9.9%` (`53.2% -> 43.3%`)**; (2) `WT-103` stayed at `1.4619` (`+0.043` over `91M Base`); (3) `RULER MK-NIAH` (`~38–53%`) and `VT-2Hop` (`~3–28%`) still leave substantial headroom; (4) unseen open-ended Python coding (`merge_sorted`, `word_counts`) remains broken at `~0.51B` pretraining tokens.
+
+## Milestone 71D — `v0.21.0` PyTorch Export (`4.77e-5` Parity) & Hugging Face Release
+- Upgraded `export/convert_mlx_v2_to_torch.py` to auto-detect `engram_d_emb_head` (`24` for `61M`, `96` for `91M`).
+- Verified `9/9` parity tests (`tests/test_m71d_91m_torch_parity.py` + `tests/test_m63_v2_torch_parity.py`): `90,471,761` inference params (`0` missing/unexpected), FP32 forward `max_abs_diff = 4.77e-5` (`mean = 6.16e-6`), static KV engine `4.96e-5`, and `16/16` exact BF16 greedy token parity.
+- Published `Midnightshark/BReC-DM6L-v2-91M` and `Midnightshark/BReC-DM6L-v2-91M-Instruct` (`173.6 MB` BF16 each) with transparent Model Cards and tagged `v0.21.0-dm6l-v2-91m`.

@@ -28,14 +28,20 @@ def convert_mlx_v2_checkpoint_to_torch(
     tok = Tokenizer.from_file(str(tokenizer_path))
     vb_np, _ = extract_vocab_byte_tables(tok, max_token_bytes=16)
 
-    cfg = BReCDM6LV2TorchConfig(name=name, vocab_size=tok.get_vocab_size())
-    pt_model = BReCDM6LV250MTorch(cfg, vocab_bytes_np=vb_np)
-    pt_sd = pt_model.state_dict()
-
     mlx_tensors = {}
     with safe_open(str(mlx_ckpt), framework="pt", device="cpu") as f:
         for k in f.keys():
             mlx_tensors[k] = f.get_tensor(k)
+
+    # Auto-detect Engram width per head from checkpoint (24 for 61M, 96 for 91M Engram-Grow)
+    eng_d = (
+        int(mlx_tensors["engram_g2.engram_emb_table.weight"].shape[1])
+        if "engram_g2.engram_emb_table.weight" in mlx_tensors
+        else 24
+    )
+    cfg = BReCDM6LV2TorchConfig(name=name, vocab_size=tok.get_vocab_size(), engram_d_emb_head=eng_d)
+    pt_model = BReCDM6LV250MTorch(cfg, vocab_bytes_np=vb_np)
+    pt_sd = pt_model.state_dict()
 
     new_sd, missing = {}, []
     for k, v_target in pt_sd.items():
@@ -62,7 +68,7 @@ def convert_mlx_v2_checkpoint_to_torch(
     shutil.copy2(tokenizer_path, out_dir / "tokenizer.json")
     shutil.copy2(Path(__file__).resolve().parent / "brec_dm6l_v2_torch.py", out_dir / "brec_dm6l_v2_torch.py")
     size_mb = (out_dir / "model.safetensors").stat().st_size / (1024 * 1024)
-    print(f"Exported PyTorch {name} ({sum(p.numel() for p in pt_model.parameters()):,} params, {dtype}, {size_mb:.1f} MB) -> {out_dir}")
+    print(f"Exported PyTorch {name} ({sum(p.numel() for p in pt_model.parameters()):,} params, eng_d={eng_d}, {dtype}, {size_mb:.1f} MB) -> {out_dir}")
     return out_dir
 
 
