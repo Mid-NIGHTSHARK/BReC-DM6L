@@ -1,0 +1,760 @@
+{
+  "91M_sftv7": {
+    "label": "91M SFT v7",
+    "params": 91063121,
+    "eval_min": 4.58,
+    "internal": {
+      "code_2k_full": 0.6365,
+      "edu_2k_full": 1.1979,
+      "code_8k_512kb": 0.4472,
+      "code_16k_512kb": 0.418,
+      "algo_id_1500m": 99.5
+    },
+    "public": {
+      "wikitext103_bpb": 1.4615,
+      "lambada_em": 11.4,
+      "arc_easy_acc": 37.37,
+      "arc_easy_bnorm": 36.74,
+      "sciq_acc": 68.3,
+      "winogrande_acc": 49.8,
+      "hellaswag_acc": 32.0,
+      "hellaswag_bnorm": 34.5,
+      "piqa_acc": 59.3
+    },
+    "qa5_bn_avg": 49.73,
+    "untargeted": {
+      "arc_challenge": {
+        "acc_pct": 17.66,
+        "acc_norm_pct": 21.59,
+        "n_items": 1172
+      },
+      "openbookqa": {
+        "acc_pct": 11.6,
+        "acc_norm_pct": 27.4,
+        "n_items": 500
+      },
+      "boolq_1k": {
+        "acc_pct": 53.2,
+        "acc_norm_pct": 62.4,
+        "n_items": 1000
+      },
+      "untargeted_3_avg": 34.06
+    },
+    "doc_qa_n64": {
+      "1K": {
+        "em_pct": 100.0,
+        "correct": 64,
+        "n_trials": 64,
+        "sample": "Q(orbital_relay_code, truth=1982) -> The numeric value of orbital_relay_code is 1982.",
+        "ci95_lo": 94.3,
+        "ci95_hi": 100.0
+      },
+      "4K": {
+        "em_pct": 98.4,
+        "correct": 63,
+        "n_trials": 64,
+        "sample": "Q(archive_vault_pin, truth=2722) -> The numeric value of archive_vault_pin is 2722.",
+        "ci95_lo": 91.7,
+        "ci95_hi": 99.7
+      },
+      "8K": {
+        "em_pct": 100.0,
+        "correct": 64,
+        "n_trials": 64,
+        "sample": "Q(grid_substation_key, truth=3832) -> The numeric value of grid_substation_key is 3832.",
+        "ci95_lo": 94.3,
+        "ci95_hi": 100.0
+      },
+      "16K": {
+        "em_pct": 98.4,
+        "correct": 63,
+        "n_trials": 64,
+        "sample": "Q(grid_substation_key, truth=6743) -> The numeric value of grid_substation_key is 6743.",
+        "ci95_lo": 91.7,
+        "ci95_hi": 99.7
+      },
+      "32K": {
+        "em_pct": 92.2,
+        "correct": 59,
+        "n_trials": 64,
+        "sample": "Q(grid_substation_key, truth=7461) -> The numeric value of grid_substation_key is 7461.",
+        "ci95_lo": 83.0,
+        "ci95_hi": 96.6
+      }
+    },
+    "distractor_needle_n32": {
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 32
+      },
+      "16K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 32
+      },
+      "32K": {
+        "greedy_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "n_trials": 32
+      }
+    },
+    "ruler_mk_niah_n32": {
+      "4K": {
+        "em_pct": 9.38,
+        "ci95_lo": 3.2,
+        "ci95_hi": 24.2,
+        "ok": 3,
+        "n": 32,
+        "sample": "Q(cobalt_prism, truth=64037) -> The 5-digit code for cobalt_prism is 61221."
+      },
+      "8K": {
+        "em_pct": 3.12,
+        "ci95_lo": 0.6,
+        "ci95_hi": 15.7,
+        "ok": 1,
+        "n": 32,
+        "sample": "Q(solstice_node, truth=13291) -> The 5-digit code for solstice_node is 5-digit code."
+      },
+      "16K": {
+        "em_pct": 3.12,
+        "ci95_lo": 0.6,
+        "ci95_hi": 15.7,
+        "ok": 1,
+        "n": 32,
+        "sample": "Q(meridian_seal, truth=87799) -> The 5-digit code for meridian_seal is 62."
+      },
+      "32K": {
+        "em_pct": 3.12,
+        "ci95_lo": 0.6,
+        "ci95_hi": 15.7,
+        "ok": 1,
+        "n": 32,
+        "sample": "Q(trident_pulse, truth=33038) -> The 5-digit code for trident_pulse is 5-digit code."
+      }
+    },
+    "ruler_vt_2hop_n32": {
+      "4K": {
+        "em_pct": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 10.7,
+        "ok": 0,
+        "n": 32,
+        "sample": "Q(indigo<-delta<-lima=8256) -> The numeric value of indigo is 0.000000000000000000000"
+      },
+      "8K": {
+        "em_pct": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 10.7,
+        "ok": 0,
+        "n": 32,
+        "sample": "Q(delta<-bravo<-foxtrot=8384) -> The numeric value of delta hold is 0.000000000000000000000"
+      },
+      "16K": {
+        "em_pct": 6.25,
+        "ci95_lo": 1.7,
+        "ci95_hi": 20.1,
+        "ok": 2,
+        "n": 32,
+        "sample": "Q(delta<-juliet<-gamma=9720) -> The numeric value of delta hold is 0.000000000000000000000"
+      }
+    },
+    "passkey_v2": {
+      "1K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0073,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      },
+      "4K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.0089,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      },
+      "8K": {
+        "greedy_em_pct": 100.0,
+        "tf_em_pct": 100.0,
+        "digit_acc_pct": 100.0,
+        "digit_bpb": 0.003,
+        "prefix_aligned_frac": 1.0,
+        "n_trials": 48
+      }
+    },
+    "decode_8k": {
+      "tok_per_sec": 815.3,
+      "kv_fp16_kb": 2242.02,
+      "prefill_ms": 27.35
+    },
+    "demos": {
+      "identity_brec_kv": "Because only 2 of its 6 layers maintain global KV caches while the other 4 layers use bounded 128-token sliding windows, cutting 8 KB KV memory by more than 6x compared to a dense global-attention Transformer.",
+      "truly_unseen_python_merge": "```python\ndef merge_sorted_list(a, b):\n    merged_list = []\n    for i in range(len(a)):\n        if a[i] > b[i]:\n            merged_list.append(a[i])\n    return merged_list\n```",
+      "truly_unseen_python_freq": "```python\ndef word_counts(text):\n    freq = 0\n    freq_freq = 0\n    for word in text:\n        if word in freq:\n            freq += freq[word]\n        else:\n            freq_freq += freq[word]\n    return freq_freq\n```",
+      "unseen_systems_qa": "A list is mutable, meaning its elements can be modified, appended, or removed after creation (`[1, 2, 3]`). A tuple is immutable (`(1, 2, 3)`), making it hashable when its contents are immutable and safer for fixed records or dictionary keys."
+    },
+    "train_meta": {
+      "train_min": 17.43,
+      "peak_ram_gb": 5.65,
+      "live_code64": 0.507,
+      "pool_stats": {
+        "py_pool_size": 3500,
+        "gen_pool_size": 2500,
+        "short_windows": 10000,
+        "long_windows": 600,
+        "short_assistant_token_pct": 14.54,
+        "long_assistant_token_pct": 0.93
+      },
+      "ssmax_traj": [
+        {
+          "step": 0,
+          "g2": 0.193,
+          "g4": 0.36
+        },
+        {
+          "step": 1,
+          "g2": 0.193,
+          "g4": 0.36
+        },
+        {
+          "step": 300,
+          "g2": 0.208,
+          "g4": 0.385
+        },
+        {
+          "step": 600,
+          "g2": 0.211,
+          "g4": 0.393
+        },
+        {
+          "step": 900,
+          "g2": 0.211,
+          "g4": 0.39
+        },
+        {
+          "step": 1200,
+          "g2": 0.213,
+          "g4": 0.391
+        }
+      ]
+    },
+    "parity_diff": 4.4e-05,
+    "engram_wakeup": {
+      "engram_g2": {
+        "wv_old": 0.05573,
+        "wv_new": 0.02533,
+        "wv_ratio_pct": 45.5,
+        "wk_old": 0.05518,
+        "wk_new": 0.02451,
+        "emb_old": 0.04041,
+        "emb_new": 0.02283
+      },
+      "engram_g4": {
+        "wv_old": 0.05654,
+        "wv_new": 0.0259,
+        "wv_ratio_pct": 45.8,
+        "wk_old": 0.05346,
+        "wk_new": 0.02487,
+        "emb_old": 0.04085,
+        "emb_new": 0.02293
+      }
+    }
+  },
+  "baselines": {
+    "61M_sftv5": {
+      "label": "61M SFT v5",
+      "params": 61017809,
+      "eval_min": 2.46,
+      "internal": {
+        "code_2k_full": 0.6374,
+        "edu_2k_full": 1.1997,
+        "code_8k_512kb": 0.4468,
+        "code_16k_512kb": 0.418,
+        "algo_id_1500m": 99.0
+      },
+      "public": {
+        "wikitext103_bpb": 1.4674,
+        "lambada_em": 11.5,
+        "arc_easy_acc": 37.4,
+        "arc_easy_bnorm": 37.4,
+        "sciq_acc": 68.7,
+        "winogrande_acc": 48.8,
+        "hellaswag_acc": 32.0,
+        "hellaswag_bnorm": 33.6,
+        "piqa_acc": 59.0
+      },
+      "qa5_bn_avg": 49.5,
+      "untargeted": {
+        "arc_challenge": {
+          "acc_pct": 18.69,
+          "acc_norm_pct": 22.1,
+          "n_items": 1172
+        },
+        "openbookqa": {
+          "acc_pct": 12.8,
+          "acc_norm_pct": 27.2,
+          "n_items": 500
+        },
+        "boolq_1k": {
+          "acc_pct": 45.7,
+          "acc_norm_pct": 62.1,
+          "n_items": 1000
+        },
+        "untargeted_3_avg": 31.67
+      },
+      "doc_qa_n64": {
+        "1K": {
+          "em_pct": 100.0,
+          "correct": 64,
+          "n_trials": 64,
+          "sample": "Q(orbital_relay_code, truth=1982) -> The numeric value of orbital_relay_code is 1982.",
+          "ci95_lo": 94.3,
+          "ci95_hi": 100.0
+        },
+        "4K": {
+          "em_pct": 100.0,
+          "correct": 64,
+          "n_trials": 64,
+          "sample": "Q(archive_vault_pin, truth=2722) -> The numeric value of archive_vault_pin is 2722.",
+          "ci95_lo": 94.3,
+          "ci95_hi": 100.0
+        },
+        "8K": {
+          "em_pct": 100.0,
+          "correct": 64,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=3832) -> The numeric value of grid_substation_key is 3832.",
+          "ci95_lo": 94.3,
+          "ci95_hi": 100.0
+        },
+        "16K": {
+          "em_pct": 96.9,
+          "correct": 62,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=6743) -> The numeric value of grid_substation_key is 6743.",
+          "ci95_lo": 89.3,
+          "ci95_hi": 99.1
+        },
+        "32K": {
+          "em_pct": 75.0,
+          "correct": 48,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=7461) -> The numeric value of grid_substation_key is 7.",
+          "ci95_lo": 63.2,
+          "ci95_hi": 84.0
+        }
+      },
+      "distractor_needle_n32": {
+        "8K": {
+          "greedy_em_pct": 100.0,
+          "digit_acc_pct": 100.0,
+          "n_trials": 32
+        },
+        "16K": {
+          "greedy_em_pct": 100.0,
+          "digit_acc_pct": 100.0,
+          "n_trials": 32
+        },
+        "32K": {
+          "greedy_em_pct": 100.0,
+          "digit_acc_pct": 100.0,
+          "n_trials": 32
+        }
+      },
+      "ruler_mk_niah_n32": {
+        "4K": {
+          "em_pct": 3.12,
+          "ci95_lo": 0.6,
+          "ci95_hi": 15.7,
+          "ok": 1,
+          "n": 32,
+          "sample": "Q(cobalt_prism, truth=64037) -> The 5-digit code for cobalt_prism is 61221."
+        },
+        "8K": {
+          "em_pct": 6.25,
+          "ci95_lo": 1.7,
+          "ci95_hi": 20.1,
+          "ok": 2,
+          "n": 32,
+          "sample": "Q(solstice_node, truth=13291) -> The 5-digit code for solstice_node is 5-digit code."
+        },
+        "16K": {
+          "em_pct": 6.25,
+          "ci95_lo": 1.7,
+          "ci95_hi": 20.1,
+          "ok": 2,
+          "n": 32,
+          "sample": "Q(meridian_seal, truth=87799) -> The 5-digit code for meridian_seal is 128."
+        },
+        "32K": {
+          "em_pct": 3.12,
+          "ci95_lo": 0.6,
+          "ci95_hi": 15.7,
+          "ok": 1,
+          "n": 32,
+          "sample": "Q(trident_pulse, truth=33038) -> The 5-digit code for trident_pulse is 100000000000000000"
+        }
+      },
+      "ruler_vt_2hop_n32": {
+        "4K": {
+          "em_pct": 6.25,
+          "ci95_lo": 1.7,
+          "ci95_hi": 20.1,
+          "ok": 2,
+          "n": 32,
+          "sample": "Q(indigo<-delta<-lima=8256) -> The numeric value of indigo is 100."
+        },
+        "8K": {
+          "em_pct": 3.12,
+          "ci95_lo": 0.6,
+          "ci95_hi": 15.7,
+          "ok": 1,
+          "n": 32,
+          "sample": "Q(delta<-bravo<-foxtrot=8384) -> The numeric value of delta holds is 100."
+        },
+        "16K": {
+          "em_pct": 3.12,
+          "ci95_lo": 0.6,
+          "ci95_hi": 15.7,
+          "ok": 1,
+          "n": 32,
+          "sample": "Q(delta<-juliet<-gamma=9720) -> The following is a list of the 10 most common and common words in the sentence:\n- \"The sun is a bright, bright, and bright"
+        }
+      },
+      "passkey_v2": null,
+      "decode_8k": null,
+      "demos": null
+    },
+    "91M_base_m69": {
+      "label": "91M Base (M69)",
+      "params": 91063121,
+      "eval_min": 2.6,
+      "internal": {
+        "code_2k_full": 0.6124,
+        "edu_2k_full": 1.1772,
+        "code_8k_512kb": 0.4271,
+        "code_16k_512kb": 0.3994,
+        "algo_id_1500m": 99.5
+      },
+      "public": {
+        "wikitext103_bpb": 1.4189,
+        "lambada_em": 13.0,
+        "arc_easy_acc": 38.34,
+        "arc_easy_bnorm": 37.46,
+        "sciq_acc": 69.1,
+        "winogrande_acc": 50.99,
+        "hellaswag_acc": 31.5,
+        "hellaswag_bnorm": 35.0,
+        "piqa_acc": 59.0
+      },
+      "qa5_bn_avg": 50.31,
+      "untargeted": {
+        "arc_challenge": {
+          "acc_pct": 16.47,
+          "acc_norm_pct": 21.93,
+          "n_items": 1172
+        },
+        "openbookqa": {
+          "acc_pct": 12.4,
+          "acc_norm_pct": 27.2,
+          "n_items": 500
+        },
+        "boolq_1k": {
+          "acc_pct": 53.3,
+          "acc_norm_pct": 61.9,
+          "n_items": 1000
+        },
+        "untargeted_3_avg": 34.14
+      },
+      "doc_qa_n64": {
+        "1K": {
+          "em_pct": 0.0,
+          "correct": 0,
+          "n_trials": 64,
+          "sample": "Q(orbital_relay_code, truth=1982) -> This code defines a function `get_orbital_relay_code` that handles the data transfer of a satellite data satellite into a satellite. The function is",
+          "ci95_lo": 0.0,
+          "ci95_hi": 5.7
+        },
+        "4K": {
+          "em_pct": 0.0,
+          "correct": 0,
+          "n_trials": 64,
+          "sample": "Q(archive_vault_pin, truth=2722) -> The first step in the process of calculating the volume of a file is to calculate the volume of a file. The volume is calculated using the formula",
+          "ci95_lo": 0.0,
+          "ci95_hi": 5.7
+        },
+        "8K": {
+          "em_pct": 0.0,
+          "correct": 0,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=3832) -> The first step in the design of a grid substation is to create a grid substation. The grid substation is a grid substation",
+          "ci95_lo": 0.0,
+          "ci95_hi": 5.7
+        },
+        "16K": {
+          "em_pct": 0.0,
+          "correct": 0,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=6743) -> This is a common pattern in a web application where the user can create a grid substation with a grid key. The key is to create a grid",
+          "ci95_lo": 0.0,
+          "ci95_hi": 5.7
+        },
+        "32K": {
+          "em_pct": 0.0,
+          "correct": 0,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=7461) -> The code defines a function `get_grid_substation_key` that returns a list of grid substations, each with its own key. The `",
+          "ci95_lo": 0.0,
+          "ci95_hi": 5.7
+        }
+      },
+      "distractor_needle_n32": {
+        "8K": {
+          "greedy_em_pct": 0.0,
+          "digit_acc_pct": 7.0,
+          "n_trials": 32
+        },
+        "16K": {
+          "greedy_em_pct": 3.1,
+          "digit_acc_pct": 4.7,
+          "n_trials": 32
+        },
+        "32K": {
+          "greedy_em_pct": 3.1,
+          "digit_acc_pct": 7.0,
+          "n_trials": 32
+        }
+      },
+      "ruler_mk_niah_n32": {
+        "4K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(cobalt_prism, truth=64037) -> The first step in the process of calculating the value of a cobalt is to calculate the value of a cobalt. The first step is to"
+        },
+        "8K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(solstice_node, truth=13291) -> This is a common pattern in mathematics, where the number of digits is a function of the number of digits. The function `x` is a function that"
+        },
+        "16K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(meridian_seal, truth=87799) -> This is a common pattern in the literature used to describe the relationship between the two types of relationships. The first is the relationship between the two types of relationships"
+        },
+        "32K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(trident_pulse, truth=33038) -> This is a common pattern in the development of the Ruby's Ruby's Ruby's Ruby's R"
+        }
+      },
+      "ruler_vt_2hop_n32": {
+        "4K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(indigo<-delta<-lima=8256) -> The first step in the study of the human body is to determine the exact amount of oxygen in the body. This is a critical step in the study of the"
+        },
+        "8K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(delta<-bravo<-foxtrot=8384) -> The first step in the process of calculating the sum of the two numbers is to calculate the sum of the two numbers.\nThe first step is to calculate"
+        },
+        "16K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(delta<-juliet<-gamma=9720) -> The first step in the process of understanding the nature of the universe is to understand the nature of the universe. The first step is to understand the nature of the"
+        }
+      },
+      "passkey_v2": null,
+      "decode_8k": null,
+      "demos": null
+    },
+    "91M_sftv6": {
+      "label": "91M SFT v6",
+      "params": 91063121,
+      "eval_min": 2.44,
+      "internal": {
+        "code_2k_full": 0.628,
+        "edu_2k_full": 1.1884,
+        "code_8k_512kb": 0.4402,
+        "code_16k_512kb": 0.4116,
+        "algo_id_1500m": 99.5
+      },
+      "public": {
+        "wikitext103_bpb": 1.4489,
+        "lambada_em": 12.0,
+        "arc_easy_acc": 39.06,
+        "arc_easy_bnorm": 37.67,
+        "sciq_acc": 69.5,
+        "winogrande_acc": 48.78,
+        "hellaswag_acc": 31.5,
+        "hellaswag_bnorm": 33.7,
+        "piqa_acc": 59.5
+      },
+      "qa5_bn_avg": 49.83,
+      "untargeted": {
+        "arc_challenge": {
+          "acc_pct": 17.32,
+          "acc_norm_pct": 22.35,
+          "n_items": 1172
+        },
+        "openbookqa": {
+          "acc_pct": 12.8,
+          "acc_norm_pct": 27.0,
+          "n_items": 500
+        },
+        "boolq_1k": {
+          "acc_pct": 49.7,
+          "acc_norm_pct": 61.9,
+          "n_items": 1000
+        },
+        "untargeted_3_avg": 33.02
+      },
+      "doc_qa_n64": {
+        "1K": {
+          "em_pct": 100.0,
+          "correct": 64,
+          "n_trials": 64,
+          "sample": "Q(orbital_relay_code, truth=1982) -> The numeric value of orbital_relay_code is 1982.",
+          "ci95_lo": 94.3,
+          "ci95_hi": 100.0
+        },
+        "4K": {
+          "em_pct": 100.0,
+          "correct": 64,
+          "n_trials": 64,
+          "sample": "Q(archive_vault_pin, truth=2722) -> The numeric value of archive_vault_pin is 2722.",
+          "ci95_lo": 94.3,
+          "ci95_hi": 100.0
+        },
+        "8K": {
+          "em_pct": 98.4,
+          "correct": 63,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=3832) -> The numeric value of grid_substation_key is 3832.",
+          "ci95_lo": 91.7,
+          "ci95_hi": 99.7
+        },
+        "16K": {
+          "em_pct": 59.4,
+          "correct": 38,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=6743) -> The numeric value of grid_substation_key is 674.",
+          "ci95_lo": 47.1,
+          "ci95_hi": 70.5
+        },
+        "32K": {
+          "em_pct": 20.3,
+          "correct": 13,
+          "n_trials": 64,
+          "sample": "Q(grid_substation_key, truth=7461) -> The numeric value of grid_substation_key is 7.",
+          "ci95_lo": 12.3,
+          "ci95_hi": 31.7
+        }
+      },
+      "distractor_needle_n32": {
+        "8K": {
+          "greedy_em_pct": 100.0,
+          "digit_acc_pct": 100.0,
+          "n_trials": 32
+        },
+        "16K": {
+          "greedy_em_pct": 100.0,
+          "digit_acc_pct": 100.0,
+          "n_trials": 32
+        },
+        "32K": {
+          "greedy_em_pct": 100.0,
+          "digit_acc_pct": 100.0,
+          "n_trials": 32
+        }
+      },
+      "ruler_mk_niah_n32": {
+        "4K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(cobalt_prism, truth=64037) -> The 5-digit code for cobalt_prism is 5-digit code."
+        },
+        "8K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(solstice_node, truth=13291) -> The 5-digit code for solstice_node is 5-digit code."
+        },
+        "16K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(meridian_seal, truth=87799) -> The 5-digit code for meridian_seal is 5-digit code."
+        },
+        "32K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(trident_pulse, truth=33038) -> The 5-digit code for trident_pulse is 5-digit code."
+        }
+      },
+      "ruler_vt_2hop_n32": {
+        "4K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(indigo<-delta<-lima=8256) -> The numeric value of indigo is 100."
+        },
+        "8K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(delta<-bravo<-foxtrot=8384) -> The numeric value of delta hold is 100% of the value of the given number."
+        },
+        "16K": {
+          "em_pct": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 10.7,
+          "ok": 0,
+          "n": 32,
+          "sample": "Q(delta<-juliet<-gamma=9720) -> The following is a list of the 10 most common and common words used in the following sentence:\nThe first word of the sentence is \"The first"
+        }
+      },
+      "passkey_v2": null,
+      "decode_8k": null,
+      "demos": null
+    }
+  }
+}
