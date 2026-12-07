@@ -164,8 +164,3 @@ A transparent record of every major architectural pivot, what worked, and what f
 - Upgraded `export/convert_mlx_v2_to_torch.py` to auto-detect `engram_d_emb_head` (`24` for `61M`, `96` for `91M`).
 - Verified `9/9` parity tests (`tests/test_m71d_91m_torch_parity.py` + `tests/test_m63_v2_torch_parity.py`): `90,471,761` inference params (`0` missing/unexpected), FP32 forward `max_abs_diff = 4.77e-5` (`mean = 6.16e-6`), static KV engine `4.96e-5`, and `16/16` exact BF16 greedy token parity.
 - Published `Midnightshark/BReC-DM6L-v2-91M` and `Midnightshark/BReC-DM6L-v2-91M-Instruct` (`173.6 MB` BF16 each) with transparent Model Cards and tagged `v0.21.0-dm6l-v2-91m`.
-
-## Milestone 71D — `v0.21.0` PyTorch Export (`4.77e-5` Parity) & Hugging Face Release
-- Upgraded `export/convert_mlx_v2_to_torch.py` to auto-detect `engram_d_emb_head` (`24` for `61M`, `96` for `91M`).
-- Verified `9/9` parity tests (`tests/test_m71d_91m_torch_parity.py` + `tests/test_m63_v2_torch_parity.py`): `90,471,761` inference params (`0` missing/unexpected), FP32 forward `max_abs_diff = 4.77e-5` (`mean = 6.16e-6`), static KV engine `4.96e-5`, and `16/16` exact BF16 greedy token parity.
-- Published `Midnightshark/BReC-DM6L-v2-91M` and `Midnightshark/BReC-DM6L-v2-91M-Instruct` (`173.6 MB` BF16 each) with transparent Model Cards and tagged `v0.21.0-dm6l-v2-91m`.
