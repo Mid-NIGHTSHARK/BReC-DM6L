@@ -1,0 +1,108 @@
+{
+  "job": "v3_asentmax",
+  "label": "M72-B: DM6L-v2 + ASEntmax 1.5-Entmax Global-NoPE (ICLR 2026)",
+  "params": 14129365,
+  "train_mb": 251.66,
+  "total_min": 54.9,
+  "peak_gb": 3.47,
+  "avg_bps": 76463.4,
+  "live_vs_reload_diff": 0.0,
+  "char_alpha": 0.63655,
+  "ssmax_mean": 0.1635,
+  "diagnostics": {
+    "gdn2_bk": 0.7567,
+    "gdn2_bv": 0.2702,
+    "eng2_wv_rms": 0.0811,
+    "eng4_wv_rms": 0.0795
+  },
+  "milestones": {
+    "50mb_gate": {
+      "step": 1550,
+      "mb": 50.7,
+      "code64": 1.058,
+      "edu64": 1.6029,
+      "ssmax": 0.2325
+    },
+    "125mb": {
+      "step": 3850,
+      "mb": 125.3,
+      "code64": 0.8971,
+      "edu64": 1.4726,
+      "ssmax": 0.1796
+    },
+    "final": {
+      "step": 7750,
+      "mb": 251.8,
+      "code64": 0.802,
+      "edu64": 1.3833,
+      "ssmax": 0.1635
+    }
+  },
+  "long_context": {
+    "code_2k_full": 0.831,
+    "edu_2k_full": 1.4235,
+    "code_2k_matched": 0.8586,
+    "code_4k_matched": 0.7778,
+    "code_8k_matched": 0.7046,
+    "edu_2k_matched": 1.4082,
+    "edu_8k_matched": 1.3916,
+    "code_delta_8k_vs_2k": -0.154,
+    "edu_delta_8k_vs_2k": -0.0166
+  },
+  "wt103_bpb": 1.7256,
+  "algo_id_clean": {
+    "exact_match": 0.8,
+    "answer_bpb": 0.1708,
+    "prefix_aligned_frac": 1.0,
+    "correct": 160,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.4328,
+      "multi_digit_add": 1.0,
+      "var_trace": 0.9697
+    }
+  },
+  "algo_ood": {
+    "exact_match": 0.22,
+    "answer_bpb": 5.995,
+    "prefix_aligned_frac": 1.0,
+    "correct": 44,
+    "total": 200,
+    "by_task": {
+      "mod_chain": 0.1884,
+      "multi_digit_add": 0.0,
+      "var_trace": 0.4366
+    }
+  },
+  "passkey_v2": {
+    "1K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 9.9,
+      "digit_bpb": 3.2078,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "4K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 10.4,
+      "digit_bpb": 3.2468,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    },
+    "8K": {
+      "greedy_em_pct": 0.0,
+      "tf_em_pct": 0.0,
+      "digit_acc_pct": 6.2,
+      "digit_bpb": 3.1841,
+      "prefix_aligned_frac": 1.0,
+      "n_trials": 48
+    }
+  },
+  "decode_v2": {
+    "tok_per_sec": 724.3,
+    "kv_fp16_kb": 1207.52,
+    "prefill_ms": 48.08
+  }
+}
