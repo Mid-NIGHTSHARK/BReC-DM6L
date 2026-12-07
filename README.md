@@ -1,6 +1,9 @@
 # BReC-DM6L — Byte-Recurrent Dual-Memory Hybrid Language Models
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![HF v2-91M Base](https://img.shields.io/badge/HF%20v2--91M%20Base-BReC--DM6L--v2--91M-brightgreen)](https://huggingface.co/Midnightshark/BReC-DM6L-v2-91M)
+[![HF v2-91M Instruct](https://img.shields.io/badge/HF%20v2--91M%20Instruct-100%25%20n%3D64%2032KB-orange)](https://huggingface.co/Midnightshark/BReC-DM6L-v2-91M-Instruct)
+[![Colab 91M Demo](https://img.shields.io/badge/Colab%20Demo-91M%2032KB%20UI-blue)](https://colab.research.google.com/github/Mid-NIGHTSHARK/BReC-DM6L/blob/main/export/BReC_DM6L_v2_91M_Demo.ipynb)
 [![HF v2 Base](https://img.shields.io/badge/HF%20v2%20Base-BReC--DM6L--v2--50M-brightgreen)](https://huggingface.co/Midnightshark/BReC-DM6L-v2-50M)
 [![HF v2 Instruct](https://img.shields.io/badge/HF%20v2%20Instruct-100%25%2032KB%20Needle-orange)](https://huggingface.co/Midnightshark/BReC-DM6L-v2-50M-Instruct)
 [![Colab v2 Demo](https://img.shields.io/badge/Colab%20Demo-v2%2032KB%20UI-blue)](https://colab.research.google.com/github/Mid-NIGHTSHARK/BReC-DM6L/blob/main/export/BReC_DM6L_v2_50M_Demo.ipynb)

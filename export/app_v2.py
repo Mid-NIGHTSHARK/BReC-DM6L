@@ -21,7 +21,7 @@ from brec_dm6l_v2_torch import (
 
 HERE = Path(__file__).resolve().parent
 LOCAL_DEFAULT_DIR = HERE / "hf_brec_dm6l_v2_50m_instruct"
-HF_REPO_ID = os.environ.get("BREC_V2_HF_REPO", "Midnightshark/BReC-DM6L-v2-50M-Instruct")
+HF_REPO_ID = os.environ.get("BREC_V2_HF_REPO", os.environ.get("BREC_V2_REPO", "Midnightshark/BReC-DM6L-v2-50M-Instruct"))
 STOP_MARKER = "### End"
 PAD_BYTE = 256
 
